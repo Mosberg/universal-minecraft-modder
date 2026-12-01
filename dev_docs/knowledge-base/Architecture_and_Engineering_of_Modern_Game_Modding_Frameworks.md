@@ -142,7 +142,7 @@ Modern native frameworks maintain strict non-destructive standards, altering mem
 ### Related Topics, Resources, and Documentation References
 
 * [MinHook Framework Repository](https://github.com/TsudaKageyu/minhook) [cite: 2]
-* [LIEF Library for Executable Parsing](https://lief-project.github.tld/) [cite: 8]
+* [LIEF Library for Executable Parsing](https://lief.re/) [cite: 8]
 
 ---
 
@@ -268,7 +268,7 @@ Unity games like *Outward*, *Subnautica*, and *Streets of Rogue* rely on BepInEx
 ### Related Topics, Resources, and Documentation References
 
 * [Official BepInEx Documentation](https://docs.bepinex.dev/) [cite: 13, 14]
-* [HarmonyX GitHub Repository](https://github.com/bekovska/HarmonyX) [cite: 13, 14]
+* [HarmonyX GitHub Repository](https://github.com/BepInEx/HarmonyX) [cite: 13, 14]
 
 ---
 

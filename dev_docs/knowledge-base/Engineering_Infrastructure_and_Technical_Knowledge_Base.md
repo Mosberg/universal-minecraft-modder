@@ -505,7 +505,7 @@ Components designated as **Optional** provide auxiliary capabilities, including 
 4. **Why it is needed**: Tests skin rendering, online UUID permissions, and multiplayer server connectivity without hardcoding credentials [cite: 1].
 5. **Required / Recommended / Optional status**: Optional
 6. **Installation method**: Integrated natively via ModDevGradle or applied as a runtime Gradle dependency [cite: 1].
-7. **Official website/repository**: <https://github.com/neoforged/DevLogin> [cite: 1]
+7. **Official website/repository**: <https://github.com/covers1624/DevLogin> [cite: 1]
 8. **Version requirements**: Latest release.
 9. **Dependencies or prerequisites**: Active Minecraft Java Edition license.
 10. **Compatibility notes**: Seamlessly bridges authentication inside ModDevGradle run tasks [cite: 1].
@@ -967,12 +967,12 @@ Implement off-thread asynchronous task processing using Java 21 Virtual Threads 
 
 #### Related Topics and Resources
 
-* Spark Profiling Guide: <https://spark.lucko.me/docs/guides/Process-a-Profile>
+* Spark Profiling Guide: <https://spark.lucko.me/docs/>
 * Spotless Gradle Documentation: <https://github.com/diffplug/spotless> [cite: 35]
 
 #### Links to Official Documentation and References
 
-* Java Flight Recorder Guide: <https://docs.oracle.com/javacomponents/jmc-5-5/jfr-user-guide/>
+* Java Flight Recorder Guide: <https://docs.oracle.com/en/java/java-components/jdk-mission-control/>
 * Gradle Performance Tuning: <https://docs.gradle.org/current/userguide/performance.html> [cite: 10]
 
 ---

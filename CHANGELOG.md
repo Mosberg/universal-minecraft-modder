@@ -40,6 +40,12 @@ All notable changes to this project are documented here. The format follows
 
 - Mod Studio: long button labels in the file grid overflowed their buttons (found by the screenshots).
 - `scripts/mcp-server.mjs` can now be imported, to read its tool list, without starting the stdio loop.
+- Eight broken links found by lychee:
+  - wrong owners for HarmonyX and DevLogin;
+  - a mistyped LIEF domain;
+  - moved Oracle JFR and spark docs;
+  - a citation number fused into a Microsoft URL;
+  - changelog links pointing at release tags that do not exist.
 
 ## [0.2.0] - 2026-12-01
 
@@ -113,6 +119,6 @@ All notable changes to this project are documented here. The format follows
 - First version: commands for scaffolding, build, run, datagen, tests and validation, the multi-loader
   template, Java snippets, the AI workflow guide and a VS Code profile.
 
-[Unreleased]: https://github.com/Mosberg/universal-minecraft-modder/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/Mosberg/universal-minecraft-modder/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/Mosberg/universal-minecraft-modder/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Mosberg/universal-minecraft-modder/pull/3
+[0.2.0]: https://github.com/Mosberg/universal-minecraft-modder/pull/1
+[0.1.0]: https://github.com/Mosberg/universal-minecraft-modder/commit/6285e39

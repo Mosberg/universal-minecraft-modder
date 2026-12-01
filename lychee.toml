@@ -1,12 +1,14 @@
-# lychee link checker configuration (used by .github/workflows/link-check.yml).
+# lychee link checker configuration (used by .github/workflows/link-check.yml). Format: lychee v0.24.
 max_concurrency = 16
 max_retries = 3
 timeout = 30
+max_redirects = 10
 accept = ["200..=299", "403", "429"] # 403/429: sites that block bots or rate-limit CI (reddit, curseforge)
-include_fragments = false
 exclude_all_private = true
 
-exclude_path = ["node_modules", ".vscode-test", ".site", "dist"]
+# Regexes matched against file paths (OS-neutral: no path separators).
+# docs-site/ pages use site-root-relative links that only resolve on the built site.
+exclude_path = ['node_modules', '\.vscode-test', '\.site', '\.git', 'dist', 'docs-site']
 
 exclude = [
   # Local services referenced in QA docs
