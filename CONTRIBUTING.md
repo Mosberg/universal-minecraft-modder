@@ -10,7 +10,7 @@ npm ci
 npm test        # typecheck, plugin lint, catalog doc check, unit tests, bundle
 ```
 
-Requirements: Node.js 20+ (CI uses 22). Building the template also needs JDK 25.
+Requirements: Node.js 20+ (CI uses the current LTS). Building the template also needs JDK 25.
 
 | Task | Command |
 | --- | --- |

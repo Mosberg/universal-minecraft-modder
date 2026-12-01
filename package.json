@@ -682,7 +682,7 @@
     "test": "npm run typecheck && npm run lint:plugin && npm run lint:docs && npm run docs:check && npm run test:unit && npm run build",
     "vscode:prepublish": "node esbuild.mjs --production",
     "package": "npm run test && vsce package --no-dependencies",
-    "lint:docs": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#templates/multi-loader/.gradle\"",
+    "lint:docs": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.vscode-test\" \"#templates/multi-loader/.gradle\"",
     "test:integration": "npm run build && node test/integration/runTest.mjs"
   },
   "devDependencies": {
