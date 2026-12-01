@@ -10,6 +10,10 @@ Start with recon. Call `umm_project_info` from the `minecraft-modder` MCP server
 loaders and the Java version. Remember the era split: 26.1+ is unobfuscated and needs Java 25;
 1.21.11 and older are obfuscated and need mappings.
 
+Before designing a non-trivial system, call `umm_references` to find open-source mods that already
+solve it (for example Mekanism for multiblocks or Create for kinetics). Cite the ones you learned from
+and note their licenses.
+
 Produce a design with these sections:
 
 1. **Goal and constraints.** Cover gameplay behaviour, sides (client, server or both), multiplayer sync

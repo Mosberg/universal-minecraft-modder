@@ -3,6 +3,7 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import * as vscode from "vscode";
+import { entryStatus, entryUrl, loadCatalog } from "../scripts/lib/catalog.mjs";
 import { LOADER_LABELS } from "../scripts/lib/project.mjs";
 import { LICENSES, SUPPORTED_LOADERS } from "../scripts/lib/scaffold.mjs";
 import { settings, type Purpose } from "./config";
@@ -25,13 +26,14 @@ type Inbound =
   | { type: "selectProject"; root: string }
   | { type: "openExternal"; url: string }
   | { type: "copy"; text: string }
-  | { type: "openKnowledge"; file: string };
+  | { type: "openKnowledge"; file: string }
+  | { type: "loadCatalog" };
 
 const ALLOWED_COMMANDS = new Set([
   "umm.build", "umm.clean", "umm.refreshDependencies", "umm.stopDaemons", "umm.runTask", "umm.openLatestLog",
   "umm.openCrashReport", "umm.openBuildOutput", "umm.openWorkflow", "umm.openKnowledgeBase", "umm.installAgentPlugin",
   "umm.openSettings", "umm.checkUpdates", "umm.selectProject", "umm.refresh", "workbench.action.openWalkthrough",
-  "workbench.view.extension.umm", "workbench.action.files.openFolder"
+  "workbench.view.extension.umm", "workbench.action.files.openFolder", "umm.exploreOpenSource"
 ]);
 
 /** Renders Mod Studio in the sidebar view and/or an editor panel; both share one message protocol. */
@@ -249,6 +251,32 @@ export class Studio implements vscode.WebviewViewProvider, vscode.Disposable {
         await vscode.env.clipboard.writeText(String(message.text));
         void vscode.window.setStatusBarMessage("$(check) Copied", 2000);
         return;
+      case "loadCatalog": {
+        const catalog = loadCatalog(vscode.Uri.joinPath(this.controller.context.extensionUri, "data", "catalog.json").fsPath);
+        void webview.postMessage({
+          type: "catalog",
+          refreshedAt: catalog.refreshedAt,
+          categories: catalog.categories,
+          entries: catalog.entries.map(e => ({
+            id: e.id,
+            name: e.name,
+            category: e.category,
+            summary: e.summary,
+            loaders: e.loaders ?? [],
+            studyFor: e.studyFor ?? [],
+            recommended: !!e.recommended,
+            note: e.note,
+            supersededBy: e.supersededBy,
+            status: entryStatus(e),
+            link: entryUrl(e),
+            host: e.repo?.split(":")[0],
+            license: e.meta?.license,
+            stars: e.meta?.stars,
+            lastPush: e.meta?.lastPush
+          }))
+        });
+        return;
+      }
       case "openKnowledge":
         await c.openKnowledgeBase(message.file);
         return;

@@ -1,6 +1,7 @@
 # Universal Minecraft Modder Mindmap
 
 ## Comprehensive Ecosystem View
+
 - **Modding Eras**:
   - Obfuscated Era (1.20.1 - 1.21.11): Java 17/21, Mojang/Yarn Mappings.
   - Game Drop Era (26.1 - 26.3+): Java 25 (Class file 69.0), Unobfuscated JARs, Vulkan/Blaze3D, `ItemStackTemplate`.

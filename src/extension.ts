@@ -27,6 +27,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const commands: Record<string, (...args: any[]) => unknown> = {
     "umm.openStudio": (tab?: string) => studio.openPanel(typeof tab === "string" ? tab : undefined),
     "umm.newProject": () => studio.openPanel("create"),
+    "umm.exploreOpenSource": () => studio.openPanel("explore"),
     "umm.newMultiLoaderProject": () => studio.openPanel("create"),
     "umm.build": () => controller.gradle(["build"]),
     "umm.clean": () => controller.gradle(["clean"]),

@@ -20,7 +20,9 @@
     creating: false,
     created: null,
     error: "",
-    applied: null
+    applied: null,
+    catalog: null,
+    explore: saved.explore || { q: "", category: "", loader: "", inactive: false, recommended: false }
   };
   /** @type {any} */
   let state = null;
@@ -30,6 +32,7 @@
     ["create", "Create"],
     ["versions", "Versions"],
     ["health", "Health"],
+    ["explore", "Explore"],
     ["ai", "AI & Docs"]
   ];
   const DOCS = [
@@ -51,12 +54,13 @@
     ["mixins-and-access", "Mixins, MixinExtras, access wideners and transformers"],
     ["content-and-datagen", "Items, blocks, resources, data generation, GameTests"],
     ["crash-debugging", "Logs, crash reports and known failure signatures"],
+    ["learn-from-open-source", "Find reference mods for a pattern; license rules"],
     ["mod-release", "Pre-flight checks and publishing"]
   ];
 
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] || c);
   const send = msg => vscode.postMessage(msg);
-  const persist = () => vscode.setState({ tab: ui.tab, form: ui.form, touchedId: ui.touchedId, versionsMc: ui.versionsMc });
+  const persist = () => vscode.setState({ tab: ui.tab, form: ui.form, touchedId: ui.touchedId, versionsMc: ui.versionsMc, explore: ui.explore });
 
   // Mirrors scripts/lib/scaffold.mjs
   const slugify = name => {
@@ -119,6 +123,9 @@
         ui.creating = false;
         ui.created = m;
         break;
+      case "catalog":
+        ui.catalog = m;
+        break;
       case "applied":
         ui.applied = m.changes;
         break;
@@ -150,6 +157,7 @@
     ui.error = "";
     persist();
     if (tab === "create" && !ui.mcList.length) send({ type: "loadMinecraft", snapshots: ui.snapshots });
+    if (tab === "explore" && !ui.catalog) send({ type: "loadCatalog" });
     if (tab === "versions") {
       const mc = ui.versionsMc || state?.active?.minecraftVersion;
       if (mc && !ui.versionCache[mc]) send({ type: "loadVersions", mc });
@@ -186,7 +194,7 @@
       <nav class="tabs" role="tablist">${TABS.map(([id, label]) => `<button class="tab ${ui.tab === id ? "active" : ""}" role="tab" data-tab="${id}">${label}${counts[id] || ""}</button>`).join("")}</nav>
       <main>
         ${ui.error ? `<div class="banner error">${esc(ui.error)}</div>` : ""}
-        ${({ home: renderHome, create: renderCreate, versions: renderVersions, health: renderHealth, ai: renderAi }[ui.tab] || renderHome)()}
+        ${({ home: renderHome, create: renderCreate, versions: renderVersions, health: renderHealth, explore: renderExplore, ai: renderAi }[ui.tab] || renderHome)()}
       </main>
       <footer>Universal Minecraft Modder v${esc(state.version)}</footer>`;
 
@@ -435,6 +443,60 @@
       </section>`;
   }
 
+  const STATUS_CLASS = { active: "ok", maintenance: "unknown", stale: "outdated", superseded: "missing", archived: "missing", link: "unknown" };
+  const fmtStars = n => (n === undefined || n === null ? "" : n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n));
+
+  function renderExplore() {
+    const c = ui.catalog;
+    if (!c) return `<div class="muted">Loading catalog…</div>`;
+    const x = ui.explore;
+    const terms = x.q.toLowerCase().split(/s+/).filter(Boolean);
+    const list = c.entries
+      .filter(e => x.inactive || (e.status !== "archived" && e.status !== "superseded"))
+      .filter(e => !x.category || e.category === x.category)
+      .filter(e => !x.loader || !e.loaders.length || e.loaders.includes(x.loader))
+      .filter(e => !x.recommended || e.recommended)
+      .filter(e => {
+        const hay = [e.name, e.summary, e.note, e.category, ...e.studyFor, ...e.loaders].join(" ").toLowerCase();
+        return terms.every(t => hay.includes(t));
+      })
+      .sort((a, b) => Number(b.recommended) - Number(a.recommended) || (b.stars || 0) - (a.stars || 0));
+    const catTitle = Object.fromEntries(c.categories.map(k => [k.id, k.emoji + " " + k.title]));
+    return `
+      <section class="form">
+        <input type="text" id="x-q" value="${esc(x.q)}" placeholder="Search: multiblock, networking, worldgen, mixins…">
+        <div class="two">
+          <select id="x-category"><option value="">All categories</option>${c.categories.map(k => `<option value="${esc(k.id)}" ${x.category === k.id ? "selected" : ""}>${esc(k.emoji + " " + k.title)}</option>`).join("")}</select>
+          <select id="x-loader"><option value="">Any loader</option>${["fabric", "neoforge", "forge", "quilt"].map(l => `<option value="${l}" ${x.loader === l ? "selected" : ""}>${l}</option>`).join("")}</select>
+        </div>
+        <div class="row">
+          <label class="check small"><input type="checkbox" id="x-recommended" ${x.recommended ? "checked" : ""}> ⭐ Recommended only</label>
+          <label class="check small"><input type="checkbox" id="x-inactive" ${x.inactive ? "checked" : ""}> Show archived/superseded</label>
+        </div>
+        <div class="hint">${list.length} of ${c.entries.length} · verified ${esc((c.refreshedAt || "").slice(0, 10))} · check each license before reusing code</div>
+      </section>
+      <section>
+        ${list.map(e => `
+          <div class="card">
+            <div class="row between">
+              <button class="link" data-url="${esc(e.link)}"><b>${esc(e.name)}</b></button>
+              <span class="status ${STATUS_CLASS[e.status] || "unknown"}">${esc(e.status)}</span>
+            </div>
+            <div class="small" style="margin-top:4px">${esc(e.summary)}</div>
+            ${e.note || e.supersededBy ? `<div class="small muted" style="margin-top:4px">${esc([e.note, e.supersededBy ? "Superseded by " + e.supersededBy + "." : ""].filter(Boolean).join(" "))}</div>` : ""}
+            <div class="chips">
+              ${e.recommended ? `<span class="chip good">⭐ recommended</span>` : ""}
+              ${e.loaders.map(l => loaderBadge(l, l)).join(" ")}
+              ${e.license ? `<span class="chip">${esc(e.license)}</span>` : ""}
+              ${e.stars !== undefined && e.stars !== null ? `<span class="chip">★ ${fmtStars(e.stars)}</span>` : ""}
+              ${e.host === "gitlab" ? `<span class="chip">GitLab</span>` : ""}
+              <span class="chip">${esc(catTitle[e.category] || e.category)}</span>
+            </div>
+            ${e.studyFor.length ? `<div class="small muted" style="margin-top:6px">Study for: ${e.studyFor.map(esc).join(" · ")}</div>` : ""}
+          </div>`).join("") || `<div class="muted">No matches.</div>`}
+      </section>`;
+  }
+
   function renderAi() {
     const a = state.agents;
     const claude = `/plugin marketplace add ${a.marketplace}\n/plugin install ${a.plugin}`;
@@ -456,7 +518,7 @@
             <span>${a.mcpEnabled ? `<span class="chip good">Registered for Copilot in VS Code</span>` : `<span class="chip">Disabled (umm.mcp.enabled)</span>`}</span>
             <button class="btn ghost" data-copy="${esc(mcp)}">Copy config</button>
           </div>
-          <div class="small muted">Tools: umm_project_info, umm_validate, umm_versions, umm_minecraft_versions, umm_outdated, umm_update_versions, umm_new_project, umm_logs</div>
+          <div class="small muted">Tools: umm_project_info, umm_validate, umm_versions, umm_minecraft_versions, umm_outdated, umm_update_versions, umm_new_project, umm_logs, umm_references</div>
         </div>
       </section>
       <section>
@@ -539,6 +601,11 @@
 
   document.addEventListener("input", event => {
     const el = /** @type {HTMLInputElement} */ (event.target);
+    if (el.id === "x-q") {
+      ui.explore.q = el.value;
+      persist();
+      return render();
+    }
     if (!el.id?.startsWith("f-") || el.type === "checkbox" || el.tagName === "SELECT") return;
     const key = el.id.slice(2);
     ui.form[key] = el.value;
@@ -551,6 +618,12 @@
   document.addEventListener("change", event => {
     const el = /** @type {HTMLInputElement} */ (event.target);
     if (el.id === "projectSelect") return send({ type: "selectProject", root: el.value });
+    if (el.id?.startsWith("x-") && el.id !== "x-q") {
+      const key = el.id.slice(2);
+      ui.explore[key] = el.type === "checkbox" ? el.checked : el.value;
+      persist();
+      return render();
+    }
     if (el.dataset.select) {
       ui.selected[el.dataset.select] = el.checked;
       return render();

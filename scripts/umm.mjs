@@ -3,6 +3,7 @@
 // Usage: node scripts/umm.mjs <command> [options]   (run `node scripts/umm.mjs help`)
 import path from "node:path";
 import process from "node:process";
+import { loadCatalog, searchCatalog } from "./lib/catalog.mjs";
 import { detectProject, findProjectRoots } from "./lib/project.mjs";
 import { applyVersions, checkOptions, scaffold, slugify, SUPPORTED_LOADERS } from "./lib/scaffold.mjs";
 import { COMPONENT_LABELS, fetchMinecraftVersions, planUpdates, resolveVersions } from "./lib/versions.mjs";
@@ -20,6 +21,8 @@ Commands
   new <mod_id> --dest <dir>     Scaffold a multi-loader project
       [--name "My Mod"] [--group com.example] [--author me] [--description "..."]
       [--license MIT] [--loaders fabric,neoforge] [--mc 26.3] [--no-ci] [--offline]
+  refs [query] [--category c]   Open-source mods/tools to learn from (e.g. "refs multiblock")
+      [--loader fabric|neoforge|forge] [--recommended] [--all]
 
 Options
   --json                        Machine-readable output (recommended for agents)
@@ -131,6 +134,28 @@ async function main() {
       }
       const result = scaffold(options);
       out(args, result, () => [`Created ${result.dir} (${result.files} files)`, ...result.notes.map(n => `note: ${n}`)].join("\n"));
+      return 0;
+    }
+    case "refs": {
+      const catalog = loadCatalog();
+      const results = searchCatalog(catalog, {
+        query: rest.join(" "),
+        category: typeof args.category === "string" ? args.category : undefined,
+        loader: typeof args.loader === "string" ? args.loader : undefined,
+        recommendedOnly: !!args.recommended,
+        includeInactive: !!args.all,
+        limit: args.json ? undefined : 25
+      });
+      out(args, results, () =>
+        results.length
+          ? results
+              .map(r => {
+                const study = r.studyFor?.length ? `\n    study: ${r.studyFor.join(", ")}` : "";
+                return `${r.recommended ? "*" : " "} ${r.name.padEnd(30)} ${r.status.padEnd(11)} ${r.link}\n    ${r.summary}${study}`;
+              })
+              .join("\n")
+          : `No matches. Categories: ${catalog.categories.map(c => c.id).join(", ")}`
+      );
       return 0;
     }
     default:

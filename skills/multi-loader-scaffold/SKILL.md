@@ -41,4 +41,4 @@ with Gradle 9.9, Fabric Loom 1.19 and NeoForge ModDevGradle 2.0. It contains:
 ```
 
 Forge is not part of the template. For a Forge-only mod, start from the official MDK at
-https://files.minecraftforge.net and use `umm_versions` for the Forge and ForgeGradle versions.
+<https://files.minecraftforge.net> and use `umm_versions` for the Forge and ForgeGradle versions.

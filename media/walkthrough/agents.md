@@ -18,7 +18,7 @@ copilot plugin install universal-minecraft-modder@universal-minecraft-modder
 
 You get:
 
-- 7 skills: workflow, scaffold, toolchains, mixins, content/datagen, crashes and release.
+- 8 skills: workflow, scaffold, toolchains, mixins, content/datagen, crashes, release and learning from open-source mods.
 - 3 agents: architect, reviewer and crash doctor.
 - Slash commands: `/mc-new`, `/mc-validate`, `/mc-versions`, `/mc-crash` and `/mc-release-check`.
 - The `minecraft-modder` MCP server.

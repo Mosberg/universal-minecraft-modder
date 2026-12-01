@@ -8,7 +8,7 @@ description: Minecraft version eras, Java requirements, Gradle plugins (Fabric L
 ## Eras
 
 | Minecraft | Java | Obfuscated? | Fabric Loom | NeoForge |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1.20.1 to 1.20.4 | 17 | yes (Mojang, Parchment or Yarn mappings) | `fabric-loom` (remap) | NeoForge has little 1.20.1 presence; Forge dominates |
 | 1.20.5 to 1.21.11 | 21 | yes. 1.21.11 is the last obfuscated release | `net.fabricmc.fabric-loom-remap` | MDG 2.x, `neoforge.mods.toml` |
 | 26.1, 26.2, 26.3 (Game Drops) | **25** | **no**: Mojang names at runtime | `net.fabricmc.fabric-loom` 1.15+, Gradle 9.4+ | MDG 2.0.134+, Gradle 9.1+ |
@@ -68,7 +68,7 @@ Dependencies bundled with `jarJar(...)` also need `additionalRuntimeClasspath` f
 ## Common Gradle failures
 
 | Symptom | Fix |
-|---|---|
+| --- | --- |
 | `UnsupportedClassVersionError ... 69.0` | Run Gradle and the game on Java 25 (26.x). Set `java.toolchain` and the JDK in your IDE. |
 | Configuration cache "references a Gradle script object" | Capture values into local `def` variables before `doLast`, `rename` or `expand` closures. |
 | `Plugin [id: ...] was not found` | Check the `pluginManagement` repositories (Fabric and NeoForged mavens) and the plugin id for the era. |

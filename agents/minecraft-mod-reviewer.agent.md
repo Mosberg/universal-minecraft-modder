@@ -10,6 +10,7 @@ First run `umm_validate` from the `minecraft-modder` MCP server (or `node <plugi
 and include its errors. Then inspect the diff (`git diff`, or the files named by the user) for the following.
 
 **Correctness and crashes**
+
 - Client-only classes reachable from common or server code, such as `Minecraft`, `Screen`,
   `RenderSystem` or `KeyMapping`. Client mixins listed under `"mixins"` instead of `"client"`.
 - Registration outside the registration phase. `DeferredRegister` not registered to the mod bus.
@@ -20,11 +21,13 @@ and include its errors. Then inspect the diff (`git diff`, or the files named by
   wrong `compatibilityLevel`, and targets that changed in the pinned Minecraft version.
 
 **Multi-loader hygiene**
+
 - Imports of `net.fabricmc.*`, `net.neoforged.*` or `net.minecraftforge.*` inside `common`.
 - A different mod id across `fabric.mod.json`, `neoforge.mods.toml`, `Constants.MOD_ID` and `@Mod`.
 - New platform methods implemented for only one loader. Missing `META-INF/services` entries.
 
 **Build and release**
+
 - Hard-coded versions that belong in `gradle.properties`, 26.x Loom misuse (`mappings`,
   `modImplementation`), configuration-cache unsafe closures, and committed tokens.
 - Missing lang keys, models, tags or datagen output for new content. Generated files that are stale.

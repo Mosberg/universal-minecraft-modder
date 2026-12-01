@@ -16,7 +16,7 @@ description: Diagnose Minecraft mod build failures, launch crashes and runtime e
 ## Known signatures
 
 | Signature | Cause | Fix |
-|---|---|---|
+| --- | --- | --- |
 | `UnsupportedClassVersionError (class file version 69.0)` | Game or Gradle runs on Java < 25 for 26.x | Use a JDK 25 toolchain or `umm.javaHome` |
 | `Mixin apply failed ... InvalidInjectionException: found 0 targets` | Wrong method name or descriptor after a version bump | Re-target against current sources; use MixinExtras |
 | `Attempted to load class ... for invalid dist DEDICATED_SERVER` | Client class referenced from common or server code | Move it to the client entrypoint or source set, or the mixin `"client"` list |

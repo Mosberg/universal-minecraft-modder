@@ -4,6 +4,7 @@
 import path from "node:path";
 import process from "node:process";
 import readline from "node:readline";
+import { loadCatalog, searchCatalog } from "./lib/catalog.mjs";
 import { findCrashReports, findLatestLogs, summarizeCrash, tail } from "./lib/logs.mjs";
 import { detectProject, findProjectRoots } from "./lib/project.mjs";
 import { applyVersions, checkOptions, scaffold, SUPPORTED_LOADERS } from "./lib/scaffold.mjs";
@@ -79,6 +80,22 @@ const TOOLS = [
     }
   },
   {
+    name: "umm_references",
+    description: "Search a verified catalog of open-source Minecraft mods, loaders and tools to learn implementation patterns from (e.g. 'multiblock', 'networking', 'worldgen', 'kinetic', 'multi-loader'). Returns repo links, license, loaders, status and what each repo is worth studying for. Check the license before reusing code.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Keywords; empty lists everything in the filters" },
+        category: { type: "string", enum: ["frameworks", "build", "templates", "performance", "technology", "magic", "worldgen", "adventure", "qol", "creatures", "servers", "assets", "collections"] },
+        loader: { type: "string", enum: ["fabric", "neoforge", "forge", "quilt"] },
+        recommended_only: { type: "boolean" },
+        include_inactive: { type: "boolean", description: "Include archived/superseded entries" },
+        limit: { type: "number" }
+      }
+    },
+    annotations: { readOnlyHint: true }
+  },
+  {
     name: "umm_logs",
     description: "Read the newest dev-run latest.log tail and summarize the newest crash report (description, suspected mods, exception). Use after a client/server run fails.",
     inputSchema: { type: "object", properties: { path: pathArg, lines: { type: "number", description: "Log lines to return (default 150)" } } },
@@ -138,6 +155,15 @@ async function callTool(name, a = {}) {
       }
       return scaffold(options);
     }
+    case "umm_references":
+      return searchCatalog(loadCatalog(), {
+        query: a.query,
+        category: a.category,
+        loader: a.loader,
+        recommendedOnly: !!a.recommended_only,
+        includeInactive: !!a.include_inactive,
+        limit: a.limit ?? 15
+      }).map(({ score, meta, ...entry }) => ({ ...entry, license: meta?.license, stars: meta?.stars, lastPush: meta?.lastPush }));
     case "umm_logs": {
       const project = detectProject(root(a.path));
       const log = findLatestLogs(project)[0];
@@ -162,7 +188,7 @@ async function handle(msg) {
   try {
     switch (method) {
       case "initialize":
-        return send({ id, result: { protocolVersion: params?.protocolVersion ?? PROTOCOL, capabilities: { tools: {} }, serverInfo: SERVER, instructions: "Tools for Minecraft Java mod projects (Fabric, NeoForge, Forge). Prefer umm_versions over guessing versions and run umm_validate after editing build files or mod descriptors." } });
+        return send({ id, result: { protocolVersion: params?.protocolVersion ?? PROTOCOL, capabilities: { tools: {} }, serverInfo: SERVER, instructions: "Tools for Minecraft Java mod projects (Fabric, NeoForge, Forge). Prefer umm_versions over guessing versions, run umm_validate after editing build files or mod descriptors, and use umm_references to find open-source mods that already implement a pattern (check their license before reusing code)." } });
       case "ping":
         return send({ id, result: {} });
       case "tools/list":

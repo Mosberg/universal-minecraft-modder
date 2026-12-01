@@ -1,0 +1,1448 @@
+{
+  "$comment": "Curated open-source Minecraft modding catalog. Edit curated fields here; run `node scripts/refresh-catalog.mjs` to update the `meta` block from GitHub/GitLab and `node scripts/gen-catalog-docs.mjs` to regenerate dev_docs/OPENSOURCE.md.",
+  "categories": [
+    {
+      "id": "frameworks",
+      "title": "Loaders, APIs & Frameworks",
+      "emoji": "🔧"
+    },
+    {
+      "id": "build",
+      "title": "Build Tooling, Mappings & Bytecode",
+      "emoji": "🧰"
+    },
+    {
+      "id": "templates",
+      "title": "Templates, Docs & Learning",
+      "emoji": "📘"
+    },
+    {
+      "id": "performance",
+      "title": "Performance",
+      "emoji": "⚡"
+    },
+    {
+      "id": "technology",
+      "title": "Technology",
+      "emoji": "🏭"
+    },
+    {
+      "id": "magic",
+      "title": "Magic",
+      "emoji": "🧙"
+    },
+    {
+      "id": "worldgen",
+      "title": "World Generation",
+      "emoji": "🌍"
+    },
+    {
+      "id": "adventure",
+      "title": "RPG & Adventure",
+      "emoji": "🏰"
+    },
+    {
+      "id": "qol",
+      "title": "Building, UI & QoL",
+      "emoji": "🎨"
+    },
+    {
+      "id": "creatures",
+      "title": "Creature Collection",
+      "emoji": "🟩"
+    },
+    {
+      "id": "servers",
+      "title": "Servers & Networking",
+      "emoji": "🌐"
+    },
+    {
+      "id": "assets",
+      "title": "Assets, Scripting & Publishing",
+      "emoji": "📦"
+    },
+    {
+      "id": "collections",
+      "title": "Repository Collections",
+      "emoji": "🔍"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fabric-api",
+      "name": "Fabric API",
+      "category": "frameworks",
+      "repo": "github:FabricMC/fabric-api",
+      "summary": "Essential hooks for Fabric: registries, networking, events, rendering, commands, data generation, GameTest.",
+      "loaders": [
+        "fabric"
+      ],
+      "studyFor": [
+        "event callback design",
+        "payload networking",
+        "datagen providers"
+      ],
+      "recommended": true,
+      "meta": {
+        "stars": 3225,
+        "lastPush": "2026-12-01T13:51:31Z",
+        "archived": false,
+        "license": "Apache-2.0",
+        "description": "Essential hooks for modding with Fabric."
+      }
+    },
+    {
+      "id": "fabric-loader",
+      "name": "Fabric Loader",
+      "category": "frameworks",
+      "repo": "github:FabricMC/fabric-loader",
+      "summary": "Fabric's mostly version-independent mod loader (Knot class loader, entrypoints, bundled Mixin + MixinExtras).",
+      "loaders": [
+        "fabric"
+      ],
+      "studyFor": [
+        "mod discovery",
+        "class loading"
+      ],
+      "meta": {
+        "stars": 909,
+        "lastPush": "2026-10-19T19:02:44Z",
+        "archived": false,
+        "license": "Apache-2.0",
+        "description": "Fabric's mostly-version-independent mod loader."
+      }
+    },
+    {
+      "id": "neoforge",
+      "name": "NeoForge",
+      "category": "frameworks",
+      "repo": "github:neoforged/NeoForge",
+      "summary": "Community continuation of Forge for 1.20.2+ and 26.x: dual event bus, DeferredRegister, data attachments, payload networking.",
+      "loaders": [
+        "neoforge"
+      ],
+      "studyFor": [
+        "event bus architecture",
+        "registries",
+        "data attachments"
+      ],
+      "recommended": true,
+      "meta": {
+        "stars": 2161,
+        "lastPush": "2026-11-30T01:38:49Z",
+        "archived": false,
+        "license": "LGPL-2.1",
+        "description": "A modding API for Minecraft: Java Edition, based on Forge"
+      }
+    },
+    {
+      "id": "minecraftforge",
+      "name": "Minecraft Forge",
+      "category": "frameworks",
+      "repo": "github:MinecraftForge/MinecraftForge",
+      "summary": "The original modding platform; still shipping builds for 1.20.1 through 26.3 and dominant in 1.20.1 modpacks.",
+      "loaders": [
+        "forge"
+      ],
+      "studyFor": [
+        "capabilities (legacy)",
+        "1.20.1 maintenance"
+      ],
+      "meta": {
+        "stars": 7878,
+        "lastPush": "2026-11-18T21:09:14Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Modifications to the Minecraft base files to assist in compatibility between mods. New Discord: https://discord.minecraftforge.net/"
+      }
+    },
+    {
+      "id": "architectury-api",
+      "name": "Architectury API",
+      "category": "frameworks",
+      "repo": "github:architectury/architectury-api",
+      "summary": "Cross-loader API abstractions (events, networking, registries) for Fabric, Forge and NeoForge.",
+      "loaders": [
+        "fabric",
+        "neoforge",
+        "forge"
+      ],
+      "studyFor": [
+        "multi-loader abstraction"
+      ],
+      "recommended": true,
+      "meta": {
+        "stars": 453,
+        "lastPush": "2026-11-24T21:52:11Z",
+        "archived": false,
+        "license": "LGPL-3.0",
+        "description": "An intermediary api aimed at easing development of multiplatform mods."
+      }
+    },
+    {
+      "id": "quilt-loader",
+      "name": "Quilt Loader",
+      "category": "frameworks",
+      "repo": "github:QuiltMC/quilt-loader",
+      "summary": "Fabric-compatible loader. Still maintained, but the Quilt ecosystem sees little new mod development on 1.21+/26.x.",
+      "loaders": [
+        "quilt"
+      ],
+      "studyFor": [
+        "loader design"
+      ],
+      "note": "Most mods target Fabric directly; Quilt runs most Fabric mods.",
+      "meta": {
+        "stars": 518,
+        "lastPush": "2026-11-04T23:00:02Z",
+        "archived": false,
+        "license": "Apache-2.0",
+        "description": "The loader for Quilt mods."
+      }
+    },
+    {
+      "id": "qsl",
+      "name": "Quilt Standard Libraries",
+      "category": "frameworks",
+      "repo": "github:QuiltMC/quilt-standard-libraries",
+      "summary": "Quilt's API libraries.",
+      "loaders": [
+        "quilt"
+      ],
+      "statusOverride": "stale",
+      "note": "No releases for recent Minecraft versions; prefer Fabric API.",
+      "meta": {
+        "stars": 149,
+        "lastPush": "2026-01-14T05:38:25Z",
+        "archived": false,
+        "license": "Apache-2.0",
+        "description": "A set of libraries to assist in making Quilt mods."
+      }
+    },
+    {
+      "id": "sinytra-connector",
+      "name": "Sinytra Connector",
+      "category": "frameworks",
+      "repo": "github:Sinytra/Connector",
+      "summary": "Compatibility layer that runs Fabric mods on NeoForge.",
+      "loaders": [
+        "neoforge"
+      ],
+      "studyFor": [
+        "runtime remapping",
+        "loader bridging"
+      ],
+      "meta": {
+        "stars": 769,
+        "lastPush": "2026-11-27T14:36:01Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "A compatibility layer that allows running Fabric mods on NeoForge"
+      }
+    },
+    {
+      "id": "fabric-language-kotlin",
+      "name": "Fabric Language Kotlin",
+      "category": "frameworks",
+      "repo": "github:FabricMC/fabric-language-kotlin",
+      "summary": "Kotlin language adapter and stdlib for Fabric mods.",
+      "loaders": [
+        "fabric"
+      ],
+      "meta": {
+        "stars": 366,
+        "lastPush": "2026-12-01T13:33:46Z",
+        "archived": false,
+        "license": "Apache-2.0",
+        "description": "Fabric language module for Kotlin."
+      }
+    },
+    {
+      "id": "kotlin-for-forge",
+      "name": "Kotlin for Forge",
+      "category": "frameworks",
+      "repo": "github:thedarkcolour/KotlinForForge",
+      "summary": "Kotlin language provider for Forge and NeoForge.",
+      "loaders": [
+        "neoforge",
+        "forge"
+      ],
+      "meta": {
+        "stars": 254,
+        "lastPush": "2026-11-19T04:26:59Z",
+        "archived": false,
+        "license": "LGPL-2.1",
+        "description": "Makes Kotlin forge-friendly."
+      }
+    },
+    {
+      "id": "fabric-loom",
+      "name": "Fabric Loom",
+      "category": "build",
+      "repo": "github:FabricMC/fabric-loom",
+      "summary": "Gradle plugin for Fabric. `net.fabricmc.fabric-loom` for unobfuscated 26.1+, `net.fabricmc.fabric-loom-remap` for 1.21.11 and older.",
+      "loaders": [
+        "fabric"
+      ],
+      "recommended": true,
+      "meta": {
+        "stars": 374,
+        "lastPush": "2026-11-27T10:55:05Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "Gradle build system plugin used to automate the setup of a minecraft mod development environment."
+      }
+    },
+    {
+      "id": "moddevgradle",
+      "name": "ModDevGradle",
+      "category": "build",
+      "repo": "github:neoforged/ModDevGradle",
+      "summary": "NeoForge's recommended Gradle plugin (configuration-cache friendly; `legacyforge` mode for older Forge).",
+      "loaders": [
+        "neoforge",
+        "forge"
+      ],
+      "recommended": true,
+      "meta": {
+        "stars": 114,
+        "lastPush": "2026-11-26T21:55:52Z",
+        "archived": false,
+        "license": "LGPL-2.1",
+        "description": "A Gradle plugin for developing Minecraft mods using NeoForge"
+      }
+    },
+    {
+      "id": "forgegradle",
+      "name": "ForgeGradle",
+      "category": "build",
+      "repo": "github:MinecraftForge/ForgeGradle",
+      "summary": "Gradle plugin for MinecraftForge (FG6 for 1.20.1, FG7 for current Forge).",
+      "loaders": [
+        "forge"
+      ],
+      "meta": {
+        "stars": 574,
+        "lastPush": "2026-11-26T05:26:46Z",
+        "archived": false,
+        "license": "LGPL-2.1",
+        "description": "Minecraft mod development framework used by Forge and FML for the gradle build system"
+      }
+    },
+    {
+      "id": "architectury-loom",
+      "name": "Architectury Loom",
+      "category": "build",
+      "repo": "github:architectury/architectury-loom",
+      "summary": "Loom fork that builds Fabric, Forge, NeoForge and Quilt from one Gradle project.",
+      "loaders": [
+        "fabric",
+        "neoforge",
+        "forge",
+        "quilt"
+      ],
+      "meta": {
+        "stars": 151,
+        "lastPush": "2026-11-27T14:23:07Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "A Gradle plugin to setup environments for Fabric, Forge, NeoForge and Quilt modding."
+      }
+    },
+    {
+      "id": "stonecutter",
+      "name": "Stonecutter",
+      "category": "build",
+      "repo": "github:stonecutter-versioning/stonecutter",
+      "summary": "Gradle plugin for building one codebase against many Minecraft versions with comment-based preprocessing.",
+      "studyFor": [
+        "multi-version builds"
+      ],
+      "meta": {
+        "stars": 106,
+        "lastPush": "2025-12-25T16:00:27Z",
+        "archived": false,
+        "license": "LGPL-3.0",
+        "description": "Modern Gradle plugin for multi-version management"
+      }
+    },
+    {
+      "id": "mixin-fabric",
+      "name": "Mixin (Fabric fork)",
+      "category": "build",
+      "repo": "github:FabricMC/Mixin",
+      "summary": "The maintained Mixin fork shipped by Fabric Loader; upstream SpongePowered/Mixin changes rarely.",
+      "recommended": true,
+      "meta": {
+        "stars": 102,
+        "lastPush": "2026-11-01T13:27:53Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "Mixin is a trait/mixin framework for Java using ASM"
+      }
+    },
+    {
+      "id": "mixin",
+      "name": "SpongePowered Mixin",
+      "category": "build",
+      "repo": "github:SpongePowered/Mixin",
+      "summary": "Upstream bytecode weaving framework and the canonical Mixin wiki.",
+      "statusOverride": "maintenance",
+      "note": "Upstream is quiet; the wiki is still the reference.",
+      "meta": {
+        "stars": 1742,
+        "lastPush": "2024-08-05T04:16:27Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "Mixin is a trait/mixin and bytecode weaving framework for Java using ASM"
+      }
+    },
+    {
+      "id": "mixinextras",
+      "name": "MixinExtras",
+      "category": "build",
+      "repo": "github:LlamaLad7/MixinExtras",
+      "summary": "Composable injectors (@WrapOperation, @ModifyExpressionValue, @ModifyReturnValue, Expressions); bundled by Fabric Loader and NeoForge.",
+      "recommended": true,
+      "studyFor": [
+        "compatible mixins"
+      ],
+      "meta": {
+        "stars": 455,
+        "lastPush": "2026-08-28T20:53:53Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "Companion library to SpongePowered Mixin with many custom injectors for a more expressive experience."
+      }
+    },
+    {
+      "id": "parchment",
+      "name": "Parchment",
+      "category": "build",
+      "repo": "github:ParchmentMC/Parchment",
+      "summary": "Parameter names and Javadoc layered on Mojang mappings for obfuscated versions (≤ 1.21.11).",
+      "statusOverride": "maintenance",
+      "note": "Less relevant on unobfuscated 26.x.",
+      "meta": {
+        "stars": 333,
+        "lastPush": "2025-12-20T14:52:34Z",
+        "archived": false,
+        "license": "CC0-1.0",
+        "description": "Repository for the Parchment mappings data."
+      }
+    },
+    {
+      "id": "yarn",
+      "name": "Yarn",
+      "category": "build",
+      "repo": "github:FabricMC/yarn",
+      "summary": "Fabric's community mappings for obfuscated versions.",
+      "statusOverride": "superseded",
+      "supersededBy": "Mojang names (26.1+ is unobfuscated)",
+      "note": "Not supported for 26.1+. Migrate with `gradlew migrateMappings` on 1.21.11 before porting.",
+      "meta": {
+        "stars": 1228,
+        "lastPush": "2026-05-27T08:19:50Z",
+        "archived": false,
+        "license": "CC0-1.0",
+        "description": "Libre Minecraft mappings, free to use for everyone. No exceptions."
+      }
+    },
+    {
+      "id": "fabric-example-mod",
+      "name": "Fabric Example Mod",
+      "category": "templates",
+      "repo": "github:FabricMC/fabric-example-mod",
+      "summary": "Official minimal Fabric project.",
+      "loaders": [
+        "fabric"
+      ],
+      "recommended": true,
+      "meta": {
+        "stars": 2413,
+        "lastPush": "2026-11-28T16:21:58Z",
+        "archived": false,
+        "license": "CC0-1.0",
+        "description": "Example Fabric mod"
+      }
+    },
+    {
+      "id": "neoforge-mdk",
+      "name": "NeoForge MDK",
+      "category": "templates",
+      "repo": "github:neoforged/MDK",
+      "summary": "Official NeoForge mod developer kit (also available via the neoforged.net mod generator).",
+      "loaders": [
+        "neoforge"
+      ],
+      "recommended": true,
+      "meta": {
+        "stars": 290,
+        "lastPush": "2026-11-27T15:03:55Z",
+        "archived": false,
+        "description": "The Mod Developer Kit - this is where you start if you want to develop a new mod"
+      }
+    },
+    {
+      "id": "multiloader-template",
+      "name": "MultiLoader Template",
+      "category": "templates",
+      "repo": "github:jaredlll08/MultiLoader-Template",
+      "summary": "NeoForge + Fabric project with a shared common source set; the pattern UMM's template follows.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "common/loader split",
+        "ServiceLoader platform helpers"
+      ],
+      "meta": {
+        "stars": 790,
+        "lastPush": "2026-10-01T04:25:12Z",
+        "archived": false,
+        "license": "CC0-1.0",
+        "description": "A template for a NeoForge + Fabric project setup using a Common source set."
+      }
+    },
+    {
+      "id": "fabric-docs",
+      "name": "Fabric Documentation",
+      "category": "templates",
+      "repo": "github:FabricMC/fabric-docs",
+      "url": "https://docs.fabricmc.net/",
+      "summary": "Official curated Fabric docs (source).",
+      "loaders": [
+        "fabric"
+      ],
+      "meta": {
+        "stars": 237,
+        "lastPush": "2026-11-30T14:56:09Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Official curated documentation for Fabric, a modding toolchain for Minecraft."
+      }
+    },
+    {
+      "id": "neoforge-docs",
+      "name": "NeoForge Documentation",
+      "category": "templates",
+      "repo": "github:neoforged/Documentation",
+      "url": "https://docs.neoforged.net/",
+      "summary": "Official NeoForge docs, including version primers for each Minecraft update.",
+      "loaders": [
+        "neoforge"
+      ],
+      "meta": {
+        "stars": 92,
+        "lastPush": "2026-12-01T02:57:00Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "Documentation for the NeoForge API"
+      }
+    },
+    {
+      "id": "minecraft-developer-guide",
+      "name": "Minecraft Developer Guide (中文)",
+      "category": "templates",
+      "repo": "github:mouse0w0/MinecraftDeveloperGuide",
+      "summary": "Large Chinese-language developer guide; partly focused on older versions.",
+      "meta": {
+        "stars": 3408,
+        "lastPush": "2026-07-27T08:25:20Z",
+        "archived": false,
+        "description": "📝Minecraft developer Chinese guide，我的世界开发者中文指南"
+      }
+    },
+    {
+      "id": "sodium",
+      "name": "Sodium",
+      "category": "performance",
+      "repo": "github:CaffeineMC/sodium",
+      "summary": "Rendering engine replacement: large FPS gains, less stutter. Ships for Fabric and NeoForge.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "rendering pipeline",
+        "Blaze3D integration"
+      ],
+      "meta": {
+        "stars": 5873,
+        "lastPush": "2026-11-28T21:19:29Z",
+        "archived": false,
+        "license": "custom",
+        "description": "A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter"
+      }
+    },
+    {
+      "id": "lithium",
+      "name": "Lithium",
+      "category": "performance",
+      "repo": "github:CaffeineMC/lithium",
+      "summary": "General game-logic and server optimizations (AI, ticking, pathfinding, collisions) without changing behaviour.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "vanilla-parity mixins"
+      ],
+      "meta": {
+        "stars": 2198,
+        "lastPush": "2026-11-28T01:27:42Z",
+        "archived": false,
+        "license": "LGPL-3.0",
+        "description": "A Minecraft mod designed to improve the general performance of the game, without compromising functionality or mod compatibility"
+      }
+    },
+    {
+      "id": "spark",
+      "name": "spark",
+      "category": "performance",
+      "repo": "github:lucko/spark",
+      "summary": "Profiler for clients, servers and proxies; the standard way to find lag.",
+      "loaders": [
+        "fabric",
+        "neoforge",
+        "forge"
+      ],
+      "recommended": true,
+      "meta": {
+        "stars": 1349,
+        "lastPush": "2026-11-25T19:18:33Z",
+        "archived": false,
+        "license": "GPL-3.0",
+        "description": "A performance profiler for Minecraft clients, servers, and proxies."
+      }
+    },
+    {
+      "id": "starlight",
+      "name": "Starlight",
+      "category": "performance",
+      "repo": "github:PaperMC/Starlight",
+      "summary": "Light engine rewrite.",
+      "supersededBy": "the vanilla light engine (Mojang adopted the approach in 1.20)",
+      "note": "Do not use on modern versions.",
+      "meta": {
+        "stars": 1251,
+        "lastPush": "2024-03-08T12:47:55Z",
+        "archived": true,
+        "license": "custom",
+        "description": "Rewrites the light engine to fix lighting performance and lighting errors"
+      }
+    },
+    {
+      "id": "phosphor",
+      "name": "Phosphor",
+      "category": "performance",
+      "repo": "github:CaffeineMC/phosphor-fabric",
+      "summary": "Lighting performance mod.",
+      "supersededBy": "Starlight, then the vanilla light engine",
+      "meta": {
+        "stars": 1095,
+        "lastPush": "2024-01-28T07:57:01Z",
+        "archived": true,
+        "license": "LGPL-3.0",
+        "description": "A Fabric mod designed to dramatically improve the performance of Minecraft's lighting engine while fixing many bugs"
+      }
+    },
+    {
+      "id": "ae2",
+      "name": "Applied Energistics 2",
+      "category": "technology",
+      "repo": "github:AppliedEnergistics/Applied-Energistics-2",
+      "summary": "Digital storage, autocrafting and ME networks.",
+      "loaders": [
+        "neoforge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "grid/network graphs",
+        "large GUI systems"
+      ],
+      "meta": {
+        "stars": 1848,
+        "lastPush": "2026-12-01T01:54:22Z",
+        "archived": false,
+        "license": "custom",
+        "description": "A Minecraft Mod about Matter, Energy and using them to conquer the world.."
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create",
+      "category": "technology",
+      "repo": "github:Creators-of-Create/Create",
+      "summary": "Mechanical engineering: kinetics, belts, trains, contraptions.",
+      "loaders": [
+        "neoforge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "kinetic networks",
+        "moving block contraptions",
+        "Ponder scenes"
+      ],
+      "meta": {
+        "stars": 4645,
+        "lastPush": "2026-11-17T03:23:05Z",
+        "archived": false,
+        "license": "custom",
+        "description": "[NeoForge Mod] Building Tools and Aesthetic Technology"
+      }
+    },
+    {
+      "id": "mekanism",
+      "name": "Mekanism",
+      "category": "technology",
+      "repo": "github:mekanism/Mekanism",
+      "summary": "Machines, factories, digital miner, fission and fusion reactors.",
+      "loaders": [
+        "neoforge"
+      ],
+      "studyFor": [
+        "multiblocks",
+        "chemical/energy transfer",
+        "datagen at scale"
+      ],
+      "meta": {
+        "stars": 1714,
+        "lastPush": "2026-11-28T05:39:53Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "A mod for Minecraft"
+      }
+    },
+    {
+      "id": "immersive-engineering",
+      "name": "Immersive Engineering",
+      "category": "technology",
+      "repo": "github:BluSunrize/ImmersiveEngineering",
+      "summary": "Realistic machinery, wires and power grids, excavators.",
+      "loaders": [
+        "neoforge"
+      ],
+      "studyFor": [
+        "wire rendering",
+        "multiblocks"
+      ],
+      "meta": {
+        "stars": 857,
+        "lastPush": "2025-08-18T19:59:50Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Wires, transformers, high voltage! Bzzzzt!"
+      }
+    },
+    {
+      "id": "buildcraft",
+      "name": "BuildCraft",
+      "category": "technology",
+      "repo": "github:BuildCraft/BuildCraft",
+      "summary": "The classic pipes and automation mod.",
+      "statusOverride": "stale",
+      "note": "Mostly legacy versions; useful as history.",
+      "meta": {
+        "stars": 1370,
+        "lastPush": "2026-05-23T02:38:56Z",
+        "archived": false,
+        "license": "custom",
+        "description": "BuildCraft"
+      }
+    },
+    {
+      "id": "refined-storage-2",
+      "name": "Refined Storage 2",
+      "category": "technology",
+      "repo": "github:refinedmods/refinedstorage2",
+      "summary": "Network-based mass storage for items and fluids; clean multi-loader architecture.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "studyFor": [
+        "multi-loader architecture",
+        "testable core modules"
+      ],
+      "meta": {
+        "stars": 281,
+        "lastPush": "2026-10-14T13:18:37Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "Refined Storage is a mass storage mod for Minecraft that offers the player a network-based storage system, allowing them to store items and fluids on a massively expandable device network."
+      }
+    },
+    {
+      "id": "refined-storage-1",
+      "name": "Refined Storage 1.x",
+      "category": "technology",
+      "repo": "github:refinedmods/refinedstorage",
+      "summary": "Refined Storage for 1.20.1 and older.",
+      "supersededBy": "Refined Storage 2",
+      "meta": {
+        "stars": 376,
+        "lastPush": "2025-04-05T09:24:06Z",
+        "archived": true,
+        "license": "MIT",
+        "description": "Refined Storage v1.x for Minecraft 1.20.1 and below."
+      }
+    },
+    {
+      "id": "botania",
+      "name": "Botania",
+      "category": "magic",
+      "repo": "github:VazkiiMods/Botania",
+      "summary": "Nature magic: functional flowers, mana, automation, boss fights. Multi-loader.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "game design",
+        "multi-loader with Xplat"
+      ],
+      "meta": {
+        "stars": 1481,
+        "lastPush": "2026-12-01T12:38:03Z",
+        "archived": false,
+        "license": "custom",
+        "description": "A tech mod for Minecraft themed around the magic of nature and plant life."
+      }
+    },
+    {
+      "id": "ars-nouveau",
+      "name": "Ars Nouveau",
+      "category": "magic",
+      "repo": "github:baileyholl/Ars-Nouveau",
+      "summary": "Spell crafting, summons and magical automation.",
+      "loaders": [
+        "neoforge"
+      ],
+      "studyFor": [
+        "spell composition APIs",
+        "GeckoLib animation"
+      ],
+      "meta": {
+        "stars": 284,
+        "lastPush": "2026-11-30T16:04:53Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Repository for the Ars Nouveau minecraft mod. https://www.curseforge.com/minecraft/mc-mods/ars-nouveau"
+      }
+    },
+    {
+      "id": "blood-magic",
+      "name": "Blood Magic",
+      "category": "magic",
+      "repo": "github:WayofTime/BloodMagic",
+      "summary": "Ritual-based dark magic.",
+      "loaders": [
+        "neoforge"
+      ],
+      "meta": {
+        "stars": 319,
+        "lastPush": "2026-07-26T21:28:07Z",
+        "archived": false,
+        "license": "CC-BY-4.0",
+        "description": "The place where all of my mod stuffs is!"
+      }
+    },
+    {
+      "id": "psi",
+      "name": "Psi",
+      "category": "magic",
+      "repo": "github:VazkiiMods/Psi",
+      "summary": "Programmable spells with vector math and stack-based processing.",
+      "loaders": [
+        "neoforge"
+      ],
+      "note": "No SPDX license detected; check the repo before reusing code.",
+      "meta": {
+        "stars": 340,
+        "lastPush": "2026-11-18T15:25:58Z",
+        "archived": false,
+        "description": "Spellcrafting mod for Minecraft based around Vector math and stack-based processing"
+      }
+    },
+    {
+      "id": "occultism",
+      "name": "Occultism",
+      "category": "magic",
+      "repo": "github:klikli-dev/occultism",
+      "summary": "Demon summoning and magical automation.",
+      "loaders": [
+        "neoforge"
+      ],
+      "studyFor": [
+        "entity AI jobs",
+        "Modonomicon books"
+      ],
+      "meta": {
+        "stars": 103,
+        "lastPush": "2026-11-29T18:17:49Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "A magic mod inspired by the world of Jonathan Stroud's Bartimaeus. With the help of occult rituals players can summon entities from the \"Other Side\" to perform magic."
+      }
+    },
+    {
+      "id": "terralith",
+      "name": "Terralith",
+      "category": "worldgen",
+      "repo": "github:Stardust-Labs-MC/Terralith",
+      "summary": "Overworld terrain overhaul built almost entirely as a datapack.",
+      "studyFor": [
+        "data-driven worldgen",
+        "density functions"
+      ],
+      "meta": {
+        "stars": 188,
+        "lastPush": "2025-02-07T19:22:01Z",
+        "archived": false,
+        "license": "custom",
+        "description": "A popular Minecraft worldgen datapack for the Overworld"
+      }
+    },
+    {
+      "id": "tectonic",
+      "name": "Tectonic",
+      "category": "worldgen",
+      "repo": "github:Apollounknowndev/tectonic",
+      "summary": "Mountain ranges, underground rivers and terrain shaping.",
+      "studyFor": [
+        "noise settings"
+      ],
+      "note": "No SPDX license detected; check the repo before reusing code.",
+      "meta": {
+        "stars": 164,
+        "lastPush": "2026-11-07T01:43:37Z",
+        "archived": false,
+        "description": " Enhanced terrain generation with mountain ranges, underground rivers, and more"
+      }
+    },
+    {
+      "id": "biomes-o-plenty",
+      "name": "Biomes O' Plenty",
+      "category": "worldgen",
+      "repo": "github:Glitchfiend/BiomesOPlenty",
+      "summary": "50+ new biomes; long-running multi-loader worldgen mod.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "studyFor": [
+        "biome injection",
+        "TerraBlender regions"
+      ],
+      "meta": {
+        "stars": 909,
+        "lastPush": "2026-11-25T03:23:51Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Minecraft mod that adds over 50 new biomes to the game."
+      }
+    },
+    {
+      "id": "regions-unexplored",
+      "name": "Regions Unexplored",
+      "category": "worldgen",
+      "repo": "github:UHQ-GAMES-MODS/RegionsUnexplored",
+      "summary": "Overworld and Nether biome expansion.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "note": "No SPDX license detected; check the repo before reusing code.",
+      "meta": {
+        "stars": 11,
+        "lastPush": "2026-03-08T03:58:49Z",
+        "archived": false,
+        "description": "Regions Unexplored is a biome mod that adds upon new biomes in the Overworld and the Nether."
+      }
+    },
+    {
+      "id": "byg",
+      "name": "Oh The Biomes We've Gone (BYG)",
+      "category": "worldgen",
+      "repo": "github:Potion-Studios/BYG",
+      "summary": "Large biome collection.",
+      "note": "Moved to Potion-Studios; read-only reference.",
+      "meta": {
+        "stars": 243,
+        "lastPush": "2024-11-24T20:40:05Z",
+        "archived": true,
+        "license": "custom",
+        "description": "Download it here: https://www.curseforge.com/minecraft/mc-mods/oh-the-biomes-youll-go"
+      }
+    },
+    {
+      "id": "twilight-forest",
+      "name": "The Twilight Forest",
+      "category": "adventure",
+      "repo": "github:TeamTwilight/twilightforest",
+      "summary": "Dimension with bosses, dungeons and progression.",
+      "loaders": [
+        "neoforge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "custom dimensions",
+        "structure generation",
+        "boss design"
+      ],
+      "meta": {
+        "stars": 790,
+        "lastPush": "2026-12-01T02:43:35Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Twilight Forest repository"
+      }
+    },
+    {
+      "id": "minecolonies",
+      "name": "MineColonies",
+      "category": "adventure",
+      "repo": "github:ldtteam/minecolonies",
+      "summary": "NPC colonies with workers, logistics and buildings.",
+      "loaders": [
+        "neoforge"
+      ],
+      "studyFor": [
+        "large-scale NPC AI",
+        "job systems",
+        "pathfinding"
+      ],
+      "meta": {
+        "stars": 888,
+        "lastPush": "2026-12-01T11:19:10Z",
+        "archived": false,
+        "license": "GPL-3.0",
+        "description": "Minecolonies minecraft mod"
+      }
+    },
+    {
+      "id": "bumblezone",
+      "name": "The Bumblezone",
+      "category": "adventure",
+      "repo": "github:TelepathicGrunt/Bumblezone",
+      "summary": "Bee-themed dimension; multi-loader.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "studyFor": [
+        "dimension worldgen",
+        "multi-loader"
+      ],
+      "meta": {
+        "stars": 200,
+        "lastPush": "2026-12-01T12:49:59Z",
+        "archived": false,
+        "license": "LGPL-3.0",
+        "description": "A bee dimension just for fun!"
+      }
+    },
+    {
+      "id": "jei",
+      "name": "Just Enough Items (JEI)",
+      "category": "qol",
+      "repo": "github:mezz/JustEnoughItems",
+      "summary": "Item and recipe viewer; plugin API used by most content mods.",
+      "loaders": [
+        "fabric",
+        "neoforge",
+        "forge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "plugin APIs",
+        "recipe categories"
+      ],
+      "meta": {
+        "stars": 1062,
+        "lastPush": "2026-11-29T08:14:35Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "Item and Recipe viewing mod for Minecraft"
+      }
+    },
+    {
+      "id": "emi",
+      "name": "EMI",
+      "category": "qol",
+      "repo": "github:emilyploszaj/emi",
+      "summary": "Featureful, accessible item and recipe viewer.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "meta": {
+        "stars": 416,
+        "lastPush": "2026-11-22T23:29:13Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "A featureful and accessible item and recipe viewer"
+      }
+    },
+    {
+      "id": "rei",
+      "name": "Roughly Enough Items (REI)",
+      "category": "qol",
+      "repo": "github:shedaniel/RoughlyEnoughItems",
+      "summary": "Configurable recipe viewer.",
+      "loaders": [
+        "fabric",
+        "neoforge",
+        "forge"
+      ],
+      "meta": {
+        "stars": 471,
+        "lastPush": "2026-10-07T16:35:22Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Clean and Configurable. Your recipe viewer mod for 1.13+."
+      }
+    },
+    {
+      "id": "jade",
+      "name": "Jade",
+      "category": "qol",
+      "repo": "github:Snownee/Jade",
+      "summary": "Shows what you are looking at (Hwyla fork) with a provider API.",
+      "loaders": [
+        "fabric",
+        "neoforge",
+        "forge"
+      ],
+      "meta": {
+        "stars": 342,
+        "lastPush": "2026-11-13T22:18:56Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Minecraft mod that shows what you are looking at. (Hwyla fork)"
+      }
+    },
+    {
+      "id": "mouse-tweaks",
+      "name": "Mouse Tweaks",
+      "category": "qol",
+      "repo": "github:YaLTeR/MouseTweaks",
+      "summary": "Inventory management improvements.",
+      "loaders": [
+        "fabric",
+        "neoforge",
+        "forge"
+      ],
+      "meta": {
+        "stars": 219,
+        "lastPush": "2026-09-20T19:23:10Z",
+        "archived": false,
+        "license": "BSD-3-Clause",
+        "description": "A Minecraft mod that enhances inventory management."
+      }
+    },
+    {
+      "id": "quark",
+      "name": "Quark",
+      "category": "qol",
+      "repo": "github:VazkiiMods/Quark",
+      "summary": "Hundreds of vanilla-friendly features with a module system.",
+      "loaders": [
+        "neoforge"
+      ],
+      "studyFor": [
+        "feature modules and config"
+      ],
+      "meta": {
+        "stars": 649,
+        "lastPush": "2026-11-30T13:17:34Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Small things, improving Minecraft without changing the core gameplay."
+      }
+    },
+    {
+      "id": "patchouli",
+      "name": "Patchouli",
+      "category": "qol",
+      "repo": "github:VazkiiMods/Patchouli",
+      "summary": "Data-driven in-game documentation books for mods and packs.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "meta": {
+        "stars": 395,
+        "lastPush": "2026-11-17T21:42:40Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Accessible, Data-Driven, Dependency-Free Documentation for Minecraft Modders and Pack Makers"
+      }
+    },
+    {
+      "id": "modmenu",
+      "name": "Mod Menu",
+      "category": "qol",
+      "repo": "github:TerraformersMC/ModMenu",
+      "summary": "Mod list and config screen entry point for Fabric.",
+      "loaders": [
+        "fabric"
+      ],
+      "meta": {
+        "stars": 689,
+        "lastPush": "2026-12-01T05:53:38Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "A menu for, you guessed it, mods!"
+      }
+    },
+    {
+      "id": "cobblemon",
+      "name": "Cobblemon",
+      "category": "creatures",
+      "repo": "gitlab:cable-mc/cobblemon",
+      "summary": "Open-source (MPL-2.0) Pokémon-inspired mod in Kotlin: battles, breeding, models and animations.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "Kotlin multi-loader",
+        "entity animation",
+        "battle systems"
+      ],
+      "meta": {
+        "stars": 223,
+        "lastPush": "2026-12-01T13:32:20.543Z",
+        "license": "MPL-2.0",
+        "description": "An open-source Pokémon mod for Minecraft Java Edition, written in Kotlin for Fabric and Forge."
+      }
+    },
+    {
+      "id": "geyser",
+      "name": "Geyser",
+      "category": "servers",
+      "repo": "github:GeyserMC/Geyser",
+      "summary": "Lets Bedrock clients join Java servers.",
+      "studyFor": [
+        "protocol translation"
+      ],
+      "meta": {
+        "stars": 5985,
+        "lastPush": "2026-11-30T17:08:21Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "A bridge/proxy allowing you to connect to Minecraft: Java Edition servers with Minecraft: Bedrock Edition."
+      }
+    },
+    {
+      "id": "viaversion",
+      "name": "ViaVersion",
+      "category": "servers",
+      "repo": "github:ViaVersion/ViaVersion",
+      "summary": "Newer clients on older servers.",
+      "studyFor": [
+        "protocol versioning"
+      ],
+      "meta": {
+        "stars": 1657,
+        "lastPush": "2026-11-26T20:37:22Z",
+        "archived": false,
+        "license": "GPL-3.0",
+        "description": "Allows of newer clients to connect to older server versions for Minecraft servers."
+      }
+    },
+    {
+      "id": "velocity",
+      "name": "Velocity",
+      "category": "servers",
+      "repo": "github:PaperMC/Velocity",
+      "summary": "Modern server proxy.",
+      "meta": {
+        "stars": 2294,
+        "lastPush": "2026-11-29T14:42:06Z",
+        "archived": false,
+        "license": "GPL-3.0",
+        "description": "The modern, next-generation Minecraft server proxy."
+      }
+    },
+    {
+      "id": "paper",
+      "name": "Paper",
+      "category": "servers",
+      "repo": "github:PaperMC/Paper",
+      "summary": "High-performance server software (plugins, not mods).",
+      "meta": {
+        "stars": 12848,
+        "lastPush": "2026-12-01T12:40:09Z",
+        "archived": false,
+        "license": "custom",
+        "description": "The most widely used, high performance Minecraft server that aims to fix gameplay and mechanics inconsistencies"
+      }
+    },
+    {
+      "id": "kubejs",
+      "name": "KubeJS",
+      "category": "assets",
+      "repo": "github:kube-mods/kubejs",
+      "summary": "JavaScript scripting for modpacks: recipes, tags, events.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "meta": {
+        "stars": 484,
+        "lastPush": "2026-11-15T00:48:19Z",
+        "archived": false,
+        "license": "LGPL-3.0"
+      }
+    },
+    {
+      "id": "blockbench",
+      "name": "Blockbench",
+      "category": "assets",
+      "repo": "github:JannisX11/blockbench",
+      "url": "https://www.blockbench.net/",
+      "summary": "Low-poly 3D model editor with Java block/item and entity formats.",
+      "recommended": true,
+      "meta": {
+        "stars": 6280,
+        "lastPush": "2026-11-30T22:57:15Z",
+        "archived": false,
+        "license": "GPL-3.0",
+        "description": "Blockbench - A low poly 3D model editor"
+      }
+    },
+    {
+      "id": "libresprite",
+      "name": "LibreSprite",
+      "category": "assets",
+      "repo": "github:LibreSprite/LibreSprite",
+      "summary": "Open-source pixel art and animated sprite editor (GPLv2 Aseprite fork).",
+      "meta": {
+        "stars": 8904,
+        "lastPush": "2026-11-21T13:50:46Z",
+        "archived": false,
+        "license": "GPL-2.0",
+        "description": "Animated sprite editor & pixel art tool -- Fork of the last GPLv2 commit of Aseprite"
+      }
+    },
+    {
+      "id": "mod-publish-plugin",
+      "name": "mod-publish-plugin",
+      "category": "assets",
+      "repo": "github:modmuss50/mod-publish-plugin",
+      "summary": "Gradle plugin to publish to Modrinth, CurseForge and GitHub.",
+      "recommended": true,
+      "meta": {
+        "stars": 128,
+        "lastPush": "2026-09-21T08:36:17Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "A Gradle plugin to publish mods to a range of destinations"
+      }
+    },
+    {
+      "id": "mc-publish",
+      "name": "mc-publish",
+      "category": "assets",
+      "repo": "github:Kira-NT/mc-publish",
+      "summary": "GitHub Action to publish to Modrinth, CurseForge and GitHub releases.",
+      "meta": {
+        "stars": 323,
+        "lastPush": "2026-10-22T16:00:22Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "🚀 Your one-stop GitHub Action for seamless Minecraft project publication across various platforms"
+      }
+    },
+    {
+      "id": "useful-mods",
+      "name": "UsefulMods",
+      "category": "collections",
+      "repo": "github:TheUsefulLists/UsefulMods",
+      "summary": "Curated list of popular mods.",
+      "meta": {
+        "stars": 2389,
+        "lastPush": "2025-12-21T07:37:21Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "Just a list of useful mods"
+      }
+    },
+    {
+      "id": "github-topic-fabric",
+      "name": "GitHub topic: fabric",
+      "category": "collections",
+      "url": "https://github.com/topics/fabric",
+      "summary": "Fabric-tagged repositories."
+    },
+    {
+      "id": "github-topic-neoforge",
+      "name": "GitHub topic: neoforge",
+      "category": "collections",
+      "url": "https://github.com/topics/neoforge",
+      "summary": "NeoForge-tagged repositories."
+    },
+    {
+      "id": "github-search-mods",
+      "name": "GitHub search: minecraft mod",
+      "category": "collections",
+      "url": "https://github.com/search?q=minecraft+mod&type=repositories&s=updated",
+      "summary": "Recently updated Minecraft mod repositories."
+    },
+    {
+      "id": "gitlab-fabricmc",
+      "name": "FabricMC on GitLab",
+      "category": "collections",
+      "url": "https://gitlab.com/fabricmc",
+      "summary": "Mirrors of Fabric projects; development happens on GitHub."
+    },
+    {
+      "id": "gitlab-search-minecraft",
+      "name": "GitLab search: minecraft",
+      "category": "collections",
+      "url": "https://gitlab.com/explore/projects?search=minecraft&sort=latest_activity_desc",
+      "summary": "Minecraft projects hosted on GitLab."
+    },
+    {
+      "id": "gitlab-search-fabric",
+      "name": "GitLab search: fabric",
+      "category": "collections",
+      "url": "https://gitlab.com/explore/projects?search=fabric&sort=latest_activity_desc",
+      "summary": "Fabric-related GitLab projects."
+    },
+    {
+      "id": "gitlab-search-quilt",
+      "name": "GitLab search: quilt",
+      "category": "collections",
+      "url": "https://gitlab.com/explore/projects?search=quilt&sort=latest_activity_desc",
+      "summary": "Quilt-related GitLab projects."
+    },
+    {
+      "id": "modrinth",
+      "name": "Modrinth (filter: open source)",
+      "category": "collections",
+      "url": "https://modrinth.com/mods?l=open_source",
+      "summary": "Modrinth's open-source filter, linking each mod to its source."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Pixelmon Reforged",
+      "reason": "Not open source (closed-source project; the listed GitHub organisation does not exist)."
+    },
+    {
+      "name": "Blue Skies",
+      "reason": "Not open source; no public source repository."
+    }
+  ],
+  "refreshedAt": "2026-12-01T14:07:21.088Z"
+}

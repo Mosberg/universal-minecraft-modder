@@ -35,3 +35,8 @@ templates/**/run/**
 templates/**/runs/**
 templates/**/.vscode/**
 templates/**/bin/**
+scripts/refresh-catalog.mjs
+scripts/gen-catalog-docs.mjs
+CONTRIBUTING.md
+.editorconfig
+.markdownlint.jsonc

@@ -124,3 +124,25 @@ test("versions: planUpdates and applyVersions", () => {
 test("project: parseIncludes", () => {
   assert.deepEqual(parseIncludes(`include("common", "fabric")\ninclude ':neoforge'\ninclude 'a:b'`), ["common", "fabric", "neoforge", "a/b"]);
 });
+
+test("catalog: well-formed, unique ids, valid categories and repos", async () => {
+  const { loadCatalog, parseRepo, searchCatalog, entryStatus } = await import("../scripts/lib/catalog.mjs");
+  const catalog = loadCatalog();
+  const categories = new Set(catalog.categories.map(c => c.id));
+  const ids = new Set();
+  for (const e of catalog.entries) {
+    assert.ok(!ids.has(e.id), `duplicate id ${e.id}`);
+    ids.add(e.id);
+    assert.ok(categories.has(e.category), `${e.id}: unknown category ${e.category}`);
+    assert.ok(e.summary, `${e.id}: summary required`);
+    assert.ok(e.repo || e.url, `${e.id}: repo or url required`);
+    if (e.repo) assert.match(parseRepo(e.repo).url, /^https:\/\/(github|gitlab)\.com\/[\w.-]+\/[\w.-]+$/);
+    for (const l of e.loaders ?? []) assert.ok(["fabric", "neoforge", "forge", "quilt"].includes(l), `${e.id}: loader ${l}`);
+  }
+  assert.equal(entryStatus({ id: "x", repo: "github:a/b", meta: { archived: true } }), "archived");
+  assert.equal(entryStatus({ id: "x", repo: "github:a/b", meta: { lastPush: "2020-01-01T00:00:00Z" } }), "stale");
+  const multiblock = searchCatalog(catalog, { query: "multiblocks" }).map(r => r.id);
+  assert.ok(multiblock.includes("mekanism"));
+  assert.ok(!searchCatalog(catalog, { query: "starlight" }).length, "archived entries hidden by default");
+  assert.ok(searchCatalog(catalog, { query: "starlight", includeInactive: true }).length);
+});

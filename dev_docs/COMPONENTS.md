@@ -1,6 +1,18 @@
-# Required
+# Component Inventory: Minecraft Java Mod Development (2026)
 
-## 1. Minecraft: Java Edition (Client & Server Base)
+Required, recommended and optional components for building Minecraft Java mods with this toolkit. Each entry covers purpose, installation, version requirements, alternatives and priority.
+
+> **Status, verified 2026-12-01.** Current stable toolchain for Minecraft **26.3**, the latest release; 26.4 is in
+> pre-release: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6 (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1,
+> Fabric API 0.167.0+26.3, NeoForge 26.3.0.118 with ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41.
+> Versions in the text below are minimums or were correct when it was researched. For live values, run
+> `node scripts/umm.mjs versions --mc 26.3` or use Mod Studio's **Versions** tab. "`um`" commands refer to the
+> separate [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) CLI. This
+> repository's equivalents are `umm validate` (including the secret scan), `umm versions` and `umm new`.
+
+## Required
+
+### 1. Minecraft: Java Edition (Client & Server Base)
 
 - **Name:** Minecraft: Java Edition
 - **Category:** Runtime / Core Game Engine & Target Platform
@@ -12,7 +24,7 @@
 
 - **Installation method:** Install via the official Minecraft Launcher or dedicated server distribution from Minecraft.net.
 
-- **Official website/repository:** `[https://www.minecraft.net/](https://www.minecraft.net/)`.
+- **Official website/repository:** <https://www.minecraft.net/>.
 
 - **Version requirements:** Targets `26.1`–`26.3` (unobfuscated Game Drop era) or legacy `1.20.1`–`1.21.11` (obfuscated era).
 
@@ -29,7 +41,7 @@
 
 - **Implementation priority:** P0 — Immediate foundation.
 
-## 2. Java Development Kit (JDK 25 / JDK 21 / JDK 17)
+### 2. Java Development Kit (JDK 25 / JDK 21 / JDK 17)
 
 - **Name:** Java Development Kit (Eclipse Temurin / Microsoft OpenJDK)
 - **Category:** Runtime / Compiler
@@ -41,7 +53,7 @@
 
 - **Installation method:** Install via Adoptium Eclipse Temurin, Microsoft OpenJDK, SDKMAN!, or IntelliJ IDEA's toolchain downloader.
 
-- **Official website/repository:** `[https://adoptium.net/](https://adoptium.net/)` or `[https://www.microsoft.com/openjdk](https://www.microsoft.com/openjdk)`.
+- **Official website/repository:** <https://adoptium.net/> or <https://www.microsoft.com/openjdk>.
 
 - **Version requirements:** JDK 25 (class file major version `69.0`) for Minecraft `26.1+`; JDK 21 for `1.21.x`; JDK 17 for `1.20.1`.
 
@@ -58,7 +70,7 @@
 
 - **Implementation priority:** P0 — Immediate foundation.
 
-## 3. Gradle Build Tool & Wrapper (`gradlew`)
+### 3. Gradle Build Tool & Wrapper (`gradlew`)
 
 - **Name:** Gradle (with `gradle-wrapper.properties`)
 - **Category:** Build Tool / Automation Tool
@@ -70,7 +82,7 @@
 
 - **Installation method:** Use the project's committed `./gradlew` / `gradlew.bat` wrapper or install Gradle globally.
 
-- **Official website/repository:** `[https://gradle.org/](https://gradle.org/)`.
+- **Official website/repository:** <https://gradle.org/>.
 
 - **Version requirements:** Gradle `9.4.0+` for unobfuscated Fabric Loom (`26.1+`); Gradle `9.1.0+` for NeoForge ModDevGradle `2.0.134+` on `26.1+`; Gradle `8.x` for ForgeGradle 6 (`1.20.1`).
 
@@ -87,7 +99,7 @@
 
 - **Implementation priority:** P0 — Immediate foundation.
 
-## 4. Target Mod Loader & Plugin (Fabric Loom / NeoForge ModDevGradle / ForgeGradle)
+### 4. Target Mod Loader & Plugin (Fabric Loom / NeoForge ModDevGradle / ForgeGradle)
 
 - **Name:** Fabric (`net.fabricmc.fabric-loom`), NeoForge (`net.neoforged.moddev`), or MinecraftForge (`ForgeGradle`)
 - **Category:** Framework / SDK / Build Plugin
@@ -99,7 +111,7 @@
 
 - **Installation method:** Declare the loader plugin and loader/API dependencies in `build.gradle` / `gradle.properties`.
 
-- **Official website/repository:** `[https://fabricmc.net/](https://fabricmc.net/)`, `[https://neoforged.net/](https://neoforged.net/)`, `[https://files.minecraftforge.net/net/minecraftforge/forge/](https://files.minecraftforge.net/net/minecraftforge/forge/)`.
+- **Official website/repository:** <https://fabricmc.net/>, <https://neoforged.net/>, <https://files.minecraftforge.net/net/minecraftforge/forge/>.
 
 - **Version requirements:** Fabric Loom `1.15+` (`net.fabricmc.fabric-loom`) for `26.1+` or `net.fabricmc.fabric-loom-remap` for `<= 1.21.11`; NeoForge MDG `2.0.134+` for `26.1+`; ForgeGradle 6 (`1.20.1`) or ForgeGradle 7 / MDG `legacyforge`.
 
@@ -117,7 +129,7 @@
 
 - **Implementation priority:** P0 — Immediate foundation.
 
-## 5. Mod Metadata Manifest (`fabric.mod.json` / `neoforge.mods.toml` / `mods.toml`)
+### 5. Mod Metadata Manifest (`fabric.mod.json` / `neoforge.mods.toml` / `mods.toml`)
 
 - **Name:** Mod Descriptor Manifest
 - **Category:** Configuration File
@@ -129,7 +141,7 @@
 
 - **Installation method:** Create at `src/main/resources/fabric.mod.json` (Fabric) or `src/main/resources/META-INF/neoforge.mods.toml` / `mods.toml` (NeoForge/Forge).
 
-- **Official website/repository:** `[https://docs.fabricmc.net/develop/loader/fabric-mod-json](https://docs.fabricmc.net/develop/loader/fabric-mod-json)` and `[https://docs.neoforged.net/docs/gettingstarted/modfiles](https://docs.neoforged.net/docs/gettingstarted/modfiles)`.
+- **Official website/repository:** <https://docs.fabricmc.net/develop/loader/fabric-mod-json> and <https://docs.neoforged.net/docs/gettingstarted/modfiles>.
 
 - **Version requirements:** `schemaVersion: 1` for `fabric.mod.json`; NeoForge format for `1.20.5+` / `26.x`.
 
@@ -147,7 +159,7 @@
 
 - **Implementation priority:** P0 — Immediate foundation.
 
-## 6. Git Version Control
+### 6. Git Version Control
 
 - **Name:** Git
 - **Category:** Version Control Tool
@@ -157,9 +169,9 @@
 
 - **Required / Recommended / Optional status:** Required.
 
-- **Installation method:** Install via OS package manager, Git for Windows, Xcode CLT, or `[https://git-scm.com/](https://git-scm.com/)`.
+- **Installation method:** Install via OS package manager, Git for Windows, Xcode CLT, or <https://git-scm.com/>.
 
-- **Official website/repository:** `[https://git-scm.com/](https://git-scm.com/)`.
+- **Official website/repository:** <https://git-scm.com/>.
 - **Version requirements:** Modern Git `2.x` release.
 - **Dependencies or prerequisites:** Local filesystem and `.gitignore` rules.
 - **Compatibility notes:** Always commit or stash working changes before running `./gradlew migrateMappings` or agent edits.
@@ -175,9 +187,9 @@
 
 ---
 
-# Recommended
+## Recommended
 
-## 1. IntelliJ IDEA (with Minecraft Development / MCDev Plugin)
+### 1. IntelliJ IDEA (with Minecraft Development / MCDev Plugin)
 
 - **Name:** IntelliJ IDEA (2025.3+) & MCDev Plugin
 - **Category:** Development Tool / IDE Extension
@@ -187,9 +199,9 @@
 
 - **Required / Recommended / Optional status:** Recommended.
 
-- **Installation method:** Install IntelliJ IDEA from JetBrains Toolbox or `[https://www.jetbrains.com/idea/](https://www.jetbrains.com/idea/)`, then install MCDev from the JetBrains Marketplace.
+- **Installation method:** Install IntelliJ IDEA from JetBrains Toolbox or <https://www.jetbrains.com/idea/>, then install MCDev from the JetBrains Marketplace.
 
-- **Official website/repository:** `[https://www.jetbrains.com/idea/](https://www.jetbrains.com/idea/)`.
+- **Official website/repository:** <https://www.jetbrains.com/idea/>.
 - **Version requirements:** IntelliJ IDEA `2025.3+` recommended for `26.x` / Java 25 and Mixin workflows.
 
 - **Dependencies or prerequisites:** Configured Project SDK and Gradle JVM set to Java 25 for `26.x` projects.
@@ -206,7 +218,7 @@
 
 - **Implementation priority:** P1 — High impact on daily productivity.
 
-## 2. `rehan-remade/universal-modder` & `um` CLI
+### 2. `rehan-remade/universal-modder` & `um` CLI
 
 - **Name:** Universal Modder (`universal-modder` + `um` CLI + `agents/` + `skills/`)
 - **Category:** CLI Utilities / Automation Tools / AI Orchestration Framework
@@ -216,9 +228,9 @@
 
 - **Required / Recommended / Optional status:** Recommended.
 
-- **Installation method:** Install CLI via `uv tool install git+[https://github.com/rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder)` or `pipx`, and install agent plugin/skills via `npx skills add [https://github.com/rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder)` or clone/plugin flags.
+- **Installation method:** Install CLI via `uv tool install git+<https://github.com/rehan-remade/universal-modder>` or `pipx`, and install agent plugin/skills via `npx skills add <https://github.com/rehan-remade/universal-modder>` or clone/plugin flags.
 
-- **Official website/repository:** `[https://github.com/rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder)`.
+- **Official website/repository:** <https://github.com/rehan-remade/universal-modder>.
 
 - **Version requirements:** Python `3.10+`, Git, `ffmpeg` (optional Blender for 3D renders).
 
@@ -235,7 +247,7 @@
 
 - **Implementation priority:** P1 — Essential for AI-assisted and cross-game/porting workflows.
 
-## 3. MixinExtras & Access Wideners / Access Transformers
+### 3. MixinExtras & Access Wideners / Access Transformers
 
 - **Name:** MixinExtras + Access Wideners (Fabric) / Access Transformers (NeoForge & Forge)
 - **Category:** Libraries / Bytecode & Access Modification Tools
@@ -247,7 +259,7 @@
 
 - **Installation method:** Rely on MixinExtras bundled with modern Fabric Loader (`0.5.0+` bundled since Loader `0.17.0`) or declare dependencies/AT configs in Gradle and manifest files.
 
-- **Official website/repository:** `[https://github.com/LlamaLad7/MixinExtras](https://github.com/LlamaLad7/MixinExtras)`, `[https://docs.fabricmc.net/develop/class-tweakers/access-widening](https://docs.fabricmc.net/develop/class-tweakers/access-widening)`, `[https://docs.neoforged.net/toolchain/docs/plugins/mdg/](https://docs.neoforged.net/toolchain/docs/plugins/mdg/)`.
+- **Official website/repository:** <https://github.com/LlamaLad7/MixinExtras>, <https://docs.fabricmc.net/develop/class-tweakers/access-widening>, <https://docs.neoforged.net/toolchain/docs/plugins/mdg/>.
 
 - **Version requirements:** MixinExtras `0.5.0+` (for Expressions support on Fabric Loader `0.17.0+`); `META-INF/accesstransformer.cfg` for NeoForge/Forge.
 
@@ -265,7 +277,7 @@
 
 - **Implementation priority:** P1 — Core technique for non-invasive vanilla integration.
 
-## 4. Multi-Loader Architecture (`jaredlll08/MultiLoader-Template` or Architectury Loom + Stonecutter)
+### 4. Multi-Loader Architecture (`jaredlll08/MultiLoader-Template` or Architectury Loom + Stonecutter)
 
 - **Name:** Multi-Loader / Multi-Version Template (`ServiceLoader` common source set or Architectury Loom + Stonecutter)
 - **Category:** Frameworks / Build Architecture / Code Organization
@@ -277,7 +289,7 @@
 
 - **Installation method:** Clone or scaffold from `jaredlll08/MultiLoader-Template` (`common` + `neoforge` + `fabric` via `ServiceLoader`) or an Architectury Loom + Stonecutter setup.
 
-- **Official website/repository:** `[https://github.com/jaredlll08/MultiLoader-Template](https://github.com/jaredlll08/MultiLoader-Template)` and `[https://github.com/ThePandaOliver/Multiloader-Template](https://github.com/ThePandaOliver/Multiloader-Template)`.
+- **Official website/repository:** <https://github.com/jaredlll08/MultiLoader-Template> and <https://github.com/ThePandaOliver/Multiloader-Template>.
 
 - **Version requirements:** Java 25 and matching Gradle/Loom/MDG versions for `26.3` targets.
 
@@ -295,7 +307,7 @@
 
 - **Implementation priority:** P1 — Essential once supporting more than one loader or version.
 
-## 5. Data Generation & Automated Testing (`GameTest` + `runServer` + Synthetic Oracles)
+### 5. Data Generation & Automated Testing (`GameTest` + `runServer` + Synthetic Oracles)
 
 - **Name:** Datagen Pipelines, In-Game `GameTest`, Dedicated Server (`runServer`), and Headless/Synthetic Test Oracles
 - **Category:** Testing Tools / Code Generators / Data Processing Tools
@@ -307,7 +319,7 @@
 
 - **Installation method:** Enable datagen entrypoints/tasks (`fabric-datagen`, NeoForge `GatherDataEvent.Client` / `runClientData`) and `@GameTest` / headless test suites in Gradle.
 
-- **Official website/repository:** `[https://wiki.fabricmc.net/tutorial:datagen_setup](https://wiki.fabricmc.net/tutorial:datagen_setup)`, `[https://docs.neoforged.net/docs/misc/gametest](https://docs.neoforged.net/docs/misc/gametest)`, `[https://docs.neoforged.net/docs/resources/](https://docs.neoforged.net/docs/resources/)`.
+- **Official website/repository:** <https://wiki.fabricmc.net/tutorial:datagen_setup>, <https://docs.neoforged.net/docs/misc/gametest>, <https://docs.neoforged.net/docs/resources/>.
 
 - **Version requirements:** NeoForge `1.21.4+` / `26.x` `GatherDataEvent.Client` and `ModelProvider` (`ExtendedModelTemplateBuilder` / `TextureMapping`); Java 25 for `26.x`.
 
@@ -325,7 +337,7 @@
 
 - **Implementation priority:** P1 — High impact on reliability and maintainability.
 
-## 6. `spark` Profiler & Mod Publishing Automation (`MC-Publish` / `modpublisher`)
+### 6. `spark` Profiler & Mod Publishing Automation (`MC-Publish` / `modpublisher`)
 
 - **Name:** `spark` Profiler & Modrinth/CurseForge Publishing Plugins (`MC-Publish` / `modpublisher`)
 - **Category:** Profiling Tools / Deployment Tools / Automation Tools
@@ -337,7 +349,7 @@
 
 - **Installation method:** Add `spark` to dev/test environments and configure `MC-Publish` or `modpublisher` in Gradle with CI secrets.
 
-- **Official website/repository:** `[https://spark.lucko.me/](https://spark.lucko.me/)`.
+- **Official website/repository:** <https://spark.lucko.me/>.
 
 - **Version requirements:** Compatible with your target Minecraft/loader release; note that full `mod-publish-plugin` Gradle DSL snippets and JFR flags were not detailed in the retrieved notebook source.
 
@@ -356,9 +368,9 @@
 
 ---
 
-# Optional
+## Optional
 
-## 1. Generative & Conversion Asset Pipeline (`um fal`, `um comfy`, `um sprixen`, `um voidless`, `um sprite`, `um render3d`, Blender, `ffmpeg`)
+### 1. Generative & Conversion Asset Pipeline (`um fal`, `um comfy`, `um sprixen`, `um voidless`, `um sprite`, `um render3d`, Blender, `ffmpeg`)
 
 - **Name:** Generative & Asset Conversion Pipeline (`um fal`, ComfyUI, Sprixen, Voidless, `um sprite`, `um render3d`, Blender, `ffmpeg`)
 - **Category:** Asset Pipelines / Content Creation Tools / Conversion Utilities
@@ -370,7 +382,7 @@
 
 - **Installation method:** Install `um` CLI and optional tools such as Blender and `ffmpeg`; configure API keys (such as `fal`) or local ComfyUI/Voidless/Sprixen setups.
 
-- **Official website/repository:** `[https://github.com/rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder)`, `[https://www.blender.org/](https://www.blender.org/)`, `[https://ffmpeg.org/](https://ffmpeg.org/)`.
+- **Official website/repository:** <https://github.com/rehan-remade/universal-modder>, <https://www.blender.org/>, <https://ffmpeg.org/>.
 
 - **Version requirements:** Python `3.10+`, `ffmpeg`, and optional Blender / local GPU runtime for ComfyUI.
 
@@ -387,7 +399,7 @@
 
 - **Implementation priority:** P3 — Add when custom media/assets are needed.
 
-## 2. Cross-Game / Headless Simulation & Passthrough Integrations (`um win`, `fakehost.py` / `fakegta.cpp`, ScriptHookV, ReShade)
+### 2. Cross-Game / Headless Simulation & Passthrough Integrations (`um win`, `fakehost.py` / `fakegta.cpp`, ScriptHookV, ReShade)
 
 - **Name:** Cross-Game Passthrough & Headless Simulation Stack (`um win`, synthetic oracles, ScriptHookV, ReShade)
 - **Category:** Third-Party Integrations / Testing Tools / Optional Enhancements
@@ -399,7 +411,7 @@
 
 - **Installation method:** Follow `universal-modder` skills (`mashup-mods`) and examples (`examples/minecraft-gta5-passthrough`) using synthetic test harnesses (`fakehost.py`, `fakegta.cpp`) and `um win`.
 
-- **Official website/repository:** `[https://github.com/rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder)`.
+- **Official website/repository:** <https://github.com/rehan-remade/universal-modder>.
 
 - **Version requirements:** Windows isolation for `um win` and Windows-only native game hooks (e.g., ScriptHookV / ReShade); Minecraft `26.3` verified in example passthrough.
 
@@ -416,7 +428,7 @@
 
 - **Implementation priority:** P3 — Only for cross-game or decoupled simulation projects.
 
-## 3. Kotlin Language & `libs.versions.toml` Version Catalogs
+### 3. Kotlin Language & `libs.versions.toml` Version Catalogs
 
 - **Name:** Kotlin for Minecraft (`Kotlin-Multiloader-Template` / Fabric Language Kotlin) & Gradle `libs.versions.toml`
 - **Category:** Frameworks / Build Tools / Quality-of-Life Utilities
@@ -428,7 +440,7 @@
 
 - **Installation method:** Add `gradle/libs.versions.toml` in Gradle and configure Kotlin language plugins if using Kotlin.
 
-- **Official website/repository:** `[https://kotlinlang.org/](https://kotlinlang.org/)`, `[https://github.com/Erdragh/Kotlin-Multiloader-Template](https://github.com/Erdragh/Kotlin-Multiloader-Template)`, `[https://docs.gradle.org/current/userguide/platforms.html](https://docs.gradle.org/current/userguide/platforms.html)`.
+- **Official website/repository:** <https://kotlinlang.org/>, <https://github.com/Erdragh/Kotlin-Multiloader-Template>, <https://docs.gradle.org/current/userguide/platforms.html>.
 
 - **Version requirements:** Compatible with your Gradle and Java 25 / 21 / 17 toolchain.
 
@@ -448,15 +460,20 @@
 
 ---
 
-# Missing Components, Best Alternatives, & Obsolete/Conflicting Tools
+## Missing Components, Best Alternatives, & Obsolete/Conflicting Tools
 
-### Missing Components to Add to the Project
+### Previously Missing Components: Status as of 2026-12-01
 
-- **Explicit CI/CD Workflow & Secret Hygiene Guardrails:** Add automated GitHub Actions / CI checks running `./gradlew build`, `./gradlew runGameTestServer` (where supported), and `um publish check` to block accidental commits of vanilla JARs, decompiled dumps, `.env`/API keys, or saves.
-
-- **Structured Logging & Crash/Error Triage Conventions:** Standardize SLF4J/logger usage per mod and retain structured build/game logs so `mod-orchestrator` can audit claims directly against logs.
-
-- **Pinned Mapping & API Migration Checklists:** Maintain versioned notes tracking `1.21.11 -> 26.1+` changes (`ItemStackTemplate`, Blaze3D vs. OpenGL, data-driven villager trades, world folder layout, and `26.3` one-way world upgrades).
+| Component | Status | Where |
+| --- | --- | --- |
+| CI/CD workflow and secret hygiene | ✅ Done | `.github/workflows/build.yml` builds the extension and a scaffolded mod. The template ships its own CI. `umm validate` flags committed tokens. |
+| Static project validation | ✅ Done | `umm validate`, the `umm_validate` MCP tool and Mod Studio **Health**, also shown in the Problems panel |
+| Pinned mapping and API migration checklist (1.21.11 → 26.x) | ✅ Done | `skills/minecraft-toolchains/SKILL.md` |
+| Live toolchain version resolution | ✅ Done | `umm versions` / `outdated` / `update`, Mod Studio **Versions** |
+| Crash and log triage | ✅ Done | `umm_logs`, the `crash-debugging` skill, the `minecraft-crash-doctor` agent and the **Open Latest Crash Report** command |
+| Open-source reference catalog | ✅ Done | `data/catalog.json`, [OPENSOURCE.md](OPENSOURCE.md), `umm refs`, Mod Studio **Explore** |
+| GameTest example in the template | ⏳ Planned | See [ROADMAP.md](ROADMAP.md) |
+| Automated publishing in the template | ⏳ Planned | See [ROADMAP.md](ROADMAP.md) |
 
 ### Best-in-Class Modern Alternatives
 
@@ -478,7 +495,7 @@
 
 ---
 
-# Workflow, Operational Excellence, & Architectural Integration
+## Workflow, Operational Excellence, & Architectural Integration
 
 ### Workflow & Ecosystem Recommendations
 
@@ -504,12 +521,21 @@
 
 ---
 
-# Final Recommended Technology Stack
+## Final Recommended Technology Stack (verified 2026-12-01)
 
-- **Target Game & Runtime:** Minecraft: Java Edition (`26.3` / `26.1+` primary, with `1.20.1` / `1.21.11` support branches only when needed) on **JDK 25** (Eclipse Temurin / Microsoft OpenJDK).
+| Layer | Choice | Current version |
+| --- | --- | --- |
+| Game and runtime | Minecraft Java **26.3**, with 1.20.1 or 1.21.x branches only when needed | JDK **25** (Temurin or Microsoft) |
+| Build | Gradle wrapper with the foojay toolchain resolver | Gradle **9.9.3** |
+| Fabric | `net.fabricmc.fabric-loom`, no mappings | Loom **1.19.6**, Loader **0.20.1**, API **0.167.0+26.3** |
+| NeoForge | ModDevGradle | NeoForge **26.3.0.118**, MDG **2.0.149** |
+| Forge (optional) | ForgeGradle 7 | Forge **66.1.9**, FG **7.0.41** |
+| Multi-loader layout | `common` + loaders + ServiceLoader (the MultiLoader-Template pattern, used by this repo's template) | n/a |
+| Multi-version | Stonecutter or Architectury Loom | n/a |
+| Bytecode | MixinExtras (bundled), access wideners and access transformers | n/a |
+| IDE | VS Code with this extension and the Java pack, or IntelliJ IDEA 2025.3+ with MCDev | n/a |
+| Verification | `umm validate`, datagen, GameTest, `runServer`/`runClient`, spark | n/a |
+| AI tooling | This repo's agent plugin (skills, agents, MCP). Optionally rehan-remade/universal-modder for cross-game work. | n/a |
+| Release | mod-publish-plugin or mc-publish to Modrinth, CurseForge and GitHub | n/a |
 
-- **Build & Loader Setup:** **Gradle 9.4+** with **Fabric Loom (`net.fabricmc.fabric-loom` 1.15+)** and/or **NeoForge ModDevGradle (`2.0.134+`)**, structured via **`jaredlll08/MultiLoader-Template` (`ServiceLoader`)** for multi-loader mods and `libs.versions.toml` for version catalogs.
-
-- **IDE & Code Modification:** **IntelliJ IDEA 2025.3+** with **MCDev**, using **MixinExtras** (`@WrapOperation`, `@ModifyExpressionValue`) + Access Wideners / Access Transformers (keeping Mixins in Java) and **Blaze3D** for rendering.
-
-- **AI Orchestration, Testing & Release:** **`rehan-remade/universal-modder`** (`mod-orchestrator`, `mod-game-worker`, `mod-offline-worker`, `um` CLI, `port-a-mod` / `mashup-mods` / `publish-mod`), **Datagen + `GameTest` + `runServer` + synthetic/headless oracles**, **`spark`**, **Git + `um publish check**`, and automated **Modrinth/CurseForge** publishing.
+Run `node scripts/umm.mjs versions --mc 26.3` for the live values.
