@@ -27,6 +27,26 @@ jobs:
           name: vsix
           path: universal-minecraft-modder.vsix
 
+  integration:
+    name: Extension in real VS Code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v6
+      - run: npm ci
+      - name: Integration tests (activation, tasks, diagnostics, webview, Gradle wrapper)
+        run: xvfb-run -a npm run test:integration
+        env:
+          UMM_IT_JAVA_HOME: ${{ env.JAVA_HOME }}
+
   template:
     name: Template builds (Fabric + NeoForge)
     runs-on: ubuntu-latest

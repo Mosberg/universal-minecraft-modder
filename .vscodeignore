@@ -40,3 +40,5 @@ scripts/gen-catalog-docs.mjs
 CONTRIBUTING.md
 .editorconfig
 .markdownlint.jsonc
+test/**
+.vscode-test/**

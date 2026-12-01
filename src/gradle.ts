@@ -37,8 +37,9 @@ export function createGradleTask(project: Project, tasks: string[], options: Gra
   let execution: vscode.ShellExecution;
   const args = gradleArgs(tasks, options.args);
   if (process.platform === "win32") {
-    // Relative to cwd: avoids cmd.exe quote stripping when the project path contains spaces.
-    execution = new vscode.ShellExecution(project.wrapper.windows ? "gradlew.bat" : "gradle", args, {
+    // Explicit ".\" path: cmd.exe skips the current directory when NoDefaultCurrentDirectoryInExePath is
+    // set (common hardening), and a relative path avoids quote stripping for project paths with spaces.
+    execution = new vscode.ShellExecution(project.wrapper.windows ? ".\\gradlew.bat" : "gradle", args, {
       cwd: project.root,
       env,
       executable: "cmd.exe",

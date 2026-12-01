@@ -14,6 +14,8 @@ that used to live in this file is now
 - [x] Static validator surfaced in the Problems panel
 - [x] Multi-loader template verified on Minecraft 26.3 (Fabric + NeoForge), with a legacy path for
       Minecraft before 26.1
+- [x] Integration tests in real VS Code: activation, commands, tasks, diagnostics, webview and a Gradle
+      wrapper run
 - [x] Verified open-source catalog (`data/catalog.json`), refreshed monthly by CI
 
 ## Next (0.3)
@@ -24,8 +26,6 @@ that used to live in this file is now
       from CI secrets, plus a tag-triggered release workflow
 - [ ] **Forge module option** in the wizard (ForgeGradle 7) once its 26.x DSL has been verified by a build
 - [ ] **Version catalogs**: optional `gradle/libs.versions.toml` output, with `umm update` support for catalogs
-- [ ] **Extension integration tests** with `@vscode/test-electron` covering activation, commands,
-      task creation and webview messages
 
 ## Later
 

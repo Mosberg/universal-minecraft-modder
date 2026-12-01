@@ -16,6 +16,7 @@ Requirements: Node.js 20+ (CI uses 22). Building the template also needs JDK 25.
 | --- | --- |
 | Run the extension | Press `F5` and pick **Run Extension (template workspace)** |
 | Rebuild on change | `npm run watch` |
+| Integration tests in real VS Code | `npm run test:integration`. Set `UMM_IT_JAVA_HOME` to a JDK 25 to include the Gradle run. |
 | Package a VSIX | `npm run package` |
 | Try the CLI | `node scripts/umm.mjs help` |
 | Try the MCP server | `node scripts/mcp-server.mjs`, then speak JSON-RPC over stdio |

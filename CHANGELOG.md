@@ -37,6 +37,9 @@ All notable changes to this project are documented here. The format follows
 - **Open-source catalog**: about 80 verified repositories in `data/catalog.json`, with
   `dev_docs/OPENSOURCE.md` generated from it, a monthly refresh workflow and a CI drift check.
 - `CONTRIBUTING.md`, `SECURITY.md`, Dependabot config and a dev `launch.json`.
+- **Integration tests in real VS Code** (`npm run test:integration`, `@vscode/test-electron`). They cover
+  activation, every contributed command, the task provider, validation diagnostics, the Mod Studio
+  webview and a real Gradle wrapper run. CI runs them under xvfb.
 
 ### Changed
 
@@ -57,6 +60,9 @@ All notable changes to this project are documented here. The format follows
 - "Failed to add marketplace: File not found: marketplace.json" when adding the repository as a
   plugin marketplace.
 - Skills now use the required `skills/<name>/SKILL.md` layout.
+- Gradle tasks failed on Windows with `'gradlew.bat' is not recognized` when
+  `NoDefaultCurrentDirectoryInExePath` is set. The wrapper is now invoked as `.gradlew.bat`. The
+  integration tests found this.
 - The template's configuration-cache violation (a `rootProject` reference at execution time).
 
 ### Removed

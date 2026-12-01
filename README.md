@@ -152,6 +152,7 @@ license before reusing its code.
 ```sh
 npm ci
 npm test                  # typecheck, plugin lint, catalog doc check, unit tests, bundle
+npm run test:integration  # real VS Code: activation, tasks, diagnostics, webview, Gradle
 npm run watch             # esbuild watch
 npm run catalog:refresh   # re-verify the catalog (set GITHUB_TOKEN)
 npm run package           # VSIX
