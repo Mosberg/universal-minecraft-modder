@@ -370,7 +370,7 @@ Components designated as **Recommended** significantly enhance developer product
 5. **Required / Recommended / Optional status**: Recommended
 6. **Installation method**: Included via Gradle dependency and applied via Mixin manifest configuration.
 7. **Official website/repository**: <https://github.com/LlamaLad7/MixinExtras>
-8. **Version requirements**: Version 0.4.0-beta.5 or higher.
+8. **Version requirements**: 0.5.0 or higher for Expressions; 0.5.5 is current (December 1, 2026). It is bundled by Fabric Loader 0.17+ and NeoForge, so most mods need no explicit dependency.
 9. **Dependencies or prerequisites**: SpongeMixin framework.
 10. **Compatibility notes**: Bundled by default in modern Fabric Loader and NeoForge targets.
 11. **Configuration requirements**: Registered in mod Mixin configuration JSON.

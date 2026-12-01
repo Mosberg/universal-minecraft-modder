@@ -23,7 +23,7 @@ description: Prepare and publish a Minecraft mod release to Modrinth, CurseForge
 - **Manual:** upload each loader jar separately on Modrinth and CurseForge with the correct loader and
   game-version tags.
 - **Automated (recommended):** use the `me.modmuss50.mod-publish-plugin` Gradle plugin, or the
-  `Kir-Antipov/mc-publish` GitHub Action, triggered on tags.
+  `Kira-NT/mc-publish` GitHub Action, triggered on tags.
   - Tokens come from CI secrets (`MODRINTH_TOKEN`, `CURSEFORGE_TOKEN`) or `~/.gradle/gradle.properties`.
     Never from the repo.
   - One publication per loader jar. Set `modLoaders`, `minecraftVersions` and `changelog`.

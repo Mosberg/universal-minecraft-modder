@@ -121,7 +121,7 @@ Required, recommended and optional components for building Minecraft Java mods w
 
 - **Configuration requirements:** Provide `fabric.mod.json` (Fabric) or `META-INF/neoforge.mods.toml` / `META-INF/mods.toml` (NeoForge/Forge) and configure `neoForge {}` or `loom {}` blocks.
 
-- **Common alternatives:** Quilt (widely viewed as inactive compared to Fabric/NeoForge), or multi-loader wrappers (`jaredlll08/MultiLoader-Template`, Architectury Loom).
+- **Common alternatives:** Quilt (Quilt Loader is maintained, but little new mod development targets it compared to Fabric/NeoForge), or multi-loader wrappers (`jaredlll08/MultiLoader-Template`, Architectury Loom).
 
 - **Advantages and disadvantages:** Advantages: Fabric is lightweight and fast; NeoForge offers rich built-in data attachments, payloads, and MDG run/test tooling; Forge remains strong on `1.20.1` and continues shipping `26.x` builds. Disadvantages: Divergent APIs across loaders require abstraction or loader-specific modules.
 
