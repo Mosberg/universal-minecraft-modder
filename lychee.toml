@@ -1,0 +1,24 @@
+# lychee link checker configuration (used by .github/workflows/link-check.yml). Format: lychee v0.24.
+max_concurrency = 16
+max_retries = 3
+timeout = 30
+max_redirects = 10
+accept = ["200..=299", "403", "429"] # 403/429: sites that block bots or rate-limit CI (reddit, curseforge)
+exclude_all_private = true
+
+# Regexes matched against file paths (OS-neutral: no path separators).
+# docs-site/ pages use site-root-relative links that only resolve on the built site.
+exclude_path = ['node_modules', '\.vscode-test', '\.site', '\.git', 'dist', 'docs-site']
+
+exclude = [
+  # Local services referenced in QA docs
+  '^https?://(127\.0\.0\.1|localhost)',
+  # Published after the first Pages/wiki deployment; checked once live
+  '^https://mosberg\.github\.io/universal-minecraft-modder',
+  '^https://github\.com/Mosberg/universal-minecraft-modder/wiki',
+  # Badge images and edit/compare links are generated
+  '^https://img\.shields\.io',
+  '^https://github\.com/Mosberg/universal-minecraft-modder/compare/',
+  # Placeholder/example domains in docs
+  'example\.com',
+]

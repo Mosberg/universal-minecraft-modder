@@ -6,6 +6,47 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Planning docs generated from `data/backlog.json`**: [TODO.md](dev_docs/TODO.md), [MISSING.md](dev_docs/MISSING.md)
+  (a gap analysis of everything the docs describe but the repository does not implement, grouped by source) and
+  [PLAN.md](dev_docs/PLAN.md) (milestones 0.3 to 1.0). Each item cites the doc and section it comes from.
+- **Docs automation**: `npm run docs:update | docs:check | docs:refresh | docs:screenshots | docs:site | docs:serve | docs:wiki`.
+  - AUTO-marker generation for README tables (commands, settings, plugin contents, MCP tools), status banners
+    and the stack table (from `data/versions.json`), and the dev_docs hub (from the `data/docs.json` registry).
+  - `docs:check` in CI fails on drift or on unregistered docs.
+- **Docs site (MkDocs Material) and wiki sync** through `.github/workflows/docs.yml`. The site has a light/dark
+  theme, search, Mermaid diagrams, GitHub-style alerts and an interactive **Mod Directory** page (`docs-site/`).
+- **Rendered Mod Studio screenshots** (`npm run docs:screenshots`) produced from the real webview code in headless
+  Chrome or Edge.
+- **Weekly `docs-refresh.yml`**: re-resolves Minecraft and toolchain versions, bumps the template defaults,
+  re-verifies the catalog and opens a PR. It replaces `catalog.yml`.
+- **Link checking** with lychee (`link-check.yml`, `lychee.toml`).
+- **New docs**: [ARCHITECTURE.md](dev_docs/ARCHITECTURE.md) (Mermaid diagrams), [DOCS_AUTOMATION.md](dev_docs/DOCS_AUTOMATION.md),
+  and an index for the [local-asset-generation](dev_docs/local-asset-generation/README.md) series.
+- **Catalog**: 19 new verified entries and 4 new categories (rendering, launchers, mappings and decompilers,
+  animation) from the OPENSOURCE V2–V4 drafts, plus a verification policy and an Awesome-style header.
+
+### Changed
+
+- The template now pins Fabric API 0.168.0+26.3.
+- Asset-generation docs: renamed to kebab-case, the duplicated half of the guide removed, and the snippets fixed:
+  - a `NameError` in the strip stacker;
+  - unbounded ComfyUI polling and missing request timeouts;
+  - links that were not clickable.
+- Knowledge-base headings normalised; "Citerede værker" became "Works cited".
+
+### Fixed
+
+- Mod Studio: long button labels in the file grid overflowed their buttons (found by the screenshots).
+- `scripts/mcp-server.mjs` can now be imported, to read its tool list, without starting the stdio loop.
+- Eight broken links found by lychee:
+  - wrong owners for HarmonyX and DevLogin;
+  - a mistyped LIEF domain;
+  - moved Oracle JFR and spark docs;
+  - a citation number fused into a Microsoft URL;
+  - changelog links pointing at release tags that do not exist.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added
@@ -78,6 +119,6 @@ All notable changes to this project are documented here. The format follows
 - First version: commands for scaffolding, build, run, datagen, tests and validation, the multi-loader
   template, Java snippets, the AI workflow guide and a VS Code profile.
 
-[Unreleased]: https://github.com/Mosberg/universal-minecraft-modder/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/Mosberg/universal-minecraft-modder/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/Mosberg/universal-minecraft-modder/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Mosberg/universal-minecraft-modder/pull/3
+[0.2.0]: https://github.com/Mosberg/universal-minecraft-modder/pull/1
+[0.1.0]: https://github.com/Mosberg/universal-minecraft-modder/commit/6285e39

@@ -2,13 +2,15 @@
 
 A condensed inventory of the stack. See [COMPONENTS.md](../COMPONENTS.md) for full details.
 
-> **Status, verified 2026-12-01.** Current stable toolchain for Minecraft **26.3**, the latest release; 26.4 is in
-> pre-release: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6 (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1,
-> Fabric API 0.167.0+26.3, NeoForge 26.3.0.118 with ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41.
-> Versions in the text below are minimums or were correct when it was researched. For live values, run
-> `node scripts/umm.mjs versions --mc 26.3` or use Mod Studio's **Versions** tab. "`um`" commands refer to the
-> separate [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) CLI. This
-> repository's equivalents are `umm validate` (including the secret scan), `umm versions` and `umm new`.
+<!-- AUTO:status (generated from data/versions.json by npm run docs:update) -->
+> [!NOTE]
+> **Status, verified 2026-12-01.** Latest Minecraft release: **26.3** (2026-09-15); latest
+> snapshot: 26.4-pre-2. Current toolchain: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6
+> (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1, Fabric API 0.168.0+26.3, NeoForge 26.3.0.118 with
+> ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41. Versions in the text below are minimums or
+> were correct when researched; for live values run `node scripts/umm.mjs versions --mc 26.3`.
+> "`um`" commands refer to the separate [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) CLI; this repository's equivalents are `umm validate`, `umm versions` and `umm new`.
+<!-- /AUTO:status -->
 
 ## Required
 

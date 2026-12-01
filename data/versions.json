@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-01",
+  "minecraft": {
+    "release": "26.3",
+    "releaseDate": "2026-09-15",
+    "snapshot": "26.4-pre-2",
+    "snapshotDate": "2026-11-27"
+  },
+  "toolchain": {
+    "java": "25",
+    "gradle": "9.9.3",
+    "loom": "1.19.6",
+    "fabricLoader": "0.20.1",
+    "fabricApi": "0.168.0+26.3",
+    "neoforge": "26.3.0.118",
+    "moddev": "2.0.149",
+    "forge": "66.1.9",
+    "forgeGradle": "7.0.41"
+  }
+}

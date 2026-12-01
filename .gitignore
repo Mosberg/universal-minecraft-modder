@@ -11,3 +11,6 @@ templates/**/run/
 templates/**/runs/
 templates/**/.vscode/
 templates/**/bin/
+
+# Docs build output (site, wiki, screenshot harness, local venv)
+.site/
