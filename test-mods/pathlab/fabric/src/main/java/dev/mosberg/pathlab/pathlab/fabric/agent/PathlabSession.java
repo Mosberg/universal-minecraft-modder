@@ -58,7 +58,8 @@ public final class PathlabSession {
         if (!active) {
             return;
         }
-        if (!isSingleplayer(client) || client.player == null) {
+        var player = client.player;
+        if (!isSingleplayer(client) || player == null) {
             stop(client, "World closed; route cancelled.");
             return;
         }
@@ -76,7 +77,7 @@ public final class PathlabSession {
             observedPathing = true;
             return;
         }
-        if (isAtTarget(client.player.blockPosition())) {
+        if (isAtTarget(player.blockPosition())) {
             waypointIndex++;
             waitingForWaypoint = false;
             return;
@@ -127,7 +128,8 @@ public final class PathlabSession {
             PathlabCommands.tell(client, "Planning failed: " + detail);
             return;
         }
-        if (!isSingleplayer(client) || client.player == null) {
+        var player = client.player;
+        if (!isSingleplayer(client) || player == null) {
             PathlabCommands.tell(client, "The singleplayer world closed before planning finished.");
             return;
         }
@@ -144,7 +146,7 @@ public final class PathlabSession {
         }
 
         goal = selectedGoal;
-        origin = client.player.blockPosition();
+        origin = player.blockPosition();
         baritone = BaritoneAPI.getProvider().getPrimaryBaritone();
         waypointIndex = 0;
         active = true;

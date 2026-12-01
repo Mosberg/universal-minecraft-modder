@@ -10,7 +10,6 @@ import net.minecraft.resources.Identifier;
 import net.fabricmc.api.ModInitializer;
 import com.example.examplemod.fabric.network.ExampleModNetworking;
 import com.example.examplemod.fabric.dev.ExampleModBridge;
-import com.example.examplemod.fabric.ExampleModPlayerAttachment;
 
 import java.util.function.Consumer;
 

@@ -6,6 +6,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -17,7 +18,7 @@ public final class ExampleModDataProvider implements DataProvider {
     }
 
     @Override
-    public CompletableFuture<?> run(CachedOutput cache) {
+    public @NonNull CompletableFuture<?> run(@NonNull CachedOutput cache) {
         JsonObject lang = new JsonObject();
         lang.addProperty("block.examplemod.crystal_lamp", "Crystal Lamp");
         lang.addProperty("item.examplemod.crystal_lamp", "Crystal Lamp");
@@ -63,7 +64,7 @@ public final class ExampleModDataProvider implements DataProvider {
     }
 
     @Override
-    public String getName() {
+    public @NonNull String getName() {
         return "Example Mod content";
     }
 }

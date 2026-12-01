@@ -26,7 +26,6 @@ import java.util.function.Consumer;
 import com.example.examplemod.neoforge.network.ExampleModNetworking;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import com.mojang.serialization.Codec;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 @Mod(Constants.MOD_ID)
@@ -53,7 +52,8 @@ public final class ExampleModNeoForge {
         TEST_FUNCTIONS.register("crystal_lamp_light", () -> (Consumer<GameTestHelper>) helper -> {
             BlockPos pos = new BlockPos(1, 1, 1);
             helper.setBlock(pos, CRYSTAL_LAMP.get());
-            helper.assertTrue(helper.getBlockState(pos).getLightEmission() >= 12,
+            helper.assertTrue(
+                helper.getBlockState(pos).getLightEmission(helper.getLevel(), helper.absolutePos(pos)) >= 12,
                 "Crystal lamp must emit light level 12 or higher");
             helper.succeed();
         });

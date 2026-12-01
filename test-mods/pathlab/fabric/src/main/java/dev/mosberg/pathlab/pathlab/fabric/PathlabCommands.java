@@ -5,6 +5,8 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
+import java.util.Objects;
+
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
@@ -17,7 +19,7 @@ public final class PathlabCommands {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
             dispatcher.register(literal("pathlab")
                 .then(literal("route")
-                    .then(argument("request", greedyString())
+                    .then(argument("request", Objects.requireNonNull(greedyString()))
                         .executes(context -> {
                             session.requestRoute(Minecraft.getInstance(), getString(context, "request"));
                             return 1;

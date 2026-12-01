@@ -23,6 +23,7 @@ import java.net.BindException;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Base64;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
@@ -31,7 +32,6 @@ import java.util.concurrent.TimeUnit;
 public final class PathlabBridge {
     private static final int PORT = 8765;
     private static final int MAX_BODY = 64 * 1024;
-    private static final int FRAME_WIDTH = 768;
 
     private final PathlabSession session;
     private HttpServer server;
@@ -116,35 +116,37 @@ public final class PathlabBridge {
 
     private JsonObject state() {
         Minecraft client = Minecraft.getInstance();
-        if (client.player == null || client.level == null || client.getSingleplayerServer() == null) {
+        var player = client.player;
+        var level = client.level;
+        if (player == null || level == null || client.getSingleplayerServer() == null) {
             return jsonError("a local integrated singleplayer world is not active");
         }
         JsonObject result = new JsonObject();
         result.addProperty("episode", episodeId);
         result.addProperty("timestamp", Instant.now().toString());
-        result.addProperty("dimension", client.level.dimension().identifier().toString());
+        result.addProperty("dimension", level.dimension().identifier().toString());
 
         JsonObject position = new JsonObject();
-        position.addProperty("x", client.player.position().x);
-        position.addProperty("y", client.player.position().y);
-        position.addProperty("z", client.player.position().z);
-        position.addProperty("blockX", client.player.blockPosition().getX());
-        position.addProperty("blockY", client.player.blockPosition().getY());
-        position.addProperty("blockZ", client.player.blockPosition().getZ());
+        position.addProperty("x", player.position().x);
+        position.addProperty("y", player.position().y);
+        position.addProperty("z", player.position().z);
+        position.addProperty("blockX", player.blockPosition().getX());
+        position.addProperty("blockY", player.blockPosition().getY());
+        position.addProperty("blockZ", player.blockPosition().getZ());
         result.add("position", position);
 
-        result.addProperty("health", client.player.getHealth());
-        result.addProperty("hunger", client.player.getFoodData().getFoodLevel());
-        result.addProperty("saturation", client.player.getFoodData().getSaturationLevel());
+        result.addProperty("health", player.getHealth());
+        result.addProperty("hunger", player.getFoodData().getFoodLevel());
+        result.addProperty("saturation", player.getFoodData().getSaturationLevel());
 
-        ItemStack held = client.player.getMainHandItem();
+        ItemStack held = player.getMainHandItem();
         JsonObject heldJson = new JsonObject();
         heldJson.addProperty("empty", held.isEmpty());
         heldJson.addProperty("count", held.getCount());
         heldJson.addProperty("item", held.isEmpty() ? "" : held.getItem().toString());
         result.add("held", heldJson);
 
-        Inventory inventory = client.player.getInventory();
+        Inventory inventory = player.getInventory();
         JsonObject inventoryJson = new JsonObject();
         JsonArray slots = new JsonArray();
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
@@ -172,10 +174,9 @@ public final class PathlabBridge {
         CompletableFuture<JsonObject> capture = new CompletableFuture<>();
         try {
             client.execute(() -> {
-                java.nio.file.Path temp = null;
                 try {
-                    temp = java.nio.file.Files.createTempFile("pathlab-frame-", ".png");
-                    java.nio.file.Path finalTemp = temp;
+                    java.nio.file.Path finalTemp = Objects.requireNonNull(
+                        java.nio.file.Files.createTempFile("pathlab-frame-", ".png"));
                     Screenshot.takeScreenshot(
                         client.gameRenderer.mainRenderTarget(),
                         2,
