@@ -22,7 +22,6 @@
   "java.configuration.runtimes": [],
   "java.compile.nullAnalysis.mode": "automatic",
   "java.jdt.ls.java.home": "",
-  "java.saveActions.organizeImports": true,
   "java.edit.validateAllOpenBuffersOnChanges": true,
   "java.implementationsCodeLens.enabled": true,
   "java.referencesCodeLens.enabled": true,
@@ -33,13 +32,6 @@
   "java.test.editor.enableShortTestCodeLens": true,
   "gradle.autoDetect": "on",
   "gradle.nestedProjects": true,
-  "gradle.javaDebug": {
-    "tasks": [
-      "test",
-      "runClient",
-      "runServer"
-    ]
-  },
   "github.copilot.enable": {
     "*": true,
     "plaintext": false,
@@ -112,7 +104,6 @@
   "python.analysis.typeCheckingMode": "strict",
   "python.analysis.autoImportCompletions": true,
   "python.analysis.completeFunctionParens": true,
-  "ruff.nativeServer": "on",
   "errorLens.enabled": true,
   "errorLens.followCursor": "activeLine",
   "errorLens.gutterIconsEnabled": true,
@@ -124,7 +115,6 @@
     "BLOCKED"
   ],
   "todo-tree.highlights.enabled": true,
-  "todo-tree.ripgrep.regex": "(TODO|FIXME|HACK|NOTE|BLOCKED)",
   "yaml.validate": true,
   "yaml.hover": true,
   "yaml.completion": true,

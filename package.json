@@ -675,7 +675,7 @@
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc -p tsconfig.json",
     "lint:plugin": "node scripts/check-plugin.mjs",
-    "lint:docs": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.vscode-test\" \"#.site\" \"#templates/multi-loader/.gradle\"",
+    "lint:docs": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.vscode-test\" \"#.site\" \"#.conversations\" \"#templates/multi-loader/.gradle\"",
     "docs:update": "node scripts/update-docs.mjs",
     "docs:check": "node scripts/update-docs.mjs --check",
     "docs:refresh": "node scripts/update-docs.mjs --refresh",
@@ -692,12 +692,20 @@
     "package": "npm run test && vsce package --no-dependencies"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.11",
     "@types/vscode": "^1.101.0",
     "@vscode/test-electron": "^3.1.0",
-    "@vscode/vsce": "^4.1.1",
+    "@vscode/vsce": "^3.9.1",
     "esbuild": "^0.28.2",
     "markdownlint-cli2": "^0.24.2",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "package": "^1.0.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@vscode/vsce-sign@2.1.1": true,
+    "keytar@7.9.0": true
   }
 }

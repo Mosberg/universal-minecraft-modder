@@ -1,0 +1,89 @@
+// Minecraft 26.1+ is unobfuscated: use net.fabricmc.fabric-loom, no mappings block,
+// and plain implementation/compileOnly (no modImplementation).
+plugins {
+    id "net.fabricmc.fabric-loom"
+}
+
+evaluationDependsOn(":common")
+def commonMain = project(":common").sourceSets.main
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    compileOnly project(":common")
+    compileOnly files(layout.buildDirectory.file("deps/baritone-fabric-${baritone_version}.jar"))
+}
+
+def baritoneApiFile = layout.buildDirectory.file("deps/baritone-fabric-${baritone_version}.jar")
+def baritoneApiUrl = "https://github.com/dysnasia/baritone-26.3/releases/download/26.3/baritone-fabric-26.3.jar"
+def baritoneApiSha256 = "7f8de2b0686f660e27cb951c14741400c6aeaa4d24c61053e2b8be1fd1a88d2c"
+
+def fetchBaritoneApi = tasks.register("fetchBaritoneApi") {
+    outputs.file(baritoneApiFile)
+    outputs.upToDateWhen { false }
+    doLast {
+        def destination = baritoneApiFile.get().asFile
+        destination.parentFile.mkdirs()
+        if (!destination.exists()) {
+            def connection = new URI(baritoneApiUrl).toURL().openConnection()
+            connection.connectTimeout = 15000
+            connection.readTimeout = 30000
+            connection.getInputStream().withCloseable { input ->
+                destination.withOutputStream { output -> input.transferTo(output) }
+            }
+        }
+
+        def digest = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(destination.bytes)
+            .encodeHex()
+            .toString()
+        if (digest != baritoneApiSha256) {
+            destination.delete()
+            throw new GradleException("Baritone API SHA-256 mismatch: ${digest}")
+        }
+    }
+}
+
+tasks.named("compileJava") {
+    dependsOn(fetchBaritoneApi)
+}
+
+loom {
+    runs {
+        client {
+            runDir "run"
+        }
+        server {
+            runDir "run/server"
+        }
+    }
+}
+
+tasks.named("compileJava", JavaCompile) {
+    source(commonMain.allJava)
+}
+
+tasks.named("sourcesJar", Jar) {
+    from(commonMain.allSource)
+}
+
+def expandProps = [
+    version              : project.version,
+    mod_id               : mod_id,
+    mod_name             : mod_name,
+    mod_author           : mod_author,
+    mod_description      : mod_description,
+    mod_license          : mod_license,
+    minecraft_version    : minecraft_version,
+    java_version         : java_version,
+    fabric_loader_version: fabric_loader_version
+]
+
+tasks.named("processResources", ProcessResources) {
+    from(commonMain.resources)
+    inputs.properties(expandProps)
+    filesMatching("fabric.mod.json") {
+        expand(expandProps)
+    }
+}

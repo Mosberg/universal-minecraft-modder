@@ -35,7 +35,7 @@ flowchart LR
 <!-- AUTO:scripts -->
 | npm script | Runs |
 | --- | --- |
-| `npm run lint:docs` | `markdownlint-cli2 "**/*.md" "#node_modules" "#.vscode-test" "#.site" "#templates/multi-loader/.gradle"` |
+| `npm run lint:docs` | `markdownlint-cli2 "**/*.md" "#node_modules" "#.vscode-test" "#.site" "#.conversations" "#templates/multi-loader/.gradle"` |
 | `npm run docs:update` | `node scripts/update-docs.mjs` |
 | `npm run docs:check` | `node scripts/update-docs.mjs --check` |
 | `npm run docs:refresh` | `node scripts/update-docs.mjs --refresh` |
