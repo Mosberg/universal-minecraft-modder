@@ -1,0 +1,23 @@
+{
+  "Deferred Register": {
+    "prefix": ["umm-deferred-register", "deferred"],
+    "body": [
+      "private static final DeferredRegister<${1:T}> REGISTER = DeferredRegister.create(${2:BuiltInRegistries.X}, Constants.MOD_ID);",
+      "",
+      "public static final DeferredHolder<${1:T}, ${3:R}> ${4:NAME} = REGISTER.register(\"${5:name}\", () -> ${6:value});"
+    ],
+    "description": "NeoForge DeferredRegister pattern"
+  },
+  "Fabric entrypoint": {
+    "prefix": ["umm-fabric-entrypoint", "fabric-entrypoint"],
+    "body": [
+      "public final class ${1:ModName} implements ModInitializer {",
+      "    @Override",
+      "    public void onInitialize() {",
+      "        ${2:// Register content}",
+      "    }",
+      "}"
+    ],
+    "description": "Fabric ModInitializer entry point"
+  }
+}

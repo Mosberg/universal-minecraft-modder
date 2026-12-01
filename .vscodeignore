@@ -1,0 +1,12 @@
+node_modules/**
+.git/**
+.github/**
+.agents/**
+.vscode/**
+dev_docs/**
+test/**
+tests/**
+**/.gradle/**
+**/build/**
+**/out/**
+**/*.vsix

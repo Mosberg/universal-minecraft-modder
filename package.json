@@ -1,0 +1,86 @@
+{
+  "name": "universal-minecraft-modder",
+  "displayName": "Universal Minecraft Modder",
+  "description": "Multi-loader Minecraft mod scaffolding, build automation, testing, data generation, and AI workflow tools.",
+  "version": "0.1.0",
+  "publisher": "mosberg",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "license": "MIT",
+  "categories": ["Other", "Programming Languages", "AI", "Debuggers"],
+  "keywords": ["minecraft", "fabric", "neoforge", "forge", "gradle", "mixin", "modding"],
+  "main": "./dist/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mosberg/universal-minecraft-modder"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:**/gradlew",
+    "workspaceContains:**/gradlew.bat",
+    "workspaceContains:**/build.gradle",
+    "workspaceContains:**/build.gradle.kts"
+  ],
+  "contributes": {
+    "commands": [
+      { "command": "umm.newMultiLoaderProject", "title": "Universal Minecraft Modder: New Multi-Loader Project" },
+      { "command": "umm.build", "title": "Universal Minecraft Modder: Build" },
+      { "command": "umm.runClient", "title": "Universal Minecraft Modder: Run Client" },
+      { "command": "umm.runServer", "title": "Universal Minecraft Modder: Run Server" },
+      { "command": "umm.generateData", "title": "Universal Minecraft Modder: Run Data Generation" },
+      { "command": "umm.runTests", "title": "Universal Minecraft Modder: Run Game Tests" },
+      { "command": "umm.validate", "title": "Universal Minecraft Modder: Validate Project" },
+      { "command": "umm.openWorkflow", "title": "Universal Minecraft Modder: Open AI Workflow" }
+    ],
+    "configuration": {
+      "title": "Universal Minecraft Modder",
+      "properties": {
+        "umm.javaHome": {
+          "type": "string",
+          "default": "",
+          "description": "Optional JAVA_HOME override for Minecraft Gradle builds."
+        },
+        "umm.loader": {
+          "type": "string",
+          "enum": ["Fabric", "NeoForge", "Forge", "Multi-loader"],
+          "default": "Multi-loader",
+          "description": "Preferred loader for new project scaffolding."
+        },
+        "umm.minecraftVersion": {
+          "type": "string",
+          "default": "26.3",
+          "description": "Default Minecraft version for new projects."
+        }
+      }
+    },
+    "taskDefinitions": [
+      {
+        "type": "umm",
+        "required": ["task"],
+        "properties": {
+          "task": { "type": "string", "description": "Gradle task name" }
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "java",
+        "path": "./snippets/minecraft-java.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run typecheck && npm run build",
+    "package": "npm run test && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.101.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
