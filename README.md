@@ -141,6 +141,7 @@ license before reusing its code.
 | --- | --- |
 | [workflows/minecraft-mod-workflow.md](workflows/minecraft-mod-workflow.md) | The recon → plan → implement → verify → publish loop |
 | [skills/](skills) | Agent-facing guidance, kept current |
+| [dev_docs/TESTING.md](dev_docs/TESTING.md) | Testing guide for the toolkit and for mods, including automated playtesting |
 | [dev_docs/](dev_docs/README.md) | Component inventory, roadmap, open-source catalog and knowledge base |
 | [CHANGELOG.md](CHANGELOG.md) | Release notes |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Repository layout, scripts and conventions |

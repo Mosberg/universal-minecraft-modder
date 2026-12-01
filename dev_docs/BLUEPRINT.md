@@ -147,6 +147,7 @@ Once `/state` and `/command` work, wrapping them in a Gymnasium environment take
 
 ## Related
 
+- [TESTING.md](TESTING.md): where this fits in the testing order, and the architecture and RL guidance.
 - Skills: [crash-debugging](../skills/crash-debugging/SKILL.md),
   [content-and-datagen](../skills/content-and-datagen/SKILL.md) (GameTests come first).
 - The open-source catalog entry for Baritone is in [OPENSOURCE.md](OPENSOURCE.md).

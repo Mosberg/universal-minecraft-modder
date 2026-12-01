@@ -37,6 +37,8 @@ All notable changes to this project are documented here. The format follows
 - **Open-source catalog**: about 80 verified repositories in `data/catalog.json`, with
   `dev_docs/OPENSOURCE.md` generated from it, a monthly refresh workflow and a CI drift check.
 - `CONTRIBUTING.md`, `SECURITY.md`, Dependabot config and a dev `launch.json`.
+- `dev_docs/TESTING.md` (a testing guide covering the toolkit, mods from cheapest to most expensive, and
+  Baritone + LM Studio + RL playtesting) and `dev_docs/BLUEPRINT.md` (a verified implementation design).
 - **Integration tests in real VS Code** (`npm run test:integration`, `@vscode/test-electron`). They cover
   activation, every contributed command, the task provider, validation diagnostics, the Mod Studio
   webview and a real Gradle wrapper run. CI runs them under xvfb.
