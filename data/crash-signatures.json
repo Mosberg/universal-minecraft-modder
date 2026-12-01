@@ -1,0 +1,34 @@
+{
+  "signatures": [
+    {
+      "id": "loom-yarn-26",
+      "patterns": ["mappings.*not found", "official mappings.*26", "loom.*mapping"],
+      "cause": "Fabric Loom is using mappings or a remapping configuration on unobfuscated Minecraft 26.x.",
+      "fix": "Remove mappings, use net.fabricmc.fabric-loom, and use Java 25."
+    },
+    {
+      "id": "mixin-target-missing",
+      "patterns": ["mixin.*target.*not found", "InvalidMixinException", "Could not find method"],
+      "cause": "A Mixin target changed or no longer exists in the pinned Minecraft or mod version.",
+      "fix": "Update the target class and @At desc/ordinal; keep the mixin target exact for the pinned version."
+    },
+    {
+      "id": "duplicate-mod",
+      "patterns": ["DuplicateModsFoundException", "Duplicate mod", "mod.*is already loaded"],
+      "cause": "Two loader jars or two copies of the same mod ID are present.",
+      "fix": "Remove duplicate jars and keep one jar per loader and mod ID."
+    },
+    {
+      "id": "java-version",
+      "patterns": ["UnsupportedClassVersionError", "class file has wrong version", "requires Java 25", "requires Java 21"],
+      "cause": "Minecraft or a dependency is running on a Java runtime below its class-file version.",
+      "fix": "Use Java 25 for Minecraft 26.x or Java 21 for the matching 1.20.5-1.21.x era."
+    },
+    {
+      "id": "eula",
+      "patterns": ["You need to agree to the EULA", "eula\\.txt"],
+      "cause": "The dedicated server has not accepted Mojang's EULA.",
+      "fix": "For a local development server only, set eula=true; never bypass or hide EULA requirements."
+    }
+  ]
+}

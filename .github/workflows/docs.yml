@@ -42,6 +42,8 @@ jobs:
         run: npm run docs:site
         env:
           NO_MKDOCS_2_WARNING: "1"
+      - name: Build site with Zensical
+        run: npm run docs:site:zensical
       - name: Build wiki pages
         run: npm run docs:wiki
       - uses: actions/upload-pages-artifact@v5

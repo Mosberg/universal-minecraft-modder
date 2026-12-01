@@ -346,6 +346,11 @@
         <div class="row">
           <label class="check"><input type="checkbox" id="f-includeCi" ${f.includeCi ? "checked" : ""}> GitHub Actions CI</label>
           <label class="check"><input type="checkbox" id="f-initGit" ${f.initGit ? "checked" : ""}> git init</label>
+          <label class="check"><input type="checkbox" id="f-includeSpotless" ${f.includeSpotless ? "checked" : ""}> Spotless formatting</label>
+          <label class="check"><input type="checkbox" id="f-includePublishing" ${f.includePublishing ? "checked" : ""}> Publishing setup</label>
+          <label class="check"><input type="checkbox" id="f-includeDevConveniences" ${f.includeDevConveniences ? "checked" : ""}> Dev run conveniences</label>
+          <label class="check"><input type="checkbox" id="f-includeVersionCatalog" ${f.includeVersionCatalog ? "checked" : ""}> Gradle version catalog</label>
+          <label class="check"><input type="checkbox" id="f-includeStonecutter" ${f.includeStonecutter ? "checked" : ""}> Stonecutter matrix</label>
           <label class="check"><input type="checkbox" id="f-resolve" ${f.resolve ? "checked" : ""}> Latest versions</label>
         </div>
 
@@ -428,7 +433,10 @@
       </div>
       <div class="row between" style="margin:10px 0">
         <span class="hint">Static checks: descriptors, entrypoints, mixins, ids, Java/Gradle, 26.x Loom rules, secrets.</span>
-        <button class="btn" data-action="validate">Re-validate</button>
+        <span class="row">
+          <button class="btn" data-action="validate">Re-validate</button>
+          <button class="btn ghost" data-action="publishCheck">Publish check</button>
+        </span>
       </div>
       <section class="card">
         ${h.issues.length ? h.issues.map(i => `
@@ -518,7 +526,7 @@
             <span>${a.mcpEnabled ? `<span class="chip good">Registered for Copilot in VS Code</span>` : `<span class="chip">Disabled (umm.mcp.enabled)</span>`}</span>
             <button class="btn ghost" data-copy="${esc(mcp)}">Copy config</button>
           </div>
-          <div class="small muted">Tools: umm_project_info, umm_validate, umm_versions, umm_minecraft_versions, umm_outdated, umm_update_versions, umm_new_project, umm_logs, umm_references</div>
+          <div class="small muted">Tools: umm_project_info, umm_validate, umm_publish_check, umm_versions, umm_minecraft_versions, umm_outdated, umm_update_versions, umm_new_project, umm_logs, umm_references</div>
         </div>
       </section>
       <section>
@@ -562,6 +570,8 @@
         return send({ type: "pickFolder" });
       case "validate":
         return send({ type: "validate" });
+      case "publishCheck":
+        return send({ type: "publishCheck" });
       case "lookup":
       case "refreshVersions": {
         const input = /** @type {HTMLInputElement|null} */ (document.getElementById("v-mc"));
@@ -591,6 +601,11 @@
             minecraftVersion: f.mc,
             destination: f.destination,
             includeCi: f.includeCi,
+            includeSpotless: f.includeSpotless,
+            includePublishing: f.includePublishing,
+            includeDevConveniences: f.includeDevConveniences,
+            includeVersionCatalog: f.includeVersionCatalog,
+            includeStonecutter: f.includeStonecutter,
             initGit: f.initGit,
             resolveVersions: f.resolve
           }

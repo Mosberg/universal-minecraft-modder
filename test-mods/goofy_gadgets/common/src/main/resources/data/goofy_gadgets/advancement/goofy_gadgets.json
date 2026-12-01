@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "goofy_gadgets:mystery_present"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
+    "title": {
+      "text": "Certified Goofy"
+    },
+    "description": {
+      "text": "Opened a mystery present."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "opened_present": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 1
+  }
+}

@@ -7,8 +7,10 @@
   "authors": ["${mod_author}"],
   "license": "${mod_license}",
   "environment": "*",
+  "classTweaker": "examplemod.classTweaker",
   "entrypoints": {
-    "main": ["com.example.examplemod.fabric.ExampleModFabric"]
+    "main": ["com.example.examplemod.fabric.ExampleModFabric"],
+    "fabric-datagen": ["com.example.examplemod.fabric.datagen.ExampleModDataGenerator"]
   },
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",

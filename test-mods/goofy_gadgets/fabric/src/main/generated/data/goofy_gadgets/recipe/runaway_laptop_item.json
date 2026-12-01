@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:redstone"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goofy_gadgets:runaway_laptop_item"
+  }
+}

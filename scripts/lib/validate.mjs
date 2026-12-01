@@ -59,8 +59,23 @@ function checkMixinConfig(project, module, configName, from, issues) {
   for (const side of ["mixins", "client", "server"]) {
     for (const name of config[side] ?? []) {
       const cls = `${config.package}.${name}`;
-      if (!sourceFileFor(project, cls)) {
+      const source = sourceFileFor(project, cls);
+      if (!source) {
         issues.push({ severity: "error", code: "mixin-class-missing", message: `Mixin class ${cls} (${side}) not found.`, file, line: lineOf(readText(file), `"${name}"`) });
+      } else {
+        const sourceText = readText(source) ?? "";
+        for (const match of sourceText.matchAll(/@At\s*\(\s*["']([^"']+)["']/g)) {
+          const target = match[1];
+          if (!["HEAD", "TAIL", "RETURN", "INVOKE", "INVOKE_ASSIGN", "NEW", "FIELD", "CONSTANT"].includes(target.toUpperCase())) {
+            issues.push({
+              severity: "warning",
+              code: "mixin-target-at",
+              message: `Unknown @At target "${target}" in ${cls}; verify it for the pinned Minecraft sources.`,
+              file: source,
+              line: lineOf(sourceText, match[0])
+            });
+          }
+        }
       }
     }
   }
@@ -110,6 +125,15 @@ function checkFabric(project, module, props, issues) {
     .replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " "))
     .replace(/(^|[^:"'])\/\/.*$/gm, "$1");
   if (project.minecraftVersion && isUnobfuscated(project.minecraftVersion)) {
+    if (/yarnMappings\s*\(/.test(build) || /fabricmc:yarn/.test(build) || /loom\.officialMojangMappings/.test(build) && /yarn/i.test(build)) {
+      issues.push({
+        severity: "warning",
+        code: "fabric-yarn-migration",
+        message: "Yarn-era Fabric mappings are not appropriate for unobfuscated Minecraft 26.1+; migrate to Mojang names.",
+        file: module.buildFile,
+        fix: "Remove Yarn mappings and update targets, mixins and imports to unobfuscated Mojang names."
+      });
+    }
     if (/^\s*mappings\b/m.test(build)) {
       issues.push({ severity: "error", code: "fabric-mappings-26", message: `Minecraft ${project.minecraftVersion} is unobfuscated: remove the mappings dependency (Loom fails to find official mappings).`, file: module.buildFile, line: lineOf(build, /^\s*mappings\b/m), fix: "Delete the `mappings ...` line." });
     }
@@ -231,6 +255,75 @@ function checkHygiene(project, issues) {
   }
 }
 
+function checkAssets(project, issues) {
+  const modIds = new Set();
+  for (const module of project.modules) {
+    if (module.modId && !/\$\{/.test(module.modId)) modIds.add(module.modId);
+  }
+  if (project.modId && !/\$\{/.test(project.modId)) modIds.add(project.modId);
+  if (!modIds.size) modIds.add("examplemod");
+
+  const namespaces = [...new Set([
+    ...[...modIds],
+    ...project.modules.flatMap(module =>
+      walk(path.join(module.dir, "src"), { filter: file => file.endsWith(".json") })
+        .map(file => /assets[/\\]([^/\\]+)/.exec(file.replaceAll("\\", "/"))?.[1])
+        .filter(Boolean)
+    )
+  ])];
+
+  for (const module of project.modules) {
+    const roots = [
+      path.join(module.dir, "src", "main", "resources"),
+      path.join(module.dir, "src", "generated", "resources"),
+      path.join(module.dir, "src", "client", "resources")
+    ];
+    const modelFiles = roots.flatMap(root =>
+      walk(root, { filter: file => file.endsWith(".json") && /[/\\](?:models|items)[/\\]/.test(file.replaceAll("\\", "/")) })
+    );
+    for (const file of modelFiles) {
+      const data = readJson(file);
+      if (!data) continue;
+      const refs = [];
+      if (typeof data.texture === "string") refs.push(data.texture);
+      for (const value of Object.values(data.textures ?? {})) if (typeof value === "string") refs.push(value);
+      for (const value of Object.values(data.base ?? {})) if (typeof value === "string") refs.push(value);
+      for (const ref of refs) {
+        if (ref.startsWith("#")) continue;
+        const [namespace, texture] = ref.includes(":") ? ref.split(":", 2) : [namespaces.find(n => n) ?? "minecraft", ref];
+        if (namespace === "minecraft" && ["missing", "block/air"].includes(texture)) continue;
+        const candidates = [
+          path.join(module.dir, "src", "main", "resources", "assets", namespace, "textures", `${texture}.png`),
+          path.join(module.dir, "src", "generated", "resources", "assets", namespace, "textures", `${texture}.png`)
+        ];
+        if (!candidates.some(exists)) {
+          issues.push({ severity: "warning", code: "asset-texture-missing", message: `Model texture "${ref}" has no matching PNG.`, file, line: lineOf(readText(file), ref) });
+        }
+      }
+    }
+
+    for (const namespace of namespaces) {
+      const langDir = path.join(module.dir, "src", "main", "resources", "assets", namespace, "lang");
+      if (!exists(langDir) && !exists(path.join(module.dir, "src", "generated", "resources", "assets", namespace, "lang"))) continue;
+      for (const langFile of walk(langDir, { filter: file => file.endsWith(".json") })) {
+        if (!readJson(langFile)) issues.push({ severity: "warning", code: "asset-lang-invalid", message: "Language file is not valid JSON.", file: langFile });
+      }
+    }
+
+    for (const root of roots) {
+      for (const metaFile of walk(root, { filter: file => file.endsWith(".png.mcmeta") })) {
+        const data = readJson(metaFile);
+        if (data?.animation === undefined) continue;
+        if (typeof data.animation !== "object" && data.animation !== null) {
+          issues.push({ severity: "warning", code: "asset-mcmeta-invalid", message: ".mcmeta animation section must be an object.", file: metaFile });
+        } else if (Array.isArray(data.animation?.frames) && data.animation.frames.some(frame => typeof frame !== "number" && typeof frame !== "object")) {
+          issues.push({ severity: "warning", code: "asset-mcmeta-invalid", message: ".mcmeta contains an invalid frame entry.", file: metaFile });
+        }
+      }
+    }
+  }
+}
+
 /** Validate a project root. Returns { project, issues, summary }. */
 export function validateProject(root) {
   const project = detectProject(root);
@@ -251,6 +344,7 @@ export function validateProject(root) {
   checkConsistency(project, issues);
   checkToolchain(project, issues);
   checkHygiene(project, issues);
+  checkAssets(project, issues);
   const order = { error: 0, warning: 1, info: 2 };
   issues.sort((a, b) => order[a.severity] - order[b.severity]);
   return { project, issues, summary: summarize(issues) };

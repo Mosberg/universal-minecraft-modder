@@ -65,6 +65,7 @@ copilot plugin install universal-minecraft-modder@universal-minecraft-modder
 | --- | --- |
 | `umm_project_info` | Describe a Minecraft mod project: loaders, modules, Gradle task paths, mod id, Minecraft/Java/Gradle versions. |
 | `umm_validate` | Static health check of a mod project (descriptors, entrypoints, mixin configs, mod id consistency, Java/Gradle requirements, 26.x Loom rules, leaked secrets). Run after editing build files or descriptors. |
+| `umm_publish_check` | Release hygiene scanner: rejects tracked game artifacts, credential leaks and built jars containing vanilla classes or unresolved placeholders. |
 | `umm_minecraft_versions` | List Minecraft versions (newest first). |
 | `umm_versions` | Resolve the newest Gradle, Fabric Loom/Loader/API, NeoForge + ModDevGradle and Forge versions for a Minecraft version from the official endpoints. Use this instead of guessing version numbers. |
 | `umm_outdated` | Compare the project's pinned toolchain versions with the latest ones for its Minecraft version. |
@@ -72,6 +73,7 @@ copilot plugin install universal-minecraft-modder@universal-minecraft-modder
 | `umm_new_project` | Scaffold a buildable multi-loader (Fabric + NeoForge) mod with a common module, ServiceLoader platform bridge, Gradle wrapper, CI and live-resolved versions. |
 | `umm_references` | Search a verified catalog of open-source Minecraft mods, loaders and tools to learn implementation patterns from (e.g. 'multiblock', 'networking', 'worldgen', 'kinetic', 'multi-loader'). Returns repo links, license, loaders, status and what each repo is worth studying for. Check the license before reusing code. |
 | `umm_logs` | Read the newest dev-run latest.log tail and summarize the newest crash report (description, suspected mods, exception). Use after a client/server run fails. |
+| `umm_add_dependency` | Add an optional mod dependency to Fabric and NeoForge descriptors. |
 <!-- /AUTO:mcp-tools -->
 
 ## VS Code extension
@@ -100,6 +102,7 @@ The status bar shows `MC 26.3 · Fabric+NeoForge` with the project's health and 
 | Clean | `umm.clean` | - |
 | Run Client | `umm.runClient` | `Ctrl+Alt+m c` |
 | Run Server | `umm.runServer` | - |
+| Profile Client (JFR) | `umm.profileClient` | - |
 | Debug Client | `umm.debugClient` | `Ctrl+Alt+m d` |
 | Debug Server | `umm.debugServer` | - |
 | Run Data Generation | `umm.generateData` | - |
@@ -108,6 +111,7 @@ The status bar shows `MC 26.3 · Fabric+NeoForge` with the project's health and 
 | Refresh Dependencies | `umm.refreshDependencies` | - |
 | Stop Gradle Daemons | `umm.stopDaemons` | - |
 | Validate Project | `umm.validate` | `Ctrl+Alt+m v` |
+| Publish Check | `umm.publishCheck` | - |
 | Check for Toolchain Updates | `umm.checkUpdates` | - |
 | Select Active Project… | `umm.selectProject` | - |
 | Open Latest Run Log | `umm.openLatestLog` | - |

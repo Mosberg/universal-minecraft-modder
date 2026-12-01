@@ -1,7 +1,7 @@
 // Detects Minecraft mod projects (single-loader or multi-loader Gradle builds) without running Gradle.
 import fs from "node:fs";
 import path from "node:path";
-import { IGNORED_DIRS, exists, expand, javaForMinecraft, parseProperties, readJson, readText } from "./util.mjs";
+import { IGNORED_DIRS, exists, expand, javaForMinecraft, parseProperties, parseVersionCatalog, readJson, readText } from "./util.mjs";
 
 export const LOADER_LABELS = { fabric: "Fabric", neoforge: "NeoForge", forge: "Forge", quilt: "Quilt", common: "Common" };
 
@@ -124,7 +124,18 @@ export function detectProject(root) {
   if (!settingsFile && !buildFile) return undefined;
 
   const propsFile = path.join(root, "gradle.properties");
-  const { values: properties, lines: propertyLines } = parseProperties(readText(propsFile));
+  const { values: propertyValues, lines: propertyLines } = parseProperties(readText(propsFile));
+  const catalog = parseVersionCatalog(root);
+  const catalogAliases = {
+    loom_version: catalog.values.loom,
+    fabric_loader_version: catalog.values.fabric_loader,
+    fabric_api_version: catalog.values.fabric_api,
+    moddev_version: catalog.values.moddev,
+    neoforge_version: catalog.values.neoforge,
+    forge_version: catalog.values.forge,
+    forgegradle_version: catalog.values.forgegradle
+  };
+  const properties = { ...propertyValues, ...Object.fromEntries(Object.entries(catalogAliases).filter(([, value]) => value)) };
   const settingsText = settingsFile ? readText(settingsFile) : "";
   const rootBuildText = buildFile ? readText(buildFile) : "";
   const includes = parseIncludes(settingsText);
@@ -167,6 +178,9 @@ export function detectProject(root) {
     buildFile,
     propertiesFile: exists(propsFile) ? propsFile : undefined,
     properties,
+    isStonecutter: exists(path.join(root, ".stonecutter", "settings.json")) || exists(path.join(root, "stonecutter.gradle.kts")),
+    catalogFile: catalog.file,
+    catalog: catalog.values,
     propertyLines,
     modules,
     loaders: [...new Set(modules.map(m => m.loader).filter(l => l !== "common"))],

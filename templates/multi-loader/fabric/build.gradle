@@ -18,9 +18,18 @@ loom {
     runs {
         client {
             runDir "run"
+            if (providers.gradleProperty("ummJfr").isPresent()) {
+                vmArg "-XX:StartFlightRecording=filename=build/jfr/profile.jfr,dumponexit=true"
+            }
         }
         server {
             runDir "run/server"
+        }
+    }
+
+    fabricApi {
+        configureDataGeneration {
+            client = true
         }
     }
 }
@@ -31,6 +40,7 @@ tasks.named("compileJava", JavaCompile) {
 
 tasks.named("sourcesJar", Jar) {
     from(commonMain.allSource)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 def expandProps = [
@@ -47,6 +57,7 @@ def expandProps = [
 
 tasks.named("processResources", ProcessResources) {
     from(commonMain.resources)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     inputs.properties(expandProps)
     filesMatching("fabric.mod.json") {
         expand(expandProps)

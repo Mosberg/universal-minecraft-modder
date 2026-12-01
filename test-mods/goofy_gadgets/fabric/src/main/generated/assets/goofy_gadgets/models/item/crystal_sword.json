@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "goofy_gadgets:item/crystal_sword"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "goofy_gadgets:floppy_disk_block"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

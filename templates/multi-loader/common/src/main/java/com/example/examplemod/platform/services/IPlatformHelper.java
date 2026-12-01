@@ -7,4 +7,6 @@ public interface IPlatformHelper {
     boolean isModLoaded(String modId);
 
     boolean isDevelopmentEnvironment();
+
+    int getLampLightLevel();
 }

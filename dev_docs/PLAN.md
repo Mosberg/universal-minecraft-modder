@@ -11,14 +11,14 @@ are generated from [`data/backlog.json`](../data/backlog.json). The strategy tex
 <!-- AUTO:roadmap-flow -->
 ```mermaid
 flowchart LR
-    M0["0.3: Template depth<br/>9 open"]
-    M1["0.4: Release & quality tooling<br/>8 open"]
+    M0["0.3: Template depth<br/>1 open"]
+    M1["0.4: Release & quality tooling<br/>1 open"]
     M0 --> M1
-    M2["0.5: Local QA harness<br/>3 open"]
+    M2["0.5: Local QA harness<br/>1 open"]
     M1 --> M2
-    M3["1.0: Multi-version & distribution<br/>5 open"]
+    M3["1.0: Multi-version & distribution<br/>1 open"]
     M2 --> M3
-    M4["Later: Later / research<br/>8 open"]
+    M4["Later: Later / research<br/>4 open"]
     M3 --> M4
 ```
 <!-- /AUTO:roadmap-flow -->
@@ -26,21 +26,17 @@ flowchart LR
 <!-- AUTO:milestones -->
 | Milestone | Theme | Goal | Done | Progress |
 | --- | --- | --- | --- | --- |
-| **0.3** | Template depth | The template demonstrates every core pattern the docs teach: content, datagen, GameTests, config, networking and attachments, all verified by a real build. | 2/11 | ![progress: 18%](https://img.shields.io/badge/progress-18%25-yellow?style=flat-square) |
-| **0.4** | Release & quality tooling | Shipping a mod is safe and one command away: publish checks, publishing, formatting and asset validation. | 0/8 | ![progress: 0%](https://img.shields.io/badge/progress-0%25-lightgrey?style=flat-square) |
-| **0.5** | Local QA harness | The Baritone + LM Studio + asset-pipeline designs from the docs become a runnable, tested harness. | 0/3 | ![progress: 0%](https://img.shields.io/badge/progress-0%25-lightgrey?style=flat-square) |
-| **1.0** | Multi-version & distribution | Multi-version builds, Forge and legacy targets, and the extension on the VS Code Marketplace and Open VSX. | 0/5 | ![progress: 0%](https://img.shields.io/badge/progress-0%25-lightgrey?style=flat-square) |
-| **later** | Later / research | Valuable but large or speculative work. | 0/8 | ![progress: 0%](https://img.shields.io/badge/progress-0%25-lightgrey?style=flat-square) |
+| **0.3** | Template depth | The template demonstrates every core pattern the docs teach: content, datagen, GameTests, config, networking and attachments, all verified by a real build. | 10/11 | ![progress: 91%](https://img.shields.io/badge/progress-91%25-yellow?style=flat-square) |
+| **0.4** | Release & quality tooling | Shipping a mod is safe and one command away: publish checks, publishing, formatting and asset validation. | 7/8 | ![progress: 88%](https://img.shields.io/badge/progress-88%25-yellow?style=flat-square) |
+| **0.5** | Local QA harness | The Baritone + LM Studio + asset-pipeline designs from the docs become a runnable, tested harness. | 2/3 | ![progress: 67%](https://img.shields.io/badge/progress-67%25-yellow?style=flat-square) |
+| **1.0** | Multi-version & distribution | Multi-version builds, Forge and legacy targets, and the extension on the VS Code Marketplace and Open VSX. | 4/5 | ![progress: 80%](https://img.shields.io/badge/progress-80%25-yellow?style=flat-square) |
+| **later** | Later / research | Valuable but large or speculative work. | 4/8 | ![progress: 50%](https://img.shields.io/badge/progress-50%25-yellow?style=flat-square) |
 <!-- /AUTO:milestones -->
 
 ## Next up (open P1 items)
 
 <!-- AUTO:next-up -->
-1. `T-01` **Sample content: crystal lamp block, item and sword** (milestone 0.3) — common/ declares content behind a small registration interface
-1. `T-02` **Data generation for both loaders** (milestone 0.3) — Fabric `fabric-datagen` entrypoint + `fabricApi.configureDataGeneration`
-1. `T-03` **GameTest verifying placement and light level ≥ 12** (milestone 0.3) — `runGameTestServer` passes headlessly
-1. `T-08` **Opt-in publishing (mod-publish-plugin + tag release workflow)** (milestone 0.4) — `publishMods` configured per loader jar, disabled unless tokens exist
-1. `E-01` **`umm publish-check`: release hygiene scanner** (milestone 0.4) — Scans git index for game jars, decompiled dumps, saves, logs and tokens
+_No open P1 items._
 <!-- /AUTO:next-up -->
 
 ## Strategy

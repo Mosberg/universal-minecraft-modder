@@ -40,6 +40,7 @@
       "title": "Designs",
       "pages": [
         { "path": "dev_docs/BLUEPRINT.md", "title": "Smoke-Test Blueprint", "wiki": "Blueprint", "description": "Baritone + local VLM smoke tests, expandable to RL." },
+        { "path": "dev_docs/Minecraft_Reinforcement_Learning_VLM_LLM_Baritone.md", "title": "RL + VLM/LLM + Baritone", "wiki": "RL-VLM-LLM-Baritone", "description": "Hardware-matched hierarchical RL, VLM/LLM planning and Baritone execution stack." },
         { "path": "dev_docs/local-asset-generation/README.md", "title": "Local Asset Generation & QA", "wiki": "Local-Asset-Generation", "description": "Index of the local asset and QA pipeline series." },
         { "path": "dev_docs/local-asset-generation/asset-generation-guide.md", "title": "Asset Generation Guide", "wiki": "Asset-Generation-Guide", "description": "Tool matrix, pipelines, port and GPU hygiene." },
         { "path": "dev_docs/local-asset-generation/texture-qa-automation-pipeline.md", "title": "Texture QA Automation", "wiki": "Texture-QA-Automation", "description": "ComfyUI textures, FFmpeg clips, Blender and Blockbench previews." },

@@ -1,6 +1,28 @@
 // Locate dev-run logs and crash reports (run/, runs/<name>/, run/<name>/ in every module).
 import fs from "node:fs";
 import path from "node:path";
+import fsSync from "node:fs";
+
+const SIGNATURES_FILE = new URL("../../data/crash-signatures.json", import.meta.url);
+
+function crashMatches(text) {
+  let signatures = [];
+  try {
+    signatures = JSON.parse(fsSync.readFileSync(SIGNATURES_FILE, "utf8")).signatures ?? [];
+  } catch {
+    return [];
+  }
+  const lower = text.toLowerCase();
+  return signatures.flatMap(signature =>
+    signature.patterns.some(pattern => {
+      try {
+        return new RegExp(pattern, "i").test(lower);
+      } catch {
+        return lower.includes(pattern.toLowerCase());
+      }
+    }) ? [{ id: signature.id, cause: signature.cause, fix: signature.fix }] : []
+  );
+}
 
 /**
  * @param {string[]} files
@@ -83,5 +105,6 @@ export function summarizeCrash(file) {
   const exceptionStart = text.indexOf("\n\n", text.indexOf("Description:"));
   const exception = exceptionStart > 0 ? text.slice(exceptionStart + 2).split(/\n\n/)[0].split("\n").slice(0, 25).join("\n") : undefined;
   const suspected = /Suspected Mods?:\s*(.+)$/m.exec(text)?.[1];
-  return { file, description, suspected, exception };
+  const matches = crashMatches(text);
+  return { file, description, suspected, exception, matches };
 }

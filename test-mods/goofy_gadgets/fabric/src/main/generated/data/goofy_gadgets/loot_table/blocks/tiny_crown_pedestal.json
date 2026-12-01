@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "goofy_gadgets:tiny_crown_pedestal"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

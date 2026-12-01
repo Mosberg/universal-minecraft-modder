@@ -1,0 +1,5 @@
+// 26.3	-999999999-01-01T00:00:00	Example Mod/Example Mod content
+be50525c61acc8aa3924fed564e13dd718f9ed49 assets/examplemod/blockstates/crystal_lamp.json
+553b2d6b8c6028bc6702f3635a0c950db1d620d8 assets/examplemod/lang/en_us.json
+77031e9cad5adeebfd5f4c6643d8f46f1c8b0dc5 assets/examplemod/models/block/crystal_lamp.json
+d2340c2e126c3b04d63a46fe0be7200779bf2fd5 assets/examplemod/models/item/crystal_sword.json

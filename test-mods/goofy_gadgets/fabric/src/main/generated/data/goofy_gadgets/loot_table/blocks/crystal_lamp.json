@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "goofy_gadgets:crystal_lamp"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

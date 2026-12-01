@@ -1,0 +1,14 @@
+{
+  "goofy.confetti": {
+    "subtitle": "subtitles.goofy_gadgets.goofy.confetti",
+    "sounds": []
+  },
+  "goofy.duck": {
+    "subtitle": "subtitles.goofy_gadgets.goofy.duck",
+    "sounds": []
+  },
+  "goofy.toaster": {
+    "subtitle": "subtitles.goofy_gadgets.goofy.toaster",
+    "sounds": []
+  }
+}

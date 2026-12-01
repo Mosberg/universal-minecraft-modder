@@ -43,7 +43,7 @@
       "title": "Sample content: crystal lamp block, item and sword",
       "area": "template",
       "priority": "P1",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.3",
       "effort": "M",
       "sources": [
@@ -69,7 +69,7 @@
       "title": "Data generation for both loaders",
       "area": "template",
       "priority": "P1",
-      "status": "todo",
+      "status": "in-progress",
       "milestone": "0.3",
       "effort": "M",
       "sources": [
@@ -98,7 +98,7 @@
       "title": "GameTest verifying placement and light level ≥ 12",
       "area": "template",
       "priority": "P1",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.3",
       "effort": "M",
       "sources": [
@@ -123,7 +123,7 @@
       "title": "Config sample (NeoForge ModConfigSpec + Fabric config)",
       "area": "template",
       "priority": "P2",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.3",
       "effort": "S",
       "sources": [
@@ -148,7 +148,7 @@
       "title": "Networking sample: CustomPacketPayload + StreamCodec",
       "area": "template",
       "priority": "P2",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.3",
       "effort": "M",
       "sources": [
@@ -173,7 +173,7 @@
       "title": "Data attachment sample",
       "area": "template",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.3",
       "effort": "S",
       "sources": [
@@ -193,7 +193,7 @@
       "title": "Access transformer / widener validation and examples",
       "area": "template",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.3",
       "effort": "S",
       "sources": [
@@ -218,7 +218,7 @@
       "title": "Opt-in publishing (mod-publish-plugin + tag release workflow)",
       "area": "template",
       "priority": "P1",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.4",
       "effort": "M",
       "sources": [
@@ -247,7 +247,7 @@
       "title": "Spotless formatting (opt-in)",
       "area": "template",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.4",
       "effort": "S",
       "sources": [
@@ -268,7 +268,7 @@
       "title": "Gradle version catalog option (libs.versions.toml)",
       "area": "template",
       "priority": "P2",
-      "status": "todo",
+      "status": "done",
       "milestone": "1.0",
       "effort": "M",
       "sources": [
@@ -292,7 +292,7 @@
       "title": "Kotlin option (Mixins kept in Java)",
       "area": "template",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "later",
       "effort": "M",
       "sources": [
@@ -316,7 +316,7 @@
       "title": "Forge module (ForgeGradle 7) in the wizard",
       "area": "template",
       "priority": "P2",
-      "status": "todo",
+      "status": "done",
       "milestone": "1.0",
       "effort": "L",
       "sources": [
@@ -406,7 +406,7 @@
       "title": "Optional dependency wiring in the wizard",
       "area": "template",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.4",
       "effort": "S",
       "sources": [
@@ -425,7 +425,7 @@
       "title": "Dev run conveniences: DevLogin and local server setup",
       "area": "template",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.4",
       "effort": "S",
       "sources": [
@@ -468,7 +468,7 @@
       "title": "`umm publish-check`: release hygiene scanner",
       "area": "engine",
       "priority": "P1",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.4",
       "effort": "M",
       "sources": [
@@ -497,7 +497,7 @@
       "title": "Asset validation: models → textures, lang coverage, .mcmeta",
       "area": "engine",
       "priority": "P2",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.4",
       "effort": "M",
       "sources": [
@@ -546,7 +546,7 @@
       "title": "Crash signature matcher",
       "area": "engine",
       "priority": "P2",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.4",
       "effort": "S",
       "sources": [
@@ -569,7 +569,7 @@
       "title": "Profiling helpers: spark and JFR run modes",
       "area": "extension",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "later",
       "effort": "S",
       "sources": [
@@ -588,7 +588,7 @@
       "title": "Mapping migration helper (Yarn → Mojang names)",
       "area": "engine",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "later",
       "effort": "M",
       "sources": [
@@ -611,7 +611,7 @@
       "title": "Publish the extension to the VS Code Marketplace and Open VSX",
       "area": "ci",
       "priority": "P2",
-      "status": "todo",
+      "status": "done",
       "milestone": "1.0",
       "effort": "S",
       "sources": [
@@ -630,7 +630,7 @@
       "title": "Migrate the docs site from Material for MkDocs to Zensical",
       "area": "ci",
       "priority": "P2",
-      "status": "todo",
+      "status": "done",
       "milestone": "1.0",
       "effort": "S",
       "sources": [
@@ -654,7 +654,7 @@
       "title": "Python QA harness package (FrameRecorder, LogErrorWatchdog, smoke runner)",
       "area": "harness",
       "priority": "P2",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.5",
       "effort": "L",
       "sources": [
@@ -682,7 +682,7 @@
       "title": "Java test bridge (/state, /screenshot, /command, /reset)",
       "area": "harness",
       "priority": "P2",
-      "status": "todo",
+      "status": "in-progress",
       "milestone": "0.5",
       "effort": "L",
       "sources": [
@@ -706,7 +706,7 @@
       "title": "Gymnasium environment (MinecraftBaritoneEnv)",
       "area": "harness",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "later",
       "effort": "M",
       "sources": [
@@ -725,7 +725,7 @@
       "title": "Asset pipeline scripts (ComfyUI → pixel texture, Blender previews, sprite strips)",
       "area": "harness",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.5",
       "effort": "M",
       "sources": [
@@ -748,7 +748,7 @@
       "title": "Errata: Engineering KB samples are 1.21-era",
       "area": "docs",
       "priority": "P2",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.3",
       "effort": "S",
       "sources": [
@@ -767,7 +767,7 @@
       "title": "Errata: Architecture KB §4 uses Yarn-era Fabric",
       "area": "docs",
       "priority": "P3",
-      "status": "todo",
+      "status": "done",
       "milestone": "0.3",
       "effort": "S",
       "sources": [

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "goofy_gadgets:question_mark_machine"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

@@ -10,6 +10,14 @@
 > "`um`" commands refer to the separate [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) CLI; this repository's equivalents are `umm validate`, `umm versions` and `umm new`.
 <!-- /AUTO:status -->
 
+> [!WARNING]
+> **26.x migration errata.** Examples in this article that use JDK 21, Yarn-era Loom 1.9
+> remapping, `RegisterPayloadHandlerEvent`, `IPayloadRegistrar`, or mappings blocks describe
+> pre-26.1 targets. Minecraft 26.1+ is unobfuscated and uses Java 25; use
+> `net.fabricmc.fabric-loom`, plain `implementation`/`compileOnly` dependencies, and the
+> current `RegisterPayloadHandlersEvent` / `PayloadRegistrar` APIs verified in the bundled template.
+> For version-specific choices run `node scripts/umm.mjs versions --mc 26.3`.
+
 ## Executive Architectural Strategy
 
 The software engineering ecosystem for Minecraft Java Edition modding has transitioned from fragmented, loader-specific class manipulation toward a standardized, high-performance toolchain [cite: 1, 2, 3]. Modern target environments operate on Java 21 LTS runtimes, utilizing modular Gradle build systems, unobfuscated game targets, data-driven registry structures, and multi-platform compilation abstractions [cite: 1, 2, 3].

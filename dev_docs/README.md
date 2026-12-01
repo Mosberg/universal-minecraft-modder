@@ -4,11 +4,11 @@
 ![Minecraft: 26.3](https://img.shields.io/badge/Minecraft-26.3-62B47A?style=flat-square)
 ![Java: 25](https://img.shields.io/badge/Java-25-E76F00?style=flat-square)
 ![verified: 2026-12-01](https://img.shields.io/badge/verified-2026--12--01-blue?style=flat-square)
-![docs: 37](https://img.shields.io/badge/docs-37-informational?style=flat-square)
+![docs: 38](https://img.shields.io/badge/docs-38-informational?style=flat-square)
 ![skills: 8](https://img.shields.io/badge/skills-8-8A2BE2?style=flat-square)
-![MCP tools: 9](https://img.shields.io/badge/MCP%20tools-9-8A2BE2?style=flat-square)
+![MCP tools: 11](https://img.shields.io/badge/MCP%20tools-11-8A2BE2?style=flat-square)
 ![catalog: 90 active / 98](https://img.shields.io/badge/catalog-90%20active%20%2F%2098-success?style=flat-square)
-![backlog: 33 open · 9 done](https://img.shields.io/badge/backlog-33%20open%20%C2%B7%209%20done-orange?style=flat-square)
+![backlog: 8 open · 34 done](https://img.shields.io/badge/backlog-8%20open%20%C2%B7%2034%20done-orange?style=flat-square)
 <!-- /AUTO:stats -->
 
 Everything behind **Universal Minecraft Modder**: architecture, testing, components, the open-source catalog,
@@ -93,6 +93,7 @@ flowchart TB
 | Document | What it is |
 | --- | --- |
 | [Smoke-Test Blueprint](BLUEPRINT.md) | Baritone + local VLM smoke tests, expandable to RL. |
+| [RL + VLM/LLM + Baritone](Minecraft_Reinforcement_Learning_VLM_LLM_Baritone.md) | Hardware-matched hierarchical RL, VLM/LLM planning and Baritone execution stack. |
 | [Local Asset Generation & QA](local-asset-generation/README.md) | Index of the local asset and QA pipeline series. |
 | [Asset Generation Guide](local-asset-generation/asset-generation-guide.md) | Tool matrix, pipelines, port and GPU hygiene. |
 | [Texture QA Automation](local-asset-generation/texture-qa-automation-pipeline.md) | ComfyUI textures, FFmpeg clips, Blender and Blockbench previews. |

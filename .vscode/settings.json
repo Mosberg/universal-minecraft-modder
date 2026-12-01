@@ -125,5 +125,4 @@
   "redhat.telemetry.enabled": false,
   "telemetry.telemetryLevel": "off",
   "remote.autoForwardPorts": false,
-  "extensions.autoUpdate": "onlyEnabledExtensions"
 }

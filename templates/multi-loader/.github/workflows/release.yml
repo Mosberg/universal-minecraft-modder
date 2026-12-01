@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v5
+      - run: chmod +x gradlew
+      - run: ./gradlew clean build --configuration-cache
+      - name: Publish GitHub release
+        if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" */build/libs/*.jar --generate-notes
+      - name: Publish to Modrinth
+        if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/') && secrets.MODRINTH_PROJECT_ID != '' && secrets.MODRINTH_TOKEN != ''
+        uses: Kira-NT/mc-publish@v3.3.2
+        with:
+          modrinth-id: ${{ secrets.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          github-tag: ${{ github.ref_name }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          loaders: "fabric neoforge"
+          game-versions: "26.3"
+      - name: Publish to CurseForge
+        if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/') && secrets.CURSEFORGE_PROJECT_ID != '' && secrets.CURSEFORGE_TOKEN != ''
+        uses: Kira-NT/mc-publish@v3.3.2
+        with:
+          curseforge-id: ${{ secrets.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          github-tag: ${{ github.ref_name }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          loaders: "fabric neoforge"
+          game-versions: "26.3"
+

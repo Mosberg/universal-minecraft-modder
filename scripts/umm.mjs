@@ -5,15 +5,17 @@ import path from "node:path";
 import process from "node:process";
 import { loadCatalog, searchCatalog } from "./lib/catalog.mjs";
 import { detectProject, findProjectRoots } from "./lib/project.mjs";
-import { applyVersions, checkOptions, scaffold, slugify, SUPPORTED_LOADERS } from "./lib/scaffold.mjs";
+import { addOptionalDependency, applyVersions, checkOptions, scaffold, slugify, SUPPORTED_LOADERS } from "./lib/scaffold.mjs";
 import { COMPONENT_LABELS, fetchMinecraftVersions, planUpdates, resolveVersions } from "./lib/versions.mjs";
 import { validateProject } from "./lib/validate.mjs";
+import { publishCheck } from "./lib/release.mjs";
 
 const HELP = `Universal Minecraft Modder CLI
 
 Commands
   info [dir]                    Describe the mod project (loaders, versions, tasks)
   validate [dir]                Static health check; exit code 1 on errors
+  publish-check [dir]           Release hygiene scan; exit code 1 on failures
   versions [--mc 26.3]          Latest Loom/Fabric/NeoForge/Forge/Gradle for a Minecraft version
   minecraft [--snapshots]       List Minecraft versions
   outdated [dir]                Compare pinned versions with the latest ones
@@ -21,8 +23,14 @@ Commands
   new <mod_id> --dest <dir>     Scaffold a multi-loader project
       [--name "My Mod"] [--group com.example] [--author me] [--description "..."]
       [--license MIT] [--loaders fabric,neoforge] [--mc 26.3] [--no-ci] [--offline]
+      [--spotless]
+      [--publishing]
+      [--dev-conveniences]
+      [--version-catalog]
+      [--stonecutter]
   refs [query] [--category c]   Open-source mods/tools to learn from (e.g. "refs multiblock")
       [--loader fabric|neoforge|forge] [--recommended] [--all]
+  add-dependency <mod_id> [dir] [--optional] [--version "*"]
 
 Options
   --json                        Machine-readable output (recommended for agents)
@@ -85,6 +93,14 @@ async function main() {
       });
       return summary.errors ? 1 : 0;
     }
+    case "publish-check": {
+      const result = publishCheck(resolveRoot(rest[0]));
+      out(args, result, () => {
+        const lines = result.issues.map(i => `${i.severity.toUpperCase().padEnd(7)} [${i.code}] ${i.message}${i.file ? `\n        ${path.relative(process.cwd(), i.file)}` : ""}`);
+        return [...lines, `\n${result.summary.errors} error(s), ${result.summary.warnings} warning(s), ${result.summary.infos} info`].join("\n");
+      });
+      return result.summary.errors ? 1 : 0;
+    }
     case "minecraft": {
       const list = await fetchMinecraftVersions({ includeSnapshots: !!args.snapshots });
       out(args, list, () => list.slice(0, 40).map(v => v.version + (v.stable ? "" : " (snapshot)")).join("\n"));
@@ -124,7 +140,12 @@ async function main() {
         loaders,
         minecraftVersion: args.mc,
         destination: args.dest ? path.resolve(args.dest) : process.cwd(),
-        includeCi: args.ci !== false
+        includeCi: args.ci !== false,
+        includeSpotless: args.spotless === true,
+        includePublishing: args.publishing === true,
+        includeDevConveniences: args["dev-conveniences"] === true,
+        includeVersionCatalog: args["version-catalog"] === true,
+        includeStonecutter: args["stonecutter"] === true
       };
       const problems = checkOptions(options);
       if (problems.length) throw new Error(problems.join("\n"));
@@ -156,6 +177,14 @@ async function main() {
               .join("\n")
           : `No matches. Categories: ${catalog.categories.map(c => c.id).join(", ")}`
       );
+      return 0;
+    }
+    case "add-dependency": {
+      if (args.optional === false) throw new Error("--optional is required for loader dependency wiring.");
+      if (!rest[0]) throw new Error("Dependency mod id is required.");
+      const dirArg = rest[1];
+      const changes = addOptionalDependency(resolveRoot(dirArg), rest[0], typeof args.version === "string" ? args.version : "*");
+      out(args, { changes }, () => changes.join("\n"));
       return 0;
     }
     default:

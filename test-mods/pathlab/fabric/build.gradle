@@ -13,6 +13,7 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
     compileOnly project(":common")
     compileOnly files(layout.buildDirectory.file("deps/baritone-fabric-${baritone_version}.jar"))
+    runtimeOnly files(layout.buildDirectory.file("deps/baritone-fabric-${baritone_version}.jar"))
 }
 
 def baritoneApiFile = layout.buildDirectory.file("deps/baritone-fabric-${baritone_version}.jar")
@@ -60,12 +61,19 @@ loom {
     }
 }
 
+fabricApi {
+    configureDataGeneration {
+        client = true
+    }
+}
+
 tasks.named("compileJava", JavaCompile) {
     source(commonMain.allJava)
 }
 
 tasks.named("sourcesJar", Jar) {
     from(commonMain.allSource)
+    dependsOn(tasks.named("runDatagen"))
 }
 
 def expandProps = [

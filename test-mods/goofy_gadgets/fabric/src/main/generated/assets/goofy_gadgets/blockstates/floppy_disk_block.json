@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "goofy_gadgets:block/floppy_disk_block"
+    }
+  }
+}

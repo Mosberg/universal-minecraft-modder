@@ -18,4 +18,9 @@ public final class FabricPlatformHelper implements IPlatformHelper {
     public boolean isDevelopmentEnvironment() {
         return FabricLoader.getInstance().isDevelopmentEnvironment();
     }
+
+    @Override
+    public int getLampLightLevel() {
+        return ExampleModFabricConfig.LAMP_LIGHT_LEVEL;
+    }
 }

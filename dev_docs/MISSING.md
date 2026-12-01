@@ -2,7 +2,7 @@
 
 # Gap Analysis: Documented but Not Implemented
 
-![gaps open: 33](https://img.shields.io/badge/gaps%20open-33-orange?style=flat-square) ![implemented: 9](https://img.shields.io/badge/implemented-9-brightgreen?style=flat-square) ![out of scope: 3](https://img.shields.io/badge/out%20of%20scope-3-lightgrey?style=flat-square) ![reviewed: 2026-12-01](https://img.shields.io/badge/reviewed-2026--12--01-blue?style=flat-square)
+![gaps open: 8](https://img.shields.io/badge/gaps%20open-8-orange?style=flat-square) ![implemented: 34](https://img.shields.io/badge/implemented-34-brightgreen?style=flat-square) ![out of scope: 3](https://img.shields.io/badge/out%20of%20scope-3-lightgrey?style=flat-square) ![reviewed: 2026-12-01](https://img.shields.io/badge/reviewed-2026--12--01-blue?style=flat-square)
 
 Every Markdown file in this repository was read on 2026-12-01. This page lists what those documents
 describe — tools, code, patterns, workflows — that the repository does **not** implement yet, grouped by the
@@ -11,212 +11,80 @@ see [TODO.md](TODO.md) for the checklist and [PLAN.md](PLAN.md) for sequencing.
 
 ```mermaid
 pie showData title Open gaps by area
-    "Project template" : 18
-    "Engine / CLI / MCP" : 5
-    "VS Code extension" : 1
-    "QA harness (Python)" : 4
-    "Documentation" : 3
-    "CI / automation" : 2
+    "Project template" : 5
+    "Engine / CLI / MCP" : 1
+    "QA harness (Python)" : 1
+    "Documentation" : 1
 ```
 
 ## Summary
 
 | ID | Gap | Area | Priority | Milestone | Status |
 | --- | --- | --- | --- | --- | --- |
-| `E-01` | `umm publish-check`: release hygiene scanner | Engine / CLI / MCP | P1 | 0.4 | ⬜ todo |
-| `T-01` | Sample content: crystal lamp block, item and sword | Project template | P1 | 0.3 | ⬜ todo |
-| `T-02` | Data generation for both loaders | Project template | P1 | 0.3 | ⬜ todo |
-| `T-03` | GameTest verifying placement and light level ≥ 12 | Project template | P1 | 0.3 | ⬜ todo |
-| `T-08` | Opt-in publishing (mod-publish-plugin + tag release workflow) | Project template | P1 | 0.4 | ⬜ todo |
-| `D-01` | Errata: Engineering KB samples are 1.21-era | Documentation | P2 | 0.3 | ⬜ todo |
-| `E-02` | Asset validation: models → textures, lang coverage, .mcmeta | Engine / CLI / MCP | P2 | 0.4 | ⬜ todo |
-| `E-04` | Crash signature matcher | Engine / CLI / MCP | P2 | 0.4 | ⬜ todo |
-| `H-01` | Python QA harness package (FrameRecorder, LogErrorWatchdog, smoke runner) | QA harness (Python) | P2 | 0.5 | ⬜ todo |
-| `H-02` | Java test bridge (/state, /screenshot, /command, /reset) | QA harness (Python) | P2 | 0.5 | ⬜ todo |
-| `T-04` | Config sample (NeoForge ModConfigSpec + Fabric config) | Project template | P2 | 0.3 | ⬜ todo |
-| `T-05` | Networking sample: CustomPacketPayload + StreamCodec | Project template | P2 | 0.3 | ⬜ todo |
-| `T-10` | Gradle version catalog option (libs.versions.toml) | Project template | P2 | 1.0 | ⬜ todo |
-| `T-12` | Forge module (ForgeGradle 7) in the wizard | Project template | P2 | 1.0 | ⬜ todo |
+| `T-02` | Data generation for both loaders | Project template | P1 | 0.3 | 🟨 in-progress |
+| `H-02` | Java test bridge (/state, /screenshot, /command, /reset) | QA harness (Python) | P2 | 0.5 | 🟨 in-progress |
 | `T-14` | Multi-version builds with Stonecutter | Project template | P2 | 1.0 | ⬜ todo |
-| `X-01` | Publish the extension to the VS Code Marketplace and Open VSX | CI / automation | P2 | 1.0 | ⬜ todo |
-| `X-02` | Migrate the docs site from Material for MkDocs to Zensical | CI / automation | P2 | 1.0 | ⬜ todo |
-| `D-02` | Errata: Architecture KB §4 uses Yarn-era Fabric | Documentation | P3 | 0.3 | ⬜ todo |
 | `D-05` | Screenshots and GIFs of real VS Code usage | Documentation | P3 | 0.4 | ⬜ todo |
 | `E-03` | Mixin target assistance | Engine / CLI / MCP | P3 | later | ⬜ todo |
-| `E-05` | Profiling helpers: spark and JFR run modes | VS Code extension | P3 | later | ⬜ todo |
-| `E-06` | Mapping migration helper (Yarn → Mojang names) | Engine / CLI / MCP | P3 | later | ⬜ todo |
-| `H-03` | Gymnasium environment (MinecraftBaritoneEnv) | QA harness (Python) | P3 | later | ⬜ todo |
-| `H-04` | Asset pipeline scripts (ComfyUI → pixel texture, Blender previews, sprite strips) | QA harness (Python) | P3 | 0.5 | ⬜ todo |
-| `T-06` | Data attachment sample | Project template | P3 | 0.3 | ⬜ todo |
-| `T-07` | Access transformer / widener validation and examples | Project template | P3 | 0.3 | ⬜ todo |
-| `T-09` | Spotless formatting (opt-in) | Project template | P3 | 0.4 | ⬜ todo |
-| `T-11` | Kotlin option (Mixins kept in Java) | Project template | P3 | later | ⬜ todo |
 | `T-13` | Legacy 1.20.1 Forge path (FG6 or MDG legacyforge) | Project template | P3 | later | ⬜ todo |
 | `T-15` | Architectury variant (Architectury Loom + API, optional Forgix) | Project template | P3 | later | ⬜ todo |
-| `T-16` | Optional dependency wiring in the wizard | Project template | P3 | 0.4 | ⬜ todo |
-| `T-17` | Dev run conveniences: DevLogin and local server setup | Project template | P3 | 0.4 | ⬜ todo |
 | `T-18` | Recipe-viewer plugin stubs (JEI / EMI) | Project template | P3 | later | ⬜ todo |
 
 ## By source document
-
-### [Command: /mc-release-check](../commands/mc-release-check.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `E-01` | `umm publish-check`: release hygiene scanner | steps 3–4 | The docs rely on `um publish check` (a different tool); our equivalent jar/index inspection is only a manual slash-command checklist. |
 
 ### [Smoke-Test Blueprint](BLUEPRINT.md)
 
 | ID | Gap | Where in the doc | Why it matters |
 | --- | --- | --- | --- |
-| `H-01` | Python QA harness package (FrameRecorder, LogErrorWatchdog, smoke runner) | Python orchestrator | The docs import `frame_recorder`, `log_watchdog` and `comfy_mc_textures` modules that exist nowhere in the repository. |
 | `H-02` | Java test bridge (/state, /screenshot, /command, /reset) | Java bridge | Every harness doc depends on the localhost bridge; only its design exists. |
-
-### [Component Inventory](COMPONENTS.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `T-10` | Gradle version catalog option (libs.versions.toml) | Kotlin Language & libs.versions.toml | Catalogs are the Gradle-recommended way to centralise versions; `umm update` only understands gradle.properties. |
-| `T-11` | Kotlin option (Mixins kept in Java) | Kotlin Language | Kotlin is a documented option (fabric-language-kotlin / KotlinForForge) with the rule that Mixins stay in Java. |
-| `E-01` | `umm publish-check`: release hygiene scanner | Security & EULA Compliance | The docs rely on `um publish check` (a different tool); our equivalent jar/index inspection is only a manual slash-command checklist. |
 
 ### [Docs Automation](DOCS_AUTOMATION.md)
 
 | ID | Gap | Where in the doc | Why it matters |
 | --- | --- | --- | --- |
-| `X-02` | Migrate the docs site from Material for MkDocs to Zensical | Site and wiki | Material for MkDocs reaches end of life on May 5, 2027 (announced in its own build output); Zensical is the maintained, mkdocs.yml-compatible successor. |
 | `D-05` | Screenshots and GIFs of real VS Code usage | Screenshots | Generated Mod Studio screenshots exist; recordings of the full editor (tasks, Problems, debugging) do not. |
-
-### [Game Modding Frameworks](knowledge-base/Architecture_and_Engineering_of_Modern_Game_Modding_Frameworks.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `D-02` | Errata: Architecture KB §4 uses Yarn-era Fabric | 4. Java Virtual Machine Architecture | The Minecraft section teaches Yarn mappings, unsupported on 26.1+. |
-
-### [Blockbench & LibreSprite Notes](knowledge-base/Blockbench_LibreSprite_Asset_Pipeline_Notes.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `E-02` | Asset validation: models → textures, lang coverage, .mcmeta | asset layout / .mcmeta | Missing textures, unlocalised names and broken animation strips are the most common visual bugs and are statically detectable. |
 
 ### [Engineering Infrastructure](knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md)
 
 | ID | Gap | Where in the doc | Why it matters |
 | --- | --- | --- | --- |
 | `T-02` | Data generation for both loaders | Missing Components Identified | Docs recommend generating models, blockstates, lang, loot and recipes; the template has no datagen entrypoints. |
-| `T-04` | Config sample (NeoForge ModConfigSpec + Fabric config) | YetAnotherConfigLib (YACL) | Configuration is described for both loaders (ModConfigSpec; YACL recommended over Cloth Config) but not demonstrated. |
-| `T-05` | Networking sample: CustomPacketPayload + StreamCodec | Topic 2: Modern Networking | Both docs teach typed payloads with bounded StreamCodecs and server-side validation; no sample exists. |
-| `T-07` | Access transformer / widener validation and examples | NeoForge ModDevGradle (validateAccessTransformers) | MDG supports `validateAccessTransformers = true`; docs list AT/AW validators as a missing component. |
-| `T-08` | Opt-in publishing (mod-publish-plugin + tag release workflow) | Mod Publish Plugin | Publishing is fully documented but the template has no release path; tokens must come from CI secrets. |
-| `T-09` | Spotless formatting (opt-in) | Spotless Code Formatter Plugin | Docs recommend `./gradlew check` running Spotless in CI. |
 | `T-14` | Multi-version builds with Stonecutter | Stonecutter Preprocessor | Docs recommend Stonecutter over long-lived version branches. |
 | `T-15` | Architectury variant (Architectury Loom + API, optional Forgix) | Architectury Plugin & API | The second documented multi-loader pattern (@ExpectPlatform) is not offered. |
-| `T-17` | Dev run conveniences: DevLogin and local server setup | DevLogin Authentication Utility | MDG `devLogin` and a dev-only `eula.txt`/`online-mode=false` setup for `runServer` are documented but not configured. |
 | `T-18` | Recipe-viewer plugin stubs (JEI / EMI) | EMI / JEI / REI | Recipe viewer integration is documented with an EmiPlugin example. |
-| `E-05` | Profiling helpers: spark and JFR run modes | Spark Performance Profiler / Topic 3 | Profiling with spark and JFR is documented; launching a profiled dev client is manual. |
-| `D-01` | Errata: Engineering KB samples are 1.21-era | JDK 21 baseline, RegisterPayloadHandlerEvent, Loom 1.9 + mappings | Code samples target 1.21 (JDK 21, `RegisterPayloadHandlerEvent`/`IPayloadRegistrar`, `fabric-loom` with mappings) and would mislead on 26.x. |
 
 ### [Mastering Minecraft Java Modding (2026)](knowledge-base/Mastering_Minecraft_Java_Modding_2026.md)
 
 | ID | Gap | Where in the doc | Why it matters |
 | --- | --- | --- | --- |
 | `T-02` | Data generation for both loaders | GatherDataEvent.Client / ModelProvider | Docs recommend generating models, blockstates, lang, loot and recipes; the template has no datagen entrypoints. |
-| `T-04` | Config sample (NeoForge ModConfigSpec + Fabric config) | ModConfigSpec.Builder | Configuration is described for both loaders (ModConfigSpec; YACL recommended over Cloth Config) but not demonstrated. |
-| `T-05` | Networking sample: CustomPacketPayload + StreamCodec | RegisterPayloadHandlersEvent / PayloadTypeRegistry | Both docs teach typed payloads with bounded StreamCodecs and server-side validation; no sample exists. |
-| `T-06` | Data attachment sample | Data Attachments / AttachmentRegistry | Persistent per-entity data (Fabric AttachmentRegistry, NeoForge AttachmentType with copyOnDeath) is documented but not shown. |
-| `T-11` | Kotlin option (Mixins kept in Java) | Kotlin-Multiloader-Template | Kotlin is a documented option (fabric-language-kotlin / KotlinForForge) with the rule that Mixins stay in Java. |
-| `T-12` | Forge module (ForgeGradle 7) in the wizard | NeoForge ModDevGradle, NeoGradle, and ForgeGradle | Forge still ships 26.x builds (66.1.9 on 26.3); the template only covers Fabric and NeoForge. |
 | `T-13` | Legacy 1.20.1 Forge path (FG6 or MDG legacyforge) | Legacy 1.20.1 maintenance | 1.20.1 Forge remains a large modpack ecosystem; docs describe FG6 / MDG legacyforge. |
 | `T-15` | Architectury variant (Architectury Loom + API, optional Forgix) | Unified Loom + Preprocessor + JAR Merger | The second documented multi-loader pattern (@ExpectPlatform) is not offered. |
-| `T-16` | Optional dependency wiring in the wizard | NyfsMultiLoader-Template | Adding optional dependencies (fabric.mod.json `suggests`, mods.toml `type="optional"`) is manual today. |
-| `T-17` | Dev run conveniences: DevLogin and local server setup | runServer with eula.txt accepted | MDG `devLogin` and a dev-only `eula.txt`/`online-mode=false` setup for `runServer` are documented but not configured. |
-| `E-01` | `umm publish-check`: release hygiene scanner | um publish check | The docs rely on `um publish check` (a different tool); our equivalent jar/index inspection is only a manual slash-command checklist. |
-| `E-06` | Mapping migration helper (Yarn → Mojang names) | Yarn migration steps | The 6-step Yarn migration is documented; detection and guidance could be automated. |
 
 ### [26.3 Starter Blueprint](knowledge-base/Minecraft_26.3_Multi-Loader_Starter_Code_Blueprint.md)
 
 | ID | Gap | Where in the doc | Why it matters |
 | --- | --- | --- | --- |
-| `T-01` | Sample content: crystal lamp block, item and sword | Shared content bootstrapper | The blueprint describes ModContent registering CRYSTAL_LAMP (light 12), its item and CRYSTAL_SWORD through a loader-neutral registration layer; the template ships no content at all. |
 | `T-02` | Data generation for both loaders | Fabric & NeoForge model datagen | Docs recommend generating models, blockstates, lang, loot and recipes; the template has no datagen entrypoints. |
-| `T-03` | GameTest verifying placement and light level ≥ 12 | @GameTest verification | GameTests are step 5 of the testing ladder but the template has none, so CI cannot exercise in-world behaviour. |
-
-### [Automation Harness](local-asset-generation/automation-harness.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `H-01` | Python QA harness package (FrameRecorder, LogErrorWatchdog, smoke runner) | LogErrorWatchdog / smoke-test loop | The docs import `frame_recorder`, `log_watchdog` and `comfy_mc_textures` modules that exist nowhere in the repository. |
-| `H-03` | Gymnasium environment (MinecraftBaritoneEnv) | Gymnasium RL Environment | Fully specified in the docs but not packaged or tested. |
-
-### [Texture QA Automation](local-asset-generation/texture-qa-automation-pipeline.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `H-04` | Asset pipeline scripts (ComfyUI → pixel texture, Blender previews, sprite strips) | ComfyUI / Blender / Blockbench | Scripts exist only as doc snippets and contain bugs (unbounded polling, a NameError in the strip stacker). |
-
-### [Texture QA Pipeline](local-asset-generation/texture-qa-pipeline.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `E-02` | Asset validation: models → textures, lang coverage, .mcmeta | LibreSprite batch sprites | Missing textures, unlocalised names and broken animation strips are the most common visual bugs and are statically detectable. |
-| `H-01` | Python QA harness package (FrameRecorder, LogErrorWatchdog, smoke runner) | FrameRecorder | The docs import `frame_recorder`, `log_watchdog` and `comfy_mc_textures` modules that exist nowhere in the repository. |
-| `H-04` | Asset pipeline scripts (ComfyUI → pixel texture, Blender previews, sprite strips) | Unified QA script | Scripts exist only as doc snippets and contain bugs (unbounded polling, a NameError in the strip stacker). |
-
-### [Plan](PLAN.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `X-02` | Migrate the docs site from Material for MkDocs to Zensical | Tooling notes | Material for MkDocs reaches end of life on May 5, 2027 (announced in its own build output); Zensical is the maintained, mkdocs.yml-compatible successor. |
 
 ### [Roadmap](ROADMAP.md)
 
 | ID | Gap | Where in the doc | Why it matters |
 | --- | --- | --- | --- |
-| `T-08` | Opt-in publishing (mod-publish-plugin + tag release workflow) | Next (0.3) | Publishing is fully documented but the template has no release path; tokens must come from CI secrets. |
-| `T-10` | Gradle version catalog option (libs.versions.toml) | Version catalogs | Catalogs are the Gradle-recommended way to centralise versions; `umm update` only understands gradle.properties. |
-| `T-12` | Forge module (ForgeGradle 7) in the wizard | Forge module option | Forge still ships 26.x builds (66.1.9 on 26.3); the template only covers Fabric and NeoForge. |
 | `T-14` | Multi-version builds with Stonecutter | Later | Docs recommend Stonecutter over long-lived version branches. |
 | `E-03` | Mixin target assistance | Later | "found 0 targets" is a top crash cause after version bumps. |
-| `E-04` | Crash signature matcher | Crash report knowledge base | The signature table exists only as prose; `umm_logs` could return the matching cause and fix. |
-| `X-01` | Publish the extension to the VS Code Marketplace and Open VSX | Later | Users currently need the VSIX or a source checkout. |
 
 ### [Testing Guide](TESTING.md)
 
 | ID | Gap | Where in the doc | Why it matters |
 | --- | --- | --- | --- |
-| `T-03` | GameTest verifying placement and light level ≥ 12 | Testing a mod: cheapest checks first | GameTests are step 5 of the testing ladder but the template has none, so CI cannot exercise in-world behaviour. |
 | `H-02` | Java test bridge (/state, /screenshot, /command, /reset) | Automated playtesting architecture | Every harness doc depends on the localhost bridge; only its design exists. |
-
-### [Skill: content-and-datagen](../skills/content-and-datagen/SKILL.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `T-01` | Sample content: crystal lamp block, item and sword | Registration patterns | The blueprint describes ModContent registering CRYSTAL_LAMP (light 12), its item and CRYSTAL_SWORD through a loader-neutral registration layer; the template ships no content at all. |
-
-### [Skill: crash-debugging](../skills/crash-debugging/SKILL.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `E-04` | Crash signature matcher | Known signatures | The signature table exists only as prose; `umm_logs` could return the matching cause and fix. |
-
-### [Skill: minecraft-toolchains](../skills/minecraft-toolchains/SKILL.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `E-06` | Mapping migration helper (Yarn → Mojang names) | Fabric on 26.1+ | The 6-step Yarn migration is documented; detection and guidance could be automated. |
 
 ### [Skill: mixins-and-access](../skills/mixins-and-access/SKILL.md)
 
 | ID | Gap | Where in the doc | Why it matters |
 | --- | --- | --- | --- |
-| `T-07` | Access transformer / widener validation and examples | Access wideners and access transformers | MDG supports `validateAccessTransformers = true`; docs list AT/AW validators as a missing component. |
 | `E-03` | Mixin target assistance | Debugging | "found 0 targets" is a top crash cause after version bumps. |
-
-### [Skill: mod-release](../skills/mod-release/SKILL.md)
-
-| ID | Gap | Where in the doc | Why it matters |
-| --- | --- | --- | --- |
-| `T-08` | Opt-in publishing (mod-publish-plugin + tag release workflow) | Publishing | Publishing is fully documented but the template has no release path; tokens must come from CI secrets. |
 
 ## Already implemented
 
@@ -224,6 +92,31 @@ Items the docs list as missing or recommended that this repository now provides:
 
 | ID | Item | Where |
 | --- | --- | --- |
+| `T-01` | Sample content: crystal lamp block, item and sword | The blueprint describes ModContent registering CRYSTAL_LAMP (light 12), its item and CRYSTAL_SWORD through a loader-neutral registration layer; the template ships no content at all. |
+| `T-03` | GameTest verifying placement and light level ≥ 12 | GameTests are step 5 of the testing ladder but the template has none, so CI cannot exercise in-world behaviour. |
+| `T-04` | Config sample (NeoForge ModConfigSpec + Fabric config) | Configuration is described for both loaders (ModConfigSpec; YACL recommended over Cloth Config) but not demonstrated. |
+| `T-05` | Networking sample: CustomPacketPayload + StreamCodec | Both docs teach typed payloads with bounded StreamCodecs and server-side validation; no sample exists. |
+| `T-06` | Data attachment sample | Persistent per-entity data (Fabric AttachmentRegistry, NeoForge AttachmentType with copyOnDeath) is documented but not shown. |
+| `T-07` | Access transformer / widener validation and examples | MDG supports `validateAccessTransformers = true`; docs list AT/AW validators as a missing component. |
+| `T-08` | Opt-in publishing (mod-publish-plugin + tag release workflow) | Publishing is fully documented but the template has no release path; tokens must come from CI secrets. |
+| `T-09` | Spotless formatting (opt-in) | Docs recommend `./gradlew check` running Spotless in CI. |
+| `T-10` | Gradle version catalog option (libs.versions.toml) | Catalogs are the Gradle-recommended way to centralise versions; `umm update` only understands gradle.properties. |
+| `T-11` | Kotlin option (Mixins kept in Java) | Kotlin is a documented option (fabric-language-kotlin / KotlinForForge) with the rule that Mixins stay in Java. |
+| `T-12` | Forge module (ForgeGradle 7) in the wizard | Forge still ships 26.x builds (66.1.9 on 26.3); the template only covers Fabric and NeoForge. |
+| `T-16` | Optional dependency wiring in the wizard | Adding optional dependencies (fabric.mod.json `suggests`, mods.toml `type="optional"`) is manual today. |
+| `T-17` | Dev run conveniences: DevLogin and local server setup | MDG `devLogin` and a dev-only `eula.txt`/`online-mode=false` setup for `runServer` are documented but not configured. |
+| `E-01` | `umm publish-check`: release hygiene scanner | The docs rely on `um publish check` (a different tool); our equivalent jar/index inspection is only a manual slash-command checklist. |
+| `E-02` | Asset validation: models → textures, lang coverage, .mcmeta | Missing textures, unlocalised names and broken animation strips are the most common visual bugs and are statically detectable. |
+| `E-04` | Crash signature matcher | The signature table exists only as prose; `umm_logs` could return the matching cause and fix. |
+| `E-05` | Profiling helpers: spark and JFR run modes | Profiling with spark and JFR is documented; launching a profiled dev client is manual. |
+| `E-06` | Mapping migration helper (Yarn → Mojang names) | The 6-step Yarn migration is documented; detection and guidance could be automated. |
+| `X-01` | Publish the extension to the VS Code Marketplace and Open VSX | Users currently need the VSIX or a source checkout. |
+| `X-02` | Migrate the docs site from Material for MkDocs to Zensical | Material for MkDocs reaches end of life on May 5, 2027 (announced in its own build output); Zensical is the maintained, mkdocs.yml-compatible successor. |
+| `H-01` | Python QA harness package (FrameRecorder, LogErrorWatchdog, smoke runner) | The docs import `frame_recorder`, `log_watchdog` and `comfy_mc_textures` modules that exist nowhere in the repository. |
+| `H-03` | Gymnasium environment (MinecraftBaritoneEnv) | Fully specified in the docs but not packaged or tested. |
+| `H-04` | Asset pipeline scripts (ComfyUI → pixel texture, Blender previews, sprite strips) | Scripts exist only as doc snippets and contain bugs (unbounded polling, a NameError in the strip stacker). |
+| `D-01` | Errata: Engineering KB samples are 1.21-era | Code samples target 1.21 (JDK 21, `RegisterPayloadHandlerEvent`/`IPayloadRegistrar`, `fabric-loom` with mappings) and would mislead on 26.x. |
+| `D-02` | Errata: Architecture KB §4 uses Yarn-era Fabric | The Minecraft section teaches Yarn mappings, unsupported on 26.1+. |
 | `D-03` | Fix code bugs in local-asset-generation snippets | NameError (`p` undefined) in the strip stacker; ComfyUI polling without timeout; requests without timeouts; non-clickable backticked links. |
 | `D-04` | Consolidate duplicated asset-pipeline content | The texture-automation doc duplicated the second half of the asset-generation guide verbatim; file names contained spaces and '&'. |
 | `DONE-01` | Agent plugin marketplace (skills, agents, commands, MCP) | Fixed the marketplace error; 8 skills, 3 agents, 5 commands, 9 MCP tools. |

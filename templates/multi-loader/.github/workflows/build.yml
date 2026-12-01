@@ -21,6 +21,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - run: chmod +x gradlew
       - run: ./gradlew build --configuration-cache
+      - name: Run NeoForge GameTests
+        run: ./gradlew :neoforge:runGameTestServer --configuration-cache
       - uses: actions/upload-artifact@v7
         with:
           name: mod-jars

@@ -7,6 +7,7 @@ def commonMain = project(":common").sourceSets.main
 
 neoForge {
     version = neoforge_version
+    validateAccessTransformers = true
 
     runs {
         client {
@@ -24,6 +25,9 @@ neoForge {
         }
         configureEach {
             gameDirectory = project.file("run/${name}")
+            if (providers.gradleProperty("ummJfr").isPresent()) {
+                jvmArgument "-XX:StartFlightRecording=filename=build/jfr/profile.jfr,dumponexit=true"
+            }
         }
     }
 

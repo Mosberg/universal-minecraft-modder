@@ -1,0 +1,22 @@
+{
+  "subject": "Blue Potion Icon",
+  "composition": "32x32 pixel-art sprite",
+  "style": "Minecraft 16-bit palette, hard-edged, no anti-aliasing",
+  "palette": [
+    "#0099FF",
+    "#00CCFF",
+    "#99CCFF",
+    "#FFFFFF",
+    "#550000",
+    "#222222"
+  ],
+  "prompt": "A 32x32 pixel art sprite of a glass potion bottle filled with glowing blue liquid, matching Minecraft aesthetic. The bottle has a cork stopper. Add a subtle white glow effect around the liquid to indicate magic. Background is solid black. Use the standard Minecraft color palette: deep blues for the liquid, lighter cyan for highlights, dark grey for the glass outline, and black for the shadow. Keep edges sharp. No gradients, only flat colors.",
+  "negative_prompt": "photorealistic, smooth gradients, 3d rendering, blurry, detailed textures, anti-aliased, non-minecraft style, copyrighted logos",
+  "target_format": "pixel-art sprite",
+  "target_size": "32x32",
+  "qa_requirements": [
+    "Verify the output is exactly 32x32 pixels.",
+    "Ensure the liquid color is strictly blue/cyan within the Minecraft palette.",
+    "Confirm no anti-aliasing or soft edges are present."
+  ]
+}

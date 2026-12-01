@@ -5,10 +5,12 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { detectProject, findProjectRoots, parseIncludes } from "../scripts/lib/project.mjs";
-import { applyVersions, checkOptions, classPrefixFor, defaultTemplateDir, scaffold, slugify } from "../scripts/lib/scaffold.mjs";
+import { addOptionalDependency, applyVersions, checkOptions, classPrefixFor, defaultTemplateDir, scaffold, slugify } from "../scripts/lib/scaffold.mjs";
 import { compareVersions, expand, javaForMinecraft, parseProperties, removeProperties, setProperties } from "../scripts/lib/util.mjs";
 import { validateProject } from "../scripts/lib/validate.mjs";
 import { neoforgePrefix, planUpdates } from "../scripts/lib/versions.mjs";
+import { publishCheck } from "../scripts/lib/release.mjs";
+import { summarizeCrash } from "../scripts/lib/logs.mjs";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "umm-test-"));
 
@@ -42,6 +44,58 @@ test("scaffold: names", () => {
   assert.deepEqual(checkOptions({ modId: "good_id", destination: "x", loaders: ["fabric"] }), []);
 });
 
+test("scaffold: optional Spotless setup is opt-in", () => {
+  const dest = tmp();
+  const off = scaffold({ modId: "plain", destination: dest });
+  assert.doesNotMatch(fs.readFileSync(path.join(off.dir, "build.gradle"), "utf8"), /com\.diffplug\.spotless/);
+
+  const spotlessDest = tmp();
+  const on = scaffold({ modId: "formatted", destination: spotlessDest, includeSpotless: true });
+  const build = fs.readFileSync(path.join(on.dir, "build.gradle"), "utf8");
+  assert.match(build, /com\.diffplug\.spotless/);
+  assert.match(build, /googleJavaFormat/);
+  assert.match(build, /dependsOn tasks\.named\("spotlessCheck"\)/);
+});
+
+test("scaffold: publishing setup forces release workflow", () => {
+  const dest = tmp();
+  const result = scaffold({ modId: "published", destination: dest, includeCi: false, includePublishing: true });
+  assert.ok(fs.existsSync(path.join(result.dir, ".github", "workflows", "release.yml")));
+  const workflow = fs.readFileSync(path.join(result.dir, ".github", "workflows", "release.yml"), "utf8");
+  assert.match(workflow, /MODRINTH_PROJECT_ID/);
+  assert.match(workflow, /CURSEFORGE_PROJECT_ID/);
+  assert.match(workflow, /Kira-NT\/mc-publish@v3\.3\.2/);
+});
+
+test("scaffold: dev conveniences stay opt-in", () => {
+  const dest = tmp();
+  const result = scaffold({ modId: "dev_setup", destination: dest, includeDevConveniences: true });
+  const build = fs.readFileSync(path.join(result.dir, "neoforge", "build.gradle"), "utf8");
+  assert.match(build, /devLogin = true/);
+  assert.match(build, /eula=true/);
+  assert.match(build, /online-mode=false/);
+});
+
+test("scaffold: version catalog is opt-in and detectable", () => {
+  const dest = tmp();
+  const result = scaffold({ modId: "catalog_test", destination: dest, includeVersionCatalog: true });
+  const catalogFile = path.join(result.dir, "gradle", "libs.versions.toml");
+  assert.ok(fs.existsSync(catalogFile));
+  assert.match(fs.readFileSync(catalogFile, "utf8"), /^\[versions\]/m);
+  const project = detectProject(result.dir);
+  assert.equal(project.catalog.loom, "1.19.7");
+  assert.ok(project.catalogFile);
+});
+
+test("scaffold: Stonecutter matrix is opt-in and detectable", () => {
+  const dest = tmp();
+  const result = scaffold({ modId: "multiversion", destination: dest, minecraftVersion: "26.3", includeStonecutter: true });
+  assert.ok(fs.existsSync(path.join(result.dir, ".stonecutter", "settings.json")));
+  assert.ok(fs.existsSync(path.join(result.dir, "stonecutter.gradle.kts")));
+  const project = detectProject(result.dir);
+  assert.equal(project.isStonecutter, true);
+});
+
 test("template validates cleanly and is detected as multi-loader", () => {
   const project = detectProject(defaultTemplateDir());
   assert.ok(project);
@@ -52,6 +106,19 @@ test("template validates cleanly and is detected as multi-loader", () => {
   const { summary, issues } = validateProject(project.root);
   assert.equal(summary.errors, 0, JSON.stringify(issues, null, 2));
   assert.equal(summary.warnings, 0, JSON.stringify(issues, null, 2));
+});
+
+test("template includes crystal lamp content and datagen entrypoints", () => {
+  const template = defaultTemplateDir();
+  assert.ok(fs.existsSync(path.join(template, "common", "src", "main", "java", "com", "example", "examplemod", "content", "ModContent.java")));
+  assert.ok(fs.existsSync(path.join(template, "fabric", "src", "main", "java", "com", "example", "examplemod", "fabric", "datagen", "ExampleModDataGenerator.java")));
+  assert.ok(fs.readFileSync(path.join(template, "fabric", "src", "main", "resources", "fabric.mod.json"), "utf8").includes("fabric-datagen"));
+  assert.ok(fs.existsSync(path.join(template, "fabric", "src", "main", "generated", "assets", "examplemod", "lang", "en_us.json")));
+  assert.ok(fs.existsSync(path.join(template, "common", "src", "main", "resources", "data", "examplemod", "test_instance", "crystal_lamp_light.json")));
+  assert.ok(fs.existsSync(path.join(template, "fabric", "src", "main", "java", "com", "example", "examplemod", "fabric", "network", "ExampleModNetworking.java")));
+  assert.ok(fs.existsSync(path.join(template, "neoforge", "src", "main", "java", "com", "example", "examplemod", "neoforge", "network", "ExampleModNetworking.java")));
+  assert.ok(fs.existsSync(path.join(template, "neoforge", "src", "main", "resources", "META-INF", "accesstransformer.cfg")));
+  assert.ok(fs.existsSync(path.join(template, ".github", "workflows", "release.yml")));
 });
 
 test("scaffold: fabric + neoforge project with renamed packages", () => {
@@ -145,4 +212,42 @@ test("catalog: well-formed, unique ids, valid categories and repos", async () =>
   assert.ok(multiblock.includes("mekanism"));
   assert.ok(!searchCatalog(catalog, { query: "starlight" }).length, "archived entries hidden by default");
   assert.ok(searchCatalog(catalog, { query: "starlight", includeInactive: true }).length);
+});
+
+test("publish-check: catches credential-like project files", () => {
+  const dest = tmp();
+  fs.writeFileSync(path.join(dest, "settings.gradle"), "");
+  fs.writeFileSync(path.join(dest, "gradle.properties"), "modrinth_token=mrp_123456789012345678901234567890\n");
+  const result = publishCheck(dest);
+  assert.ok(result.issues.some(i => i.code === "publish-index-secret"));
+});
+
+test("crash: matches known signatures", () => {
+  const dest = tmp();
+  const report = path.join(dest, "crash.txt");
+  fs.writeFileSync(report, "Description: The game crashed\nUnsupportedClassVersionError: version 69.0");
+  const summary = summarizeCrash(report);
+  assert.ok(summary.matches.some(match => match.id === "java-version"));
+});
+
+test("validate: catches missing model textures", () => {
+  const dest = tmp();
+  const { dir } = scaffold({ modId: "asset_check", destination: dest });
+  const model = path.join(dir, "common", "src", "main", "resources", "assets", "asset_check", "models", "item", "missing.json");
+  fs.mkdirSync(path.dirname(model), { recursive: true });
+  fs.writeFileSync(model, JSON.stringify({ textures: { layer0: "asset_check:item/missing" } }));
+  const codes = validateProject(dir).issues.map(i => i.code);
+  assert.ok(codes.includes("asset-texture-missing"), `expected asset issue, got ${codes.join(", ")}`);
+});
+
+test("scaffold: adds optional dependencies to loader descriptors", () => {
+  const dest = tmp();
+  const { dir } = scaffold({ modId: "dependency_test", destination: dest });
+  const changes = addOptionalDependency(dir, "jei", "*");
+  assert.equal(changes.length, 2);
+  const fabric = JSON.parse(fs.readFileSync(path.join(dir, "fabric", "src", "main", "resources", "fabric.mod.json"), "utf8"));
+  assert.equal(fabric.suggests.jei, "*");
+  const neo = fs.readFileSync(path.join(dir, "neoforge", "src", "main", "resources", "META-INF", "neoforge.mods.toml"), "utf8");
+  assert.match(neo, /modId = "jei"/);
+  assert.match(neo, /type = "optional"/);
 });

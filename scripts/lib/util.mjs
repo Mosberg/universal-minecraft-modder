@@ -100,6 +100,21 @@ export function removeProperties(text, keys) {
     .join(eol);
 }
 
+export function parseVersionCatalog(root) {
+  const file = path.join(root, "gradle", "libs.versions.toml");
+  const text = readText(file);
+  if (text === undefined) return { file: undefined, values: {}, text: undefined };
+  const values = {};
+  const start = text.search(/^\[versions\]\s*$/m);
+  const remainder = start >= 0 ? text.slice(start).replace(/^\[versions\]\s*\r?\n/, "") : "";
+  const next = remainder.search(/^\[[^\]]+\]\s*$/m);
+  const section = next >= 0 ? remainder.slice(0, next) : remainder;
+  for (const match of section.matchAll(/^([A-Za-z0-9_-]+)\s*=\s*["']([^"']+)["']\s*(?:#.*)?$/gm)) {
+    values[match[1].replace(/-/g, "_")] = match[2];
+  }
+  return { file, values, text };
+}
+
 /** Replace ${key} placeholders using the given map; unknown keys are kept. */
 export function expand(value, props) {
   if (typeof value !== "string") return value;

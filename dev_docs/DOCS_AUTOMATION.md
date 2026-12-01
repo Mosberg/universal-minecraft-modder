@@ -35,12 +35,13 @@ flowchart LR
 <!-- AUTO:scripts -->
 | npm script | Runs |
 | --- | --- |
-| `npm run lint:docs` | `markdownlint-cli2 "**/*.md" "#node_modules" "#.vscode-test" "#.site" "#.conversations" "#templates/multi-loader/.gradle"` |
+| `npm run lint:docs` | `markdownlint-cli2 "**/*.md" "#node_modules" "#.venv" "#.vscode-test" "#.site" "#.conversations" "#templates/multi-loader/.gradle"` |
 | `npm run docs:update` | `node scripts/update-docs.mjs` |
 | `npm run docs:check` | `node scripts/update-docs.mjs --check` |
 | `npm run docs:refresh` | `node scripts/update-docs.mjs --refresh` |
 | `npm run docs:screenshots` | `node scripts/docs/screenshots.mjs` |
 | `npm run docs:site` | `node scripts/docs/build-site.mjs && mkdocs build --strict -f .site/mkdocs.yml` |
+| `npm run docs:site:zensical` | `node scripts/docs/build-site.mjs && cd .site && python -m zensical build` |
 | `npm run docs:serve` | `node scripts/docs/build-site.mjs && mkdocs serve -f .site/mkdocs.yml` |
 | `npm run docs:wiki` | `node scripts/docs/build-site.mjs --wiki` |
 | `npm run docs:catalog` | `node scripts/gen-catalog-docs.mjs` |

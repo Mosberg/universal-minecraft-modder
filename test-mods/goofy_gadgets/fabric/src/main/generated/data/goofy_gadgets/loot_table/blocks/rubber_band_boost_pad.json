@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "goofy_gadgets:rubber_band_boost_pad"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "goofy_gadgets:item/tiny_black_hole_item"
+  }
+}

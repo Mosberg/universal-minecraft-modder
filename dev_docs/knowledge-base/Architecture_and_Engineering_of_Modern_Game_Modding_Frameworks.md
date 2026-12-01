@@ -378,6 +378,13 @@ Games like *Silent Hill 2 Remake* and *The Forever Winter* utilize UE4SS framewo
 
 ## 4. Java Virtual Machine Architecture: Minecraft Fabric Loader, Yarn Mappings, and Bytecode Mixins
 
+> [!WARNING]
+> **Legacy Minecraft section.** This section describes Yarn-era, obfuscated Fabric targets.
+> It is retained as historical background. Minecraft 26.1+ is unobfuscated and no longer uses Yarn
+> mappings or the remapping Loom setup described below. Use the repository's
+> [minecraft-toolchains skill](../../../skills/minecraft-toolchains/SKILL.md) and the compiled
+> `templates/multi-loader` project for 26.x guidance.
+
 ### Overview and Purpose
 
 Minecraft (Java Edition) executes within the Java Virtual Machine (JVM). Because client binaries undergo obfuscation prior to release, modding architectures must transform compiled `.class` files dynamically as they are loaded into memory [cite: 19, 20, 21]. Fabric is a lightweight, modular framework that utilizes Yarn deobfuscation mappings, the SpongePowered Mixin bytecode transformation engine, and a custom classloading architecture (`KnotClassLoader`) [cite: 20, 21, 22]. This design allows mods to intercept engine loops, extend block registries, and introduce custom voxel geometries without modifying disk binaries [cite: 19, 22].

@@ -108,6 +108,12 @@
         "icon": "$(server)"
       },
       {
+        "command": "umm.profileClient",
+        "title": "Profile Client (JFR)",
+        "category": "Minecraft",
+        "icon": "$(pulse)"
+      },
+      {
         "command": "umm.debugClient",
         "title": "Debug Client",
         "category": "Minecraft",
@@ -149,6 +155,12 @@
         "title": "Validate Project",
         "category": "Minecraft",
         "icon": "$(checklist)"
+      },
+      {
+        "command": "umm.publishCheck",
+        "title": "Publish Check",
+        "category": "Minecraft",
+        "icon": "$(package)"
       },
       {
         "command": "umm.checkUpdates",
@@ -297,6 +309,10 @@
         },
         {
           "command": "umm.validate",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.publishCheck",
           "when": "umm.hasProject"
         },
         {
@@ -675,12 +691,13 @@
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc -p tsconfig.json",
     "lint:plugin": "node scripts/check-plugin.mjs",
-    "lint:docs": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.vscode-test\" \"#.site\" \"#.conversations\" \"#templates/multi-loader/.gradle\"",
+    "lint:docs": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.venv\" \"#.vscode-test\" \"#.site\" \"#.conversations\" \"#templates/multi-loader/.gradle\"",
     "docs:update": "node scripts/update-docs.mjs",
     "docs:check": "node scripts/update-docs.mjs --check",
     "docs:refresh": "node scripts/update-docs.mjs --refresh",
     "docs:screenshots": "node scripts/docs/screenshots.mjs",
     "docs:site": "node scripts/docs/build-site.mjs && mkdocs build --strict -f .site/mkdocs.yml",
+    "docs:site:zensical": "node scripts/docs/build-site.mjs && cd .site && python -m zensical build",
     "docs:serve": "node scripts/docs/build-site.mjs && mkdocs serve -f .site/mkdocs.yml",
     "docs:wiki": "node scripts/docs/build-site.mjs --wiki",
     "docs:catalog": "node scripts/gen-catalog-docs.mjs",

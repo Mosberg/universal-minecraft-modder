@@ -8,13 +8,17 @@
   "license": "${mod_license}",
   "environment": "client",
   "entrypoints": {
-    "client": ["dev.mosberg.pathlab.pathlab.fabric.PathlabLocalAgentTestFabric"]
+    "main": ["dev.mosberg.pathlab.pathlab.fabric.PathlabModFabric"],
+    "client": ["dev.mosberg.pathlab.pathlab.fabric.PathlabLocalAgentTestFabric"],
+    "fabric-datagen": ["dev.mosberg.pathlab.pathlab.fabric.datagen.PathlabDataGenerator"]
   },
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "fabric-api": "*",
     "minecraft": "~${minecraft_version}",
-    "java": ">=${java_version}",
+    "java": ">=${java_version}"
+  },
+  "suggests": {
     "baritone-fork": "26.3"
   }
 }

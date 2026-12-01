@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "goofy_gadgets:confetti_cannon_block"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

@@ -17,6 +17,7 @@ type Inbound =
   | { type: "stopTask"; name: string }
   | { type: "command"; id: string; args?: unknown[] }
   | { type: "validate" }
+  | { type: "publishCheck" }
   | { type: "openFile"; file: string; line?: number }
   | { type: "loadVersions"; mc?: string; force?: boolean }
   | { type: "applyUpdates"; components: string[] }
@@ -32,8 +33,8 @@ type Inbound =
 const ALLOWED_COMMANDS = new Set([
   "umm.build", "umm.clean", "umm.refreshDependencies", "umm.stopDaemons", "umm.runTask", "umm.openLatestLog",
   "umm.openCrashReport", "umm.openBuildOutput", "umm.openWorkflow", "umm.openKnowledgeBase", "umm.installAgentPlugin",
-  "umm.openSettings", "umm.checkUpdates", "umm.selectProject", "umm.refresh", "workbench.action.openWalkthrough",
-  "workbench.view.extension.umm", "workbench.action.files.openFolder", "umm.exploreOpenSource"
+  "umm.openSettings", "umm.checkUpdates", "umm.profileClient", "umm.selectProject", "umm.refresh", "workbench.action.openWalkthrough",
+  "workbench.view.extension.umm", "workbench.action.files.openFolder", "umm.exploreOpenSource", "umm.publishCheck"
 ]);
 
 /** Renders Mod Studio in the sidebar view and/or an editor panel; both share one message protocol. */
@@ -189,6 +190,9 @@ export class Studio implements vscode.WebviewViewProvider, vscode.Disposable {
         return;
       case "validate":
         c.validate();
+        return;
+      case "publishCheck":
+        await c.publishCheck(true);
         return;
       case "openFile": {
         const project = c.projects.active;

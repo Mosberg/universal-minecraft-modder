@@ -3,6 +3,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import * as vscode from "vscode";
 import { findCrashReports, findLatestLogs, summarizeCrash } from "../scripts/lib/logs.mjs";
+import { publishCheck as scanPublish } from "../scripts/lib/release.mjs";
 import { applyVersions, checkOptions, scaffold } from "../scripts/lib/scaffold.mjs";
 import { planUpdates } from "../scripts/lib/versions.mjs";
 import { settings, type Purpose } from "./config";
@@ -22,6 +23,11 @@ export interface CreateOptions {
   minecraftVersion?: string;
   destination: string;
   includeCi?: boolean;
+  includeSpotless?: boolean;
+  includePublishing?: boolean;
+  includeDevConveniences?: boolean;
+  includeVersionCatalog?: boolean;
+  includeStonecutter?: boolean;
   initGit?: boolean;
   openIn?: string;
   resolveVersions?: boolean;
@@ -107,6 +113,17 @@ export class Controller implements vscode.Disposable {
     const label = `${debug ? "Debug " : ""}${module.label} ${PURPOSE_LABEL[purpose]}`;
     const execution = await this.gradle([taskPath], label, project, debug ? ["--debug-jvm"] : undefined);
     if (execution && debug) await this.attachDebugger(project, label);
+  }
+
+  async profileClient(loader?: string): Promise<void> {
+    const project = await this.projects.require();
+    if (!project) return;
+    const module = await this.projects.pickModule(project, "client", loader);
+    if (!module) return;
+    const taskName = module.tasks.client;
+    if (!taskName) return;
+    const taskPath = module.gradlePath ? `${module.gradlePath}:${taskName}` : taskName;
+    await this.gradle([taskPath], "Profile Client", project, ["-PummJfr=true"]);
   }
 
   private async attachDebugger(project: Project, label: string): Promise<void> {
@@ -196,6 +213,27 @@ export class Controller implements vscode.Disposable {
       const message = `${project.modName ?? project.name}: ${errors} error(s), ${warnings} warning(s).`;
       if (errors) void vscode.window.showErrorMessage(message, "Show Problems").then(c => c && vscode.commands.executeCommand("workbench.actions.view.problems"));
       else void vscode.window.showInformationMessage(message);
+    }
+    return result;
+  }
+
+  async publishCheck(reveal = false) {
+    const project = this.projects.active;
+    if (!project) return undefined;
+    const result = scanPublish(project.root);
+    if (reveal) {
+      const message = result.summary.errors
+        ? `Release check found ${result.summary.errors} error(s).`
+        : "Release check passed.";
+      if (result.summary.errors) {
+        const choice = await vscode.window.showErrorMessage(message, "Show Output");
+        if (choice) {
+          for (const issue of result.issues) this.output.error(`[${issue.code}] ${issue.message}`);
+          this.output.show(true);
+        }
+      } else {
+        await vscode.window.showInformationMessage(message);
+      }
     }
     return result;
   }

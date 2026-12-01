@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { VERSION_KEYS } from "./versions.mjs";
-import { IGNORED_DIRS, exists, isUnobfuscated, javaForMinecraft, removeProperties, setProperties } from "./util.mjs";
+import { IGNORED_DIRS, exists, isUnobfuscated, javaForMinecraft, parseProperties, removeProperties, setProperties } from "./util.mjs";
 
 /** Template bundled next to this file. Resolved lazily: bundlers (the VS Code extension) pass templateDir explicitly. */
 export function defaultTemplateDir() {
@@ -90,7 +90,7 @@ export function scaffold(o) {
   if (exists(target) && fs.readdirSync(target).length) throw new Error(`${target} already exists and is not empty.`);
 
   const skip = new Set(SUPPORTED_LOADERS.filter(l => !loaders.includes(l)));
-  if (o.includeCi === false) skip.add(".github");
+  if (o.includeCi === false && !o.includePublishing) skip.add(".github");
   let files = 0;
   const copy = (srcDir, rel) => {
     for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
@@ -183,6 +183,107 @@ export function scaffold(o) {
   }
   fs.writeFileSync(settingsFile, settings);
 
+  if (o.includeVersionCatalog) {
+    const catalogDir = path.join(target, "gradle");
+    fs.mkdirSync(catalogDir, { recursive: true });
+    const catalogFile = path.join(catalogDir, "libs.versions.toml");
+    const catalogProps = parseProperties(props).values;
+    const versions = [
+      '[versions]',
+      `minecraft = "${catalogProps.minecraft_version ?? mc ?? "26.3"}"`,
+      `gradle = "${o.versions?.gradle ?? "9.9.3"}"`,
+      `loom = "${catalogProps.loom_version ?? "1.19.7"}"`,
+      `fabric-loader = "${catalogProps.fabric_loader_version ?? "0.20.1"}"`,
+      `fabric-api = "${catalogProps.fabric_api_version ?? "0.168.0+26.3"}"`,
+      `moddev = "${catalogProps.moddev_version ?? "2.0.149"}"`,
+      `neoforge = "${catalogProps.neoforge_version ?? "26.3.0.118"}"`
+    ].join("\n");
+    fs.writeFileSync(catalogFile, `${versions}\n\n[libraries]\n\n[bundles]\n\n[plugins]\n`);
+    settings = fs.readFileSync(settingsFile, "utf8");
+    settings = `dependencyResolutionManagement {\n    versionCatalogs {\n        libs {\n            from(files("gradle/libs.versions.toml"))\n        }\n    }\n}\n\n${settings}`;
+    fs.writeFileSync(settingsFile, settings);
+    notes.push("Added gradle/libs.versions.toml version catalog.");
+  }
+
+  if (o.includeStonecutter) {
+    fs.mkdirSync(path.join(target, ".stonecutter"), { recursive: true });
+    const matrix = [mc || "26.3"];
+    fs.writeFileSync(
+      path.join(target, ".stonecutter", "settings.json"),
+      `${JSON.stringify({ active: matrix[0], versions: matrix }, null, 2)}\n`
+    );
+    fs.writeFileSync(
+      path.join(target, "stonecutter.gradle.kts"),
+      'plugins {\n    id("dev.kikugie.stonecutter") version "0.10"\n}\n'
+    );
+    notes.push("Added Stonecutter 0.10 matrix scaffolding.");
+  }
+
+  if (o.includePublishing) {
+    const releaseWorkflow = path.join(target, ".github", "workflows", "release.yml");
+    if (exists(releaseWorkflow) && mc) {
+      fs.writeFileSync(releaseWorkflow, fs.readFileSync(releaseWorkflow, "utf8").replaceAll('game-versions: "26.3"', `game-versions: "${mc}"`));
+    }
+  }
+
+  if (o.includeDevConveniences) {
+    const neoBuild = path.join(target, "neoforge", "build.gradle");
+    if (exists(neoBuild)) {
+      let text = fs.readFileSync(neoBuild, "utf8");
+      text = text.replace(
+        '        client {\n            client()\n        }',
+        '        client {\n            client()\n        }\n        clientAuth {\n            client()\n            devLogin = true\n        }'
+      );
+      text += `
+
+tasks.register("prepareDevServer") {
+    doLast {
+        def serverDir = layout.projectDirectory.dir("run/server")
+        serverDir.asFile.mkdirs()
+        serverDir.file("eula.txt").asFile.text = "eula=true\\n"
+        serverDir.file("server.properties").asFile.text = "online-mode=false\\n"
+    }
+}
+
+tasks.matching { it.name == "runServer" }.configureEach {
+    dependsOn tasks.named("prepareDevServer")
+}
+`;
+      fs.writeFileSync(neoBuild, text);
+      notes.push("Added opt-in NeoForge DevLogin and dev-only server EULA setup.");
+    }
+  }
+
+  if (o.includeSpotless) {
+    const rootBuild = path.join(target, "build.gradle");
+    let build = fs.readFileSync(rootBuild, "utf8");
+    build = build.replace('plugins {\n', 'plugins {\n    id "com.diffplug.spotless" version "8.8.0"\n');
+    build += `
+
+spotless {
+    java {
+        target "**/src/**/*.java"
+        googleJavaFormat()
+        trimTrailingWhitespace()
+        endWithNewline()
+        lineEndings = "UNIX"
+    }
+    format "misc", {
+        target "*.gradle", "*.properties", "*.md", ".gitignore"
+        trimTrailingWhitespace()
+        endWithNewline()
+        lineEndings = "UNIX"
+    }
+}
+
+tasks.named("check") {
+    dependsOn tasks.named("spotlessCheck")
+}
+`;
+    fs.writeFileSync(rootBuild, build);
+    notes.push("Spotless formatting is enabled; run ./gradlew spotlessApply.");
+  }
+
   // Gradle wrapper version
   if (o.versions?.gradle) {
     const wrapperProps = path.join(target, "gradle", "wrapper", "gradle-wrapper.properties");
@@ -228,6 +329,27 @@ export function applyVersions(project, versions, components) {
         updates[key] = versions[component];
         changes.push(`${key}: ${project.properties[key]} -> ${versions[component]}`);
       }
+      if (project.catalogFile) {
+        const aliasByComponent = {
+          loom: "loom",
+          fabricLoader: "fabric_loader",
+          fabricApi: "fabric_api",
+          moddev: "moddev",
+          neoforge: "neoforge",
+          forge: "forge",
+          forgeGradle: "forgegradle"
+        };
+        let catalog = fs.readFileSync(project.catalogFile, "utf8");
+        for (const [component, alias] of Object.entries(aliasByComponent)) {
+          if (!wanted.has(component) || !versions[component]) continue;
+          const re = new RegExp(`^(\\s*${alias.replace(/_/g, "-")}\\s*=\\s*)["'][^"']*["']`, "m");
+          if (re.test(catalog)) {
+            catalog = catalog.replace(re, `$1"${versions[component]}"`);
+            changes.push(`${alias}: ${project.catalog?.[alias] ?? "unset"} -> ${versions[component]}`);
+          }
+        }
+        fs.writeFileSync(project.catalogFile, catalog);
+      }
     }
     if (Object.keys(updates).length) {
       fs.writeFileSync(project.propertiesFile, setProperties(fs.readFileSync(project.propertiesFile, "utf8"), updates));
@@ -238,5 +360,30 @@ export function applyVersions(project, versions, components) {
     fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/gradle-[\w.\-]+?-(bin|all)\.zip/, `gradle-${versions.gradle}-$1.zip`));
     changes.push(`gradle wrapper: ${project.gradleVersion} -> ${versions.gradle}`);
   }
+  return changes;
+}
+
+export function addOptionalDependency(projectRoot, modId, version = "*") {
+  if (!/^[a-z][a-z0-9_-]{1,63}$/.test(modId)) throw new Error("Dependency mod id must be 2-64 chars: lowercase letters, digits, _ or -.");
+  const changes = [];
+  const fabricFile = path.join(projectRoot, "fabric", "src", "main", "resources", "fabric.mod.json");
+  if (exists(fabricFile)) {
+    const data = JSON.parse(fs.readFileSync(fabricFile, "utf8"));
+    data.suggests = data.suggests ?? {};
+    data.suggests[modId] = version;
+    fs.writeFileSync(fabricFile, `${JSON.stringify(data, null, 2)}\n`);
+    changes.push(`${path.relative(projectRoot, fabricFile)}: suggests.${modId}=${version}`);
+  }
+  const neoFile = path.join(projectRoot, "neoforge", "src", "main", "resources", "META-INF", "neoforge.mods.toml");
+  if (exists(neoFile)) {
+    let text = fs.readFileSync(neoFile, "utf8");
+    const dependencyPattern = new RegExp(`\\n\\[\\[dependencies\\.\\$\\{mod_id\\}\\]\\][\\s\\S]*?modId = ["']${modId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["'][\\s\\S]*?(?=\\n\\[\\[|$)`, "m");
+    if (!dependencyPattern.test(text) && !new RegExp(`modId\\s*=\\s*["']${modId}["']`, "m").test(text)) {
+      text = text.trimEnd() + `\n\n[[dependencies.\${mod_id}]]\nmodId = "${modId}"\ntype = "optional"\nversionRange = "${version}"\nordering = "NONE"\nside = "BOTH"\n`;
+      fs.writeFileSync(neoFile, text);
+      changes.push(`${path.relative(projectRoot, neoFile)}: optional dependency ${modId}`);
+    }
+  }
+  if (!changes.length) throw new Error("No Fabric or NeoForge descriptor found.");
   return changes;
 }

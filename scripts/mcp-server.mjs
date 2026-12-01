@@ -8,8 +8,9 @@ import { fileURLToPath } from "node:url";
 import { loadCatalog, searchCatalog } from "./lib/catalog.mjs";
 import { findCrashReports, findLatestLogs, summarizeCrash, tail } from "./lib/logs.mjs";
 import { detectProject, findProjectRoots } from "./lib/project.mjs";
-import { applyVersions, checkOptions, scaffold, SUPPORTED_LOADERS } from "./lib/scaffold.mjs";
+import { addOptionalDependency, applyVersions, checkOptions, scaffold, SUPPORTED_LOADERS } from "./lib/scaffold.mjs";
 import { validateProject } from "./lib/validate.mjs";
+import { publishCheck } from "./lib/release.mjs";
 import { fetchMinecraftVersions, planUpdates, resolveVersions } from "./lib/versions.mjs";
 
 const SERVER = { name: "universal-minecraft-modder", version: "0.2.0" };
@@ -27,6 +28,12 @@ export const TOOLS = [
   {
     name: "umm_validate",
     description: "Static health check of a mod project (descriptors, entrypoints, mixin configs, mod id consistency, Java/Gradle requirements, 26.x Loom rules, leaked secrets). Run after editing build files or descriptors.",
+    inputSchema: { type: "object", properties: { path: pathArg } },
+    annotations: { readOnlyHint: true }
+  },
+  {
+    name: "umm_publish_check",
+    description: "Release hygiene scanner: rejects tracked game artifacts, credential leaks and built jars containing vanilla classes or unresolved placeholders.",
     inputSchema: { type: "object", properties: { path: pathArg } },
     annotations: { readOnlyHint: true }
   },
@@ -73,6 +80,11 @@ export const TOOLS = [
         author: { type: "string" },
         description: { type: "string" },
         license: { type: "string" },
+        include_spotless: { type: "boolean" },
+        include_publishing: { type: "boolean" },
+        include_dev_conveniences: { type: "boolean" },
+        include_version_catalog: { type: "boolean" },
+        include_stonecutter: { type: "boolean" },
         loaders: { type: "array", items: { type: "string", enum: SUPPORTED_LOADERS } },
         minecraft_version: { type: "string" },
         include_ci: { type: "boolean" }
@@ -101,6 +113,20 @@ export const TOOLS = [
     description: "Read the newest dev-run latest.log tail and summarize the newest crash report (description, suspected mods, exception). Use after a client/server run fails.",
     inputSchema: { type: "object", properties: { path: pathArg, lines: { type: "number", description: "Log lines to return (default 150)" } } },
     annotations: { readOnlyHint: true }
+  },
+  {
+    name: "umm_add_dependency",
+    description: "Add an optional mod dependency to Fabric and NeoForge descriptors.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        path: pathArg,
+        mod_id: { type: "string", description: "Optional dependency mod id" },
+        version: { type: "string", description: "Fabric/NeoForge version range; defaults to *" }
+      },
+      required: ["mod_id"]
+    },
+    annotations: { destructiveHint: false }
   }
 ];
 
@@ -120,6 +146,8 @@ async function callTool(name, a = {}) {
       const { issues, summary, project } = validateProject(root(a.path));
       return { root: project?.root, summary, issues };
     }
+    case "umm_publish_check":
+      return publishCheck(root(a.path));
     case "umm_minecraft_versions":
       return (await fetchMinecraftVersions({ includeSnapshots: !!a.include_snapshots })).slice(0, 60);
     case "umm_versions":
@@ -144,6 +172,11 @@ async function callTool(name, a = {}) {
         author: a.author,
         description: a.description,
         license: a.license,
+        includeSpotless: !!a.include_spotless,
+        includePublishing: !!a.include_publishing,
+        includeDevConveniences: !!a.include_dev_conveniences,
+        includeVersionCatalog: !!a.include_version_catalog,
+        includeStonecutter: !!a.include_stonecutter,
         loaders: a.loaders,
         minecraftVersion: a.minecraft_version,
         includeCi: a.include_ci
@@ -174,6 +207,8 @@ async function callTool(name, a = {}) {
         crash: crash ? { ...summarizeCrash(crash.file), modified: new Date(crash.mtime).toISOString() } : null
       };
     }
+    case "umm_add_dependency":
+      return { changes: addOptionalDependency(root(a.path), a.mod_id, a.version ?? "*") };
     default:
       throw Object.assign(new Error(`Unknown tool ${name}`), { code: -32602 });
   }
