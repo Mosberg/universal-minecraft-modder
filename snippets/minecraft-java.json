@@ -1,23 +1,185 @@
 {
-  "Deferred Register": {
-    "prefix": ["umm-deferred-register", "deferred"],
-    "body": [
-      "private static final DeferredRegister<${1:T}> REGISTER = DeferredRegister.create(${2:BuiltInRegistries.X}, Constants.MOD_ID);",
-      "",
-      "public static final DeferredHolder<${1:T}, ${3:R}> ${4:NAME} = REGISTER.register(\"${5:name}\", () -> ${6:value});"
-    ],
-    "description": "NeoForge DeferredRegister pattern"
-  },
   "Fabric entrypoint": {
     "prefix": ["umm-fabric-entrypoint", "fabric-entrypoint"],
+    "description": "Fabric ModInitializer entry point",
     "body": [
-      "public final class ${1:ModName} implements ModInitializer {",
+      "public final class ${1:${TM_FILENAME_BASE}} implements ModInitializer {",
       "    @Override",
       "    public void onInitialize() {",
-      "        ${2:// Register content}",
+      "        ${0:// Register content}",
       "    }",
       "}"
-    ],
-    "description": "Fabric ModInitializer entry point"
+    ]
+  },
+  "Fabric client entrypoint": {
+    "prefix": ["umm-fabric-client", "fabric-client-entrypoint"],
+    "description": "Fabric ClientModInitializer (register in fabric.mod.json entrypoints.client)",
+    "body": [
+      "public final class ${1:${TM_FILENAME_BASE}} implements ClientModInitializer {",
+      "    @Override",
+      "    public void onInitializeClient() {",
+      "        ${0:// Client-only registration: renderers, key bindings, screens}",
+      "    }",
+      "}"
+    ]
+  },
+  "Fabric datagen entrypoint": {
+    "prefix": ["umm-fabric-datagen"],
+    "description": "Fabric DataGeneratorEntrypoint (entrypoints.fabric-datagen)",
+    "body": [
+      "public final class ${1:${TM_FILENAME_BASE}} implements DataGeneratorEntrypoint {",
+      "    @Override",
+      "    public void onInitializeDataGenerator(FabricDataGenerator generator) {",
+      "        FabricDataGenerator.Pack pack = generator.createPack();",
+      "        ${0:// pack.addProvider(MyModelProvider::new);}",
+      "    }",
+      "}"
+    ]
+  },
+  "NeoForge mod class": {
+    "prefix": ["umm-neoforge-mod", "neoforge-mod"],
+    "description": "NeoForge @Mod entry class with mod event bus",
+    "body": [
+      "@Mod(${1:Constants.MOD_ID})",
+      "public final class ${2:${TM_FILENAME_BASE}} {",
+      "    public ${2}(IEventBus modEventBus, ModContainer container) {",
+      "        ${0:// REGISTRY.register(modEventBus);}",
+      "    }",
+      "}"
+    ]
+  },
+  "NeoForge client mod class": {
+    "prefix": ["umm-neoforge-client-mod"],
+    "description": "NeoForge client-only @Mod class",
+    "body": [
+      "@Mod(value = ${1:Constants.MOD_ID}, dist = Dist.CLIENT)",
+      "public final class ${2:${TM_FILENAME_BASE}} {",
+      "    public ${2}(IEventBus modEventBus, ModContainer container) {",
+      "        $0",
+      "    }",
+      "}"
+    ]
+  },
+  "Deferred Register": {
+    "prefix": ["umm-deferred-register", "deferred"],
+    "description": "NeoForge DeferredRegister + DeferredHolder",
+    "body": [
+      "public static final DeferredRegister<${1:T}> ${2:REGISTER} = DeferredRegister.create(${3:Registries.X}, Constants.MOD_ID);",
+      "",
+      "public static final DeferredHolder<${1:T}, ${4:R}> ${5:NAME} = ${2}.register(\"${6:name}\", () -> ${7:value});"
+    ]
+  },
+  "NeoForge items register": {
+    "prefix": ["umm-neoforge-items"],
+    "description": "DeferredRegister.Items with a simple item",
+    "body": [
+      "public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Constants.MOD_ID);",
+      "",
+      "public static final DeferredItem<Item> ${1:RUBY} = ITEMS.registerSimpleItem(\"${2:ruby}\");",
+      "",
+      "// In the @Mod constructor: ITEMS.register(modEventBus);"
+    ]
+  },
+  "NeoForge event subscriber": {
+    "prefix": ["umm-event-subscriber"],
+    "description": "@EventBusSubscriber class with a static event handler",
+    "body": [
+      "@EventBusSubscriber(modid = ${1:Constants.MOD_ID})",
+      "public final class ${2:${TM_FILENAME_BASE}} {",
+      "    @SubscribeEvent",
+      "    public static void on${3:Event}(${4:PlayerEvent.PlayerLoggedInEvent} event) {",
+      "        $0",
+      "    }",
+      "",
+      "    private ${2}() {}",
+      "}"
+    ]
+  },
+  "Mixin class": {
+    "prefix": ["umm-mixin"],
+    "description": "Mixin class with a MixinExtras return-value modifier",
+    "body": [
+      "@Mixin(${1:LivingEntity}.class)",
+      "abstract class ${2:${TM_FILENAME_BASE}} {",
+      "    @ModifyReturnValue(method = \"${3:getMaxHealth}\", at = @At(\"RETURN\"))",
+      "    private ${4:float} ${5:modid}\\$${6:modify}(${4} original) {",
+      "        return ${0:original};",
+      "    }",
+      "}"
+    ]
+  },
+  "Mixin inject": {
+    "prefix": ["umm-inject"],
+    "description": "@Inject at HEAD with CallbackInfo",
+    "body": [
+      "@Inject(method = \"${1:tick}\", at = @At(\"${2|HEAD,RETURN,TAIL|}\"))",
+      "private void ${3:modid}\\$${4:onTick}(CallbackInfo ci) {",
+      "    $0",
+      "}"
+    ]
+  },
+  "Custom payload": {
+    "prefix": ["umm-payload"],
+    "description": "CustomPacketPayload record with StreamCodec (Fabric and NeoForge)",
+    "body": [
+      "public record ${1:${TM_FILENAME_BASE}}(${2:int value}) implements CustomPacketPayload {",
+      "    public static final Type<${1}> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Constants.MOD_ID, \"${3:payload_name}\"));",
+      "    public static final StreamCodec<RegistryFriendlyByteBuf, ${1}> STREAM_CODEC = StreamCodec.composite(",
+      "        ByteBufCodecs.${4:VAR_INT}, ${1}::${5:value},",
+      "        ${1}::new",
+      "    );",
+      "",
+      "    @Override",
+      "    public Type<? extends CustomPacketPayload> type() {",
+      "        return TYPE;",
+      "    }",
+      "}"
+    ]
+  },
+  "Platform service": {
+    "prefix": ["umm-platform-service"],
+    "description": "Loader-specific IPlatformHelper implementation (add to META-INF/services)",
+    "body": [
+      "public final class ${1:${TM_FILENAME_BASE}} implements IPlatformHelper {",
+      "    @Override",
+      "    public String getPlatformName() {",
+      "        return \"${2:Loader}\";",
+      "    }",
+      "",
+      "    @Override",
+      "    public boolean isModLoaded(String modId) {",
+      "        return ${3:false};",
+      "    }",
+      "",
+      "    @Override",
+      "    public boolean isDevelopmentEnvironment() {",
+      "        return ${4:false};",
+      "    }",
+      "}"
+    ]
+  },
+  "GameTest": {
+    "prefix": ["umm-gametest"],
+    "description": "GameTest method skeleton",
+    "body": [
+      "@GameTest",
+      "public static void ${1:placesBlock}(GameTestHelper helper) {",
+      "    helper.setBlock(${2:1, 1, 1}, ${3:Blocks.STONE});",
+      "    helper.assertBlockPresent(${3}, ${2});",
+      "    helper.succeed();",
+      "}"
+    ]
+  },
+  "Mod constants": {
+    "prefix": ["umm-constants"],
+    "description": "Loader-neutral Constants class",
+    "body": [
+      "public final class Constants {",
+      "    public static final String MOD_ID = \"${1:modid}\";",
+      "    public static final String MOD_NAME = \"${2:Mod Name}\";",
+      "",
+      "    private Constants() {}",
+      "}"
+    ]
   }
 }

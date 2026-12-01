@@ -1,18 +1,71 @@
-name: Build Minecraft Mod
+name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  extension:
+    name: Extension + plugin pack
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx vsce package --no-dependencies -o universal-minecraft-modder.vsix
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vsix
+          path: universal-minecraft-modder.vsix
+
+  integration:
+    name: Extension in real VS Code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "25"
-          cache: gradle
-      - run: chmod +x gradlew
-      - run: ./gradlew build --configuration-cache
+      - uses: gradle/actions/setup-gradle@v6
+      - run: npm ci
+      - name: Integration tests (activation, tasks, diagnostics, webview, Gradle wrapper)
+        run: xvfb-run -a npm run test:integration
+        env:
+          UMM_IT_JAVA_HOME: ${{ env.JAVA_HOME }}
+
+  template:
+    name: Template builds (Fabric + NeoForge)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Scaffold a project from the template
+        run: node scripts/umm.mjs new ci_mod --dest "$RUNNER_TEMP" --name "CI Mod" --offline
+      - name: Validate
+        run: node scripts/umm.mjs validate "$RUNNER_TEMP/ci_mod"
+      - name: Build
+        working-directory: ${{ runner.temp }}/ci_mod
+        run: |
+          chmod +x gradlew
+          ./gradlew build --configuration-cache

@@ -1,0 +1,10 @@
+{
+  // Long lines are fine in prose and tables.
+  "MD013": false,
+  // Inline HTML is used for badges/comments; generated docs start with an HTML comment.
+  "MD033": false,
+  "MD041": false,
+  // Research articles use bold-only lines as pseudo-headings.
+  "MD036": false,
+  "MD024": { "siblings_only": true }
+}

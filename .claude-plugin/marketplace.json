@@ -1,0 +1,26 @@
+{
+  "name": "universal-minecraft-modder",
+  "owner": {
+    "name": "Mosberg"
+  },
+  "metadata": {
+    "description": "Minecraft Java Edition modding toolkit for AI agents: Fabric, NeoForge and Forge skills, agents, commands and an MCP server.",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "universal-minecraft-modder",
+      "source": "./",
+      "description": "AI-assisted Minecraft Java modding: multi-loader scaffolding, live toolchain versions, project validation, mixins, data generation, crash diagnosis and release checks for Fabric, NeoForge and Forge.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Mosberg"
+      },
+      "homepage": "https://github.com/Mosberg/universal-minecraft-modder",
+      "repository": "https://github.com/Mosberg/universal-minecraft-modder",
+      "license": "MIT",
+      "keywords": ["minecraft", "fabric", "neoforge", "forge", "gradle", "mixin", "modding"],
+      "category": "development"
+    }
+  ]
+}

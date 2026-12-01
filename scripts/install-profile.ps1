@@ -30,6 +30,7 @@ $extensions = @(
     "redhat.vscode-yaml",
     "tamasfe.even-better-toml",
     "editorconfig.editorconfig",
+    "davidanson.vscode-markdownlint",
     "yzhang.markdown-all-in-one",
     "bierner.markdown-mermaid",
     "mechatroner.rainbow-csv",

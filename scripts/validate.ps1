@@ -1,23 +1,26 @@
+# Static validation (fast, no Gradle) followed by a Gradle build. Requires Node.js 20+.
 param(
-    [string]$ProjectPath = (Get-Location).Path
+    [string]$ProjectPath = (Get-Location).Path,
+    [switch]$SkipBuild
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-Set-Location $ProjectPath
+& node (Join-Path $PSScriptRoot "umm.mjs") validate $ProjectPath
+if ($LASTEXITCODE -ne 0) { throw "Static validation failed." }
+if ($SkipBuild) { return }
 
-$required = @("build.gradle", "settings.gradle", "gradle.properties")
-foreach ($file in $required) {
-    if (-not (Test-Path (Join-Path $ProjectPath $file))) {
-        throw "Missing required project file: $file"
+Push-Location $ProjectPath
+try {
+    if (Test-Path "gradlew.bat") {
+        & .\gradlew.bat build
+    } elseif (Test-Path "gradlew") {
+        & sh ./gradlew build
+    } else {
+        throw "No Gradle wrapper found in $ProjectPath."
     }
-}
-
-if (Test-Path (Join-Path $ProjectPath "gradlew.bat")) {
-    & .\gradlew.bat build --configuration-cache
-} elseif (Test-Path (Join-Path $ProjectPath "gradlew")) {
-    & bash ./gradlew build --configuration-cache
-} else {
-    throw "No Gradle Wrapper found."
+    if ($LASTEXITCODE -ne 0) { throw "Gradle build failed." }
+} finally {
+    Pop-Location
 }

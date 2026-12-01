@@ -1,3 +1,30 @@
+# Agent Guide
+
+Instructions for AI coding agents working **on this repository**. To use the toolkit on a mod, see
+`skills/`.
+
+## Commands
+
+```sh
+npm ci
+npm test                                   # typecheck, plugin lint, catalog doc check, unit tests, bundle
+node scripts/umm.mjs validate templates/multi-loader
+node scripts/umm.mjs new demo --dest <tmp> # then ./gradlew build in <tmp>/demo (needs JDK 25)
+```
+
+## Rules
+
+- Put behaviour in `scripts/lib/` (plain ESM, no dependencies). The extension (`src/`), the CLI and
+  the MCP server only wrap it. Add tests to `test/engine.test.mjs`.
+- The template in `templates/multi-loader` must keep building. Verify version changes with
+  `umm versions` and a real Gradle build, and never guess version numbers.
+- `dev_docs/OPENSOURCE.md` is generated. Edit `data/catalog.json`, then run `npm run catalog:refresh`.
+- Keep the versions in `package.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
+  identical, and record changes in `CHANGELOG.md`.
+- Skills: `skills/<name>/SKILL.md`, with a frontmatter `name` equal to the folder name.
+- Out of scope: anti-cheat or DRM bypasses, multiplayer cheats, redistributing Minecraft code or assets,
+  and committing secrets.
+
 <!-- dukehoff-mcp:start -->
 
 ## Java code

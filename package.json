@@ -1,86 +1,697 @@
 {
   "name": "universal-minecraft-modder",
   "displayName": "Universal Minecraft Modder",
-  "description": "Multi-loader Minecraft mod scaffolding, build automation, testing, data generation, and AI workflow tools.",
-  "version": "0.1.0",
+  "description": "Mod Studio for Minecraft Java modding: multi-loader scaffolding, live Fabric/NeoForge/Forge versions, one-click run and debug, project health checks, crash logs and an MCP server for AI agents.",
+  "version": "0.2.0",
   "publisher": "mosberg",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#2b3a1f",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/Mosberg/universal-minecraft-modder#readme",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.101.0"
   },
-  "license": "MIT",
-  "categories": ["Other", "Programming Languages", "AI", "Debuggers"],
-  "keywords": ["minecraft", "fabric", "neoforge", "forge", "gradle", "mixin", "modding"],
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Debuggers",
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "minecraft",
+    "fabric",
+    "neoforge",
+    "forge",
+    "gradle",
+    "mixin",
+    "modding",
+    "multi-loader",
+    "mcp"
+  ],
   "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/Mosberg/universal-minecraft-modder"
   },
+  "bugs": {
+    "url": "https://github.com/Mosberg/universal-minecraft-modder/issues"
+  },
   "activationEvents": [
-    "onStartupFinished",
     "workspaceContains:**/gradlew",
-    "workspaceContains:**/gradlew.bat",
-    "workspaceContains:**/build.gradle",
-    "workspaceContains:**/build.gradle.kts"
+    "workspaceContains:**/settings.gradle",
+    "workspaceContains:**/settings.gradle.kts",
+    "workspaceContains:**/fabric.mod.json",
+    "workspaceContains:**/META-INF/neoforge.mods.toml",
+    "workspaceContains:**/META-INF/mods.toml"
   ],
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "umm",
+          "title": "Minecraft Modder",
+          "icon": "media/umm.svg"
+        }
+      ]
+    },
+    "views": {
+      "umm": [
+        {
+          "type": "webview",
+          "id": "umm.studio",
+          "name": "Mod Studio",
+          "icon": "media/umm.svg"
+        }
+      ]
+    },
     "commands": [
-      { "command": "umm.newMultiLoaderProject", "title": "Universal Minecraft Modder: New Multi-Loader Project" },
-      { "command": "umm.build", "title": "Universal Minecraft Modder: Build" },
-      { "command": "umm.runClient", "title": "Universal Minecraft Modder: Run Client" },
-      { "command": "umm.runServer", "title": "Universal Minecraft Modder: Run Server" },
-      { "command": "umm.generateData", "title": "Universal Minecraft Modder: Run Data Generation" },
-      { "command": "umm.runTests", "title": "Universal Minecraft Modder: Run Game Tests" },
-      { "command": "umm.validate", "title": "Universal Minecraft Modder: Validate Project" },
-      { "command": "umm.openWorkflow", "title": "Universal Minecraft Modder: Open AI Workflow" }
+      {
+        "command": "umm.openStudio",
+        "title": "Open Mod Studio",
+        "category": "Minecraft",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "umm.newProject",
+        "title": "New Mod Project…",
+        "category": "Minecraft",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "umm.build",
+        "title": "Build",
+        "category": "Minecraft",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "umm.clean",
+        "title": "Clean",
+        "category": "Minecraft"
+      },
+      {
+        "command": "umm.runClient",
+        "title": "Run Client",
+        "category": "Minecraft",
+        "icon": "$(play)"
+      },
+      {
+        "command": "umm.runServer",
+        "title": "Run Server",
+        "category": "Minecraft",
+        "icon": "$(server)"
+      },
+      {
+        "command": "umm.debugClient",
+        "title": "Debug Client",
+        "category": "Minecraft",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "umm.debugServer",
+        "title": "Debug Server",
+        "category": "Minecraft"
+      },
+      {
+        "command": "umm.generateData",
+        "title": "Run Data Generation",
+        "category": "Minecraft"
+      },
+      {
+        "command": "umm.runTests",
+        "title": "Run Game Tests",
+        "category": "Minecraft",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "umm.runTask",
+        "title": "Run Gradle Task…",
+        "category": "Minecraft"
+      },
+      {
+        "command": "umm.refreshDependencies",
+        "title": "Refresh Dependencies",
+        "category": "Minecraft"
+      },
+      {
+        "command": "umm.stopDaemons",
+        "title": "Stop Gradle Daemons",
+        "category": "Minecraft"
+      },
+      {
+        "command": "umm.validate",
+        "title": "Validate Project",
+        "category": "Minecraft",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "umm.checkUpdates",
+        "title": "Check for Toolchain Updates",
+        "category": "Minecraft",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "umm.selectProject",
+        "title": "Select Active Project…",
+        "category": "Minecraft"
+      },
+      {
+        "command": "umm.openLatestLog",
+        "title": "Open Latest Run Log",
+        "category": "Minecraft",
+        "icon": "$(output)"
+      },
+      {
+        "command": "umm.openCrashReport",
+        "title": "Open Latest Crash Report",
+        "category": "Minecraft",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "umm.openBuildOutput",
+        "title": "Reveal Built Jars",
+        "category": "Minecraft"
+      },
+      {
+        "command": "umm.openWorkflow",
+        "title": "Open AI Workflow Guide",
+        "category": "Minecraft"
+      },
+      {
+        "command": "umm.exploreOpenSource",
+        "title": "Explore Open-Source Mods…",
+        "category": "Minecraft",
+        "icon": "$(compass)"
+      },
+      {
+        "command": "umm.openKnowledgeBase",
+        "title": "Open Knowledge Base…",
+        "category": "Minecraft",
+        "icon": "$(book)"
+      },
+      {
+        "command": "umm.installAgentPlugin",
+        "title": "Install Agent Plugin (Claude Code / Copilot)…",
+        "category": "Minecraft",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "umm.refresh",
+        "title": "Refresh Projects",
+        "category": "Minecraft",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "umm.openSettings",
+        "title": "Settings",
+        "category": "Minecraft",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "umm.newMultiLoaderProject",
+        "title": "New Multi-Loader Project (legacy)",
+        "category": "Minecraft"
+      }
     ],
-    "configuration": {
-      "title": "Universal Minecraft Modder",
-      "properties": {
-        "umm.javaHome": {
-          "type": "string",
-          "default": "",
-          "description": "Optional JAVA_HOME override for Minecraft Gradle builds."
+    "menus": {
+      "view/title": [
+        {
+          "command": "umm.newProject",
+          "when": "view == umm.studio",
+          "group": "navigation@1"
         },
-        "umm.loader": {
-          "type": "string",
-          "enum": ["Fabric", "NeoForge", "Forge", "Multi-loader"],
-          "default": "Multi-loader",
-          "description": "Preferred loader for new project scaffolding."
+        {
+          "command": "umm.openStudio",
+          "when": "view == umm.studio",
+          "group": "navigation@2"
         },
-        "umm.minecraftVersion": {
-          "type": "string",
-          "default": "26.3",
-          "description": "Default Minecraft version for new projects."
+        {
+          "command": "umm.refresh",
+          "when": "view == umm.studio",
+          "group": "navigation@3"
+        },
+        {
+          "command": "umm.openSettings",
+          "when": "view == umm.studio",
+          "group": "navigation@4"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "umm.checkUpdates",
+          "when": "resourceFilename == gradle.properties && umm.hasProject",
+          "group": "navigation"
+        },
+        {
+          "command": "umm.validate",
+          "when": "resourceFilename =~ /^(fabric\\.mod\\.json|neoforge\\.mods\\.toml|mods\\.toml)$/ && umm.hasProject",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "umm.build",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.clean",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.runClient",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.runServer",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.debugClient",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.debugServer",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.generateData",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.runTests",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.runTask",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.refreshDependencies",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.validate",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.checkUpdates",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.selectProject",
+          "when": "umm.multiProject"
+        },
+        {
+          "command": "umm.openLatestLog",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.openCrashReport",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.openBuildOutput",
+          "when": "umm.hasProject"
+        },
+        {
+          "command": "umm.newMultiLoaderProject",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "umm.build",
+        "key": "ctrl+alt+m b",
+        "mac": "cmd+alt+m b",
+        "when": "umm.hasProject"
+      },
+      {
+        "command": "umm.runClient",
+        "key": "ctrl+alt+m c",
+        "mac": "cmd+alt+m c",
+        "when": "umm.hasProject"
+      },
+      {
+        "command": "umm.debugClient",
+        "key": "ctrl+alt+m d",
+        "mac": "cmd+alt+m d",
+        "when": "umm.hasProject"
+      },
+      {
+        "command": "umm.validate",
+        "key": "ctrl+alt+m v",
+        "mac": "cmd+alt+m v",
+        "when": "umm.hasProject"
+      },
+      {
+        "command": "umm.openStudio",
+        "key": "ctrl+alt+m s",
+        "mac": "cmd+alt+m s"
+      }
+    ],
+    "configuration": [
+      {
+        "title": "General",
+        "properties": {
+          "umm.javaHome": {
+            "type": "string",
+            "default": "",
+            "markdownDescription": "JDK used to run Gradle (`JAVA_HOME`). Leave empty to use the environment. Minecraft 26.x needs Java 25, 1.20.5 to 1.21.11 need Java 21."
+          },
+          "umm.runLoader": {
+            "type": "string",
+            "enum": [
+              "ask",
+              "fabric",
+              "neoforge",
+              "forge",
+              "quilt"
+            ],
+            "default": "ask",
+            "markdownDescription": "Loader used by **Run Client/Server**, **Data Generation** and **Game Tests** in multi-loader projects. `ask` shows a picker with the last choice first."
+          },
+          "umm.statusBar.enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Show the Minecraft project status bar item (version, loaders, health, running task)."
+          },
+          "umm.mcp.enabled": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Register the **Minecraft Modder MCP server** with VS Code so Copilot agent mode can call `umm_validate`, `umm_versions`, `umm_logs`, `umm_new_project` and other tools."
+          }
+        }
+      },
+      {
+        "title": "Gradle",
+        "properties": {
+          "umm.gradle.configurationCache": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "on",
+              "off"
+            ],
+            "default": "auto",
+            "enumDescriptions": [
+              "Respect org.gradle.configuration-cache in gradle.properties",
+              "Always pass --configuration-cache",
+              "Always pass --no-configuration-cache"
+            ],
+            "description": "Gradle configuration cache flag."
+          },
+          "umm.gradle.offline": {
+            "type": "boolean",
+            "default": false,
+            "description": "Pass --offline to Gradle."
+          },
+          "umm.gradle.stacktrace": {
+            "type": "boolean",
+            "default": false,
+            "description": "Pass --stacktrace to Gradle."
+          },
+          "umm.gradle.extraArgs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Extra arguments appended to every Gradle invocation (e.g. --warning-mode=all)."
+          },
+          "umm.gradle.taskOverrides": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "markdownDescription": "Override detected task names per loader and action, e.g. `{ \"fabric.data\": \"runDatagen\", \"neoforge.gametest\": \"runGameTestServer\" }`. Actions: `client`, `server`, `data`, `gametest`."
+          },
+          "umm.terminal.panel": {
+            "type": "string",
+            "enum": [
+              "dedicated",
+              "shared",
+              "new"
+            ],
+            "default": "dedicated",
+            "description": "Terminal panel used for Gradle tasks."
+          },
+          "umm.terminal.clear": {
+            "type": "boolean",
+            "default": true,
+            "description": "Clear the task terminal before each run."
+          },
+          "umm.debug.port": {
+            "type": "number",
+            "default": 5005,
+            "description": "JDWP port used by Gradle --debug-jvm for Debug Client/Server."
+          }
+        }
+      },
+      {
+        "title": "Validation and Versions",
+        "properties": {
+          "umm.validation.enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Show project health problems in the Problems panel."
+          },
+          "umm.validation.onSave": {
+            "type": "boolean",
+            "default": true,
+            "description": "Re-validate when build files, descriptors or mixin configs are saved."
+          },
+          "umm.versions.checkOnStartup": {
+            "type": "boolean",
+            "default": true,
+            "description": "Check for newer Gradle/Loom/Fabric/NeoForge/Forge versions on startup and notify when updates exist."
+          },
+          "umm.versions.cacheHours": {
+            "type": "number",
+            "default": 6,
+            "minimum": 0,
+            "description": "How long resolved versions are cached."
+          }
+        }
+      },
+      {
+        "title": "New Project",
+        "properties": {
+          "umm.newProject.minecraftVersion": {
+            "type": "string",
+            "default": "",
+            "description": "Default Minecraft version for new projects. Empty = newest stable release."
+          },
+          "umm.newProject.loaders": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "fabric",
+                "neoforge"
+              ]
+            },
+            "default": [
+              "fabric",
+              "neoforge"
+            ],
+            "uniqueItems": true,
+            "description": "Default loaders for new projects."
+          },
+          "umm.newProject.group": {
+            "type": "string",
+            "default": "com.example",
+            "description": "Default base Java package (the mod id is appended)."
+          },
+          "umm.newProject.author": {
+            "type": "string",
+            "default": "",
+            "description": "Default author for new projects."
+          },
+          "umm.newProject.license": {
+            "type": "string",
+            "enum": [
+              "MIT",
+              "Apache-2.0",
+              "LGPL-3.0-only",
+              "GPL-3.0-only",
+              "MPL-2.0",
+              "ARR"
+            ],
+            "default": "MIT",
+            "description": "Default license for new projects."
+          },
+          "umm.newProject.defaultLocation": {
+            "type": "string",
+            "default": "",
+            "description": "Default parent folder for new projects."
+          },
+          "umm.newProject.includeGithubActions": {
+            "type": "boolean",
+            "default": true,
+            "description": "Add a GitHub Actions build workflow to new projects."
+          },
+          "umm.newProject.initGit": {
+            "type": "boolean",
+            "default": true,
+            "description": "Run git init in new projects (when git is available)."
+          },
+          "umm.newProject.openIn": {
+            "type": "string",
+            "enum": [
+              "ask",
+              "newWindow",
+              "currentWindow",
+              "addToWorkspace"
+            ],
+            "default": "ask",
+            "description": "How to open a newly created project."
+          }
         }
       }
-    },
+    ],
     "taskDefinitions": [
       {
         "type": "umm",
-        "required": ["task"],
+        "required": [
+          "task"
+        ],
         "properties": {
-          "task": { "type": "string", "description": "Gradle task name" }
+          "task": {
+            "type": "string",
+            "description": "Gradle task path(s), space separated, e.g. :fabric:runClient"
+          },
+          "project": {
+            "type": "string",
+            "description": "Gradle root folder (defaults to the active Minecraft project)"
+          }
         }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "umm-javac",
+        "owner": "umm",
+        "source": "javac",
+        "fileLocation": [
+          "absolute"
+        ],
+        "pattern": {
+          "regexp": "^(.+\\.(?:java|kt)):(\\d+): (error|warning): (.+)$",
+          "file": 1,
+          "line": 2,
+          "severity": 3,
+          "message": 4
+        }
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": "fabric.mod.json",
+        "url": "https://json.schemastore.org/fabric.mod.json"
       }
     ],
     "snippets": [
       {
         "language": "java",
         "path": "./snippets/minecraft-java.json"
+      },
+      {
+        "language": "json",
+        "path": "./snippets/minecraft-json.json"
+      }
+    ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "umm.mcp",
+        "label": "Minecraft Modder"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "umm.gettingStarted",
+        "title": "Minecraft modding with Universal Minecraft Modder",
+        "description": "Create, run, debug and ship a multi-loader Minecraft mod.",
+        "steps": [
+          {
+            "id": "create",
+            "title": "Create a mod",
+            "description": "Scaffold a buildable Fabric + NeoForge project with live-resolved versions.\n[Create a mod](command:umm.newProject)",
+            "media": {
+              "markdown": "media/walkthrough/create.md"
+            },
+            "completionEvents": [
+              "onCommand:umm.newProject"
+            ]
+          },
+          {
+            "id": "studio",
+            "title": "Open Mod Studio",
+            "description": "Run, debug, validate and update your project from one panel.\n[Open Mod Studio](command:umm.openStudio)",
+            "media": {
+              "markdown": "media/walkthrough/studio.md"
+            },
+            "completionEvents": [
+              "onCommand:umm.openStudio",
+              "onView:umm.studio"
+            ]
+          },
+          {
+            "id": "run",
+            "title": "Run and debug",
+            "description": "Launch a dev client and attach the Java debugger.\n[Debug Client](command:umm.debugClient)",
+            "media": {
+              "markdown": "media/walkthrough/run.md"
+            },
+            "completionEvents": [
+              "onCommand:umm.runClient",
+              "onCommand:umm.debugClient"
+            ]
+          },
+          {
+            "id": "agents",
+            "title": "Bring your AI agent",
+            "description": "Install the agent plugin for Claude Code or GitHub Copilot, or use the built-in MCP server.\n[Install Agent Plugin](command:umm.installAgentPlugin)",
+            "media": {
+              "markdown": "media/walkthrough/agents.md"
+            },
+            "completionEvents": [
+              "onCommand:umm.installAgentPlugin"
+            ]
+          }
+        ]
       }
     ]
   },
   "scripts": {
     "build": "node esbuild.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "npm run typecheck && npm run build",
-    "package": "npm run test && vsce package --no-dependencies"
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint:plugin": "node scripts/check-plugin.mjs",
+    "docs:catalog": "node scripts/gen-catalog-docs.mjs",
+    "docs:check": "node scripts/gen-catalog-docs.mjs --check",
+    "catalog:refresh": "node scripts/refresh-catalog.mjs && node scripts/gen-catalog-docs.mjs",
+    "test:unit": "node --test test/engine.test.mjs",
+    "test": "npm run typecheck && npm run lint:plugin && npm run lint:docs && npm run docs:check && npm run test:unit && npm run build",
+    "vscode:prepublish": "node esbuild.mjs --production",
+    "package": "npm run test && vsce package --no-dependencies",
+    "lint:docs": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.vscode-test\" \"#templates/multi-loader/.gradle\"",
+    "test:integration": "npm run build && node test/integration/runTest.mjs"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43",
+    "@types/node": "^22.20.7",
     "@types/vscode": "^1.101.0",
+    "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
-    "typescript": "^5.9.3"
+    "markdownlint-cli2": "^0.24.2",
+    "typescript": "^7.0.2"
   }
 }

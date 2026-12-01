@@ -1,0 +1,72 @@
+{
+  "Mixin config": {
+    "prefix": ["umm-mixins-json"],
+    "description": "<modid>.mixins.json",
+    "body": [
+      "{",
+      "  \"required\": true,",
+      "  \"minVersion\": \"0.8\",",
+      "  \"package\": \"${1:com.example.modid.mixin}\",",
+      "  \"compatibilityLevel\": \"${2|JAVA_25,JAVA_21,JAVA_17|}\",",
+      "  \"mixins\": [${3}],",
+      "  \"client\": [${4}],",
+      "  \"injectors\": {",
+      "    \"defaultRequire\": 1",
+      "  }",
+      "}"
+    ]
+  },
+  "Item model definition": {
+    "prefix": ["umm-item-definition"],
+    "description": "assets/<modid>/items/<item>.json (1.21.4+)",
+    "body": [
+      "{",
+      "  \"model\": {",
+      "    \"type\": \"minecraft:model\",",
+      "    \"model\": \"${1:modid}:item/${2:name}\"",
+      "  }",
+      "}"
+    ]
+  },
+  "Generated item model": {
+    "prefix": ["umm-item-model"],
+    "description": "assets/<modid>/models/item/<item>.json",
+    "body": [
+      "{",
+      "  \"parent\": \"minecraft:item/generated\",",
+      "  \"textures\": {",
+      "    \"layer0\": \"${1:modid}:item/${2:name}\"",
+      "  }",
+      "}"
+    ]
+  },
+  "Shaped recipe": {
+    "prefix": ["umm-recipe-shaped"],
+    "description": "data/<modid>/recipe/<name>.json",
+    "body": [
+      "{",
+      "  \"type\": \"minecraft:crafting_shaped\",",
+      "  \"pattern\": [\"${1:###}\", \"${2:###}\", \"${3:###}\"],",
+      "  \"key\": {",
+      "    \"#\": \"${4:minecraft:diamond}\"",
+      "  },",
+      "  \"result\": {",
+      "    \"id\": \"${5:modid:item}\",",
+      "    \"count\": ${6:1}",
+      "  }",
+      "}"
+    ]
+  },
+  "Tag": {
+    "prefix": ["umm-tag"],
+    "description": "data/<namespace>/tags/<registry>/<name>.json",
+    "body": [
+      "{",
+      "  \"replace\": false,",
+      "  \"values\": [",
+      "    \"${1:modid:name}\"",
+      "  ]",
+      "}"
+    ]
+  }
+}
