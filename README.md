@@ -36,3 +36,17 @@ Press `F5` in VS Code to launch the Extension Development Host.
 ## Scope
 
 This toolkit supports legitimate mod development in owned game installations and private/single-player testing. It does not provide anti-cheat bypass, DRM bypass, multiplayer cheating, or decompiled/proprietary asset distribution.
+
+## VS Code Profile
+
+The repository includes a portable profile at [Universal-Minecraft-Modder.code-profile](Universal-Minecraft-Modder.code-profile).
+
+To use it:
+
+1. Run `scripts\install-profile.ps1` to install the recommended extensions.
+2. Open the Command Palette.
+3. Run **Profiles: Import Profile...**.
+4. Select `Universal-Minecraft-Modder.code-profile`.
+5. Create the profile and enable the listed extensions.
+
+The profile includes Java, Gradle, Minecraft Workbench, GitHub, Git, debugging/testing, Markdown/YAML/TOML, formatting, PowerShell, WSL, Docker, Python, and MCP-compatible AI tooling configuration.

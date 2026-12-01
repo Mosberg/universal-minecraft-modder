@@ -1,3 +1,139 @@
 {
-    "java.configuration.updateBuildConfiguration": "automatic"
+  "editor.fontFamily": "FiraCode Nerd Font",
+  "editor.fontLigatures": true,
+  "editor.formatOnSave": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.inlineSuggest.enabled": true,
+  "editor.rulers": [
+    100,
+    120
+  ],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.autoSave": "onFocusChange",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.startupEditor": "none",
+  "workbench.editorAssociations": {
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.md": "vscode.markdown.preview.editor"
+  },
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.configuration.runtimes": [],
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.jdt.ls.java.home": "",
+  "java.saveActions.organizeImports": true,
+  "java.edit.validateAllOpenBuffersOnChanges": true,
+  "java.implementationsCodeLens.enabled": true,
+  "java.referencesCodeLens.enabled": true,
+  "java.signatureHelp.enabled": true,
+  "java.inlayHints.enabled": "auto",
+  "java.debug.settings.enableRunDebugCodeLens": true,
+  "java.test.report.showAfterExecution": "onComplete",
+  "java.test.editor.enableShortTestCodeLens": true,
+  "gradle.autoDetect": "on",
+  "gradle.nestedProjects": true,
+  "gradle.javaDebug": {
+    "tasks": [
+      "test",
+      "runClient",
+      "runServer"
+    ]
+  },
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "markdown": true,
+    "yaml": true,
+    "json": true,
+    "jsonc": true,
+    "java": true,
+    "groovy": true,
+    "kotlin": true,
+    "python": true,
+    "powershell": true
+  },
+  "chat.viewSessions.orientation": "stacked",
+  "chat.permissions.default": "autopilot",
+  "chat.mcp.discovery.enabled": {
+    "claude-desktop": true,
+    "copilot": true,
+    "windsurf": true,
+    "cursor-global": true,
+    "cursor-workspace": true
+  },
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "gitlens.currentLine.enabled": false,
+  "gitlens.hovers.currentLine.over": "line",
+  "githubPullRequests.pullBranch": "never",
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "comments": "on",
+      "strings": "on",
+      "other": "on"
+    }
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+  "python.analysis.typeCheckingMode": "strict",
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.completeFunctionParens": true,
+  "ruff.nativeServer": "on",
+  "errorLens.enabled": true,
+  "errorLens.followCursor": "activeLine",
+  "errorLens.gutterIconsEnabled": true,
+  "todo-tree.general.tags": [
+    "TODO",
+    "FIXME",
+    "HACK",
+    "NOTE",
+    "BLOCKED"
+  ],
+  "todo-tree.highlights.enabled": true,
+  "todo-tree.ripgrep.regex": "(TODO|FIXME|HACK|NOTE|BLOCKED)",
+  "yaml.validate": true,
+  "yaml.hover": true,
+  "yaml.completion": true,
+  "yaml.format.enable": true,
+  "evenBetterToml.formatter.alignEntries": true,
+  "evenBetterToml.formatter.columnWidth": 40,
+  "evenBetterToml.schema.enabled": true,
+  "redhat.telemetry.enabled": false,
+  "telemetry.telemetryLevel": "off",
+  "remote.autoForwardPorts": false,
+  "extensions.autoUpdate": "onlyEnabledExtensions"
 }

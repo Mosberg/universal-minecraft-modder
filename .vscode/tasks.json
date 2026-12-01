@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "UMM: Build",
+      "type": "shell",
+      "command": "${workspaceFolder}\\gradlew.bat",
+      "args": ["build", "--configuration-cache"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "UMM: Run Fabric Client",
+      "type": "shell",
+      "command": "${workspaceFolder}\\gradlew.bat",
+      "args": [":fabric:runClient"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "UMM: Run Fabric Server",
+      "type": "shell",
+      "command": "${workspaceFolder}\\gradlew.bat",
+      "args": [":fabric:runServer"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "UMM: Generate Fabric Data",
+      "type": "shell",
+      "command": "${workspaceFolder}\\gradlew.bat",
+      "args": [":fabric:runDatagen"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "UMM: Validate",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\scripts\\validate.ps1", "-ProjectPath", "${workspaceFolder}"],
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
