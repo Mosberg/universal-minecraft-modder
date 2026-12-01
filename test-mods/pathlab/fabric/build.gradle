@@ -1,7 +1,5 @@
 // Minecraft 26.1+ is unobfuscated: use net.fabricmc.fabric-loom, no mappings block,
 // and plain implementation/compileOnly (no modImplementation).
-import org.gradle.api.GradleException
-
 plugins {
     id "net.fabricmc.fabric-loom"
 }
@@ -43,7 +41,7 @@ def fetchBaritoneApi = tasks.register("fetchBaritoneApi") {
             .toString()
         if (digest != baritoneApiSha256) {
             destination.delete()
-            throw new GradleException("Baritone API SHA-256 mismatch: ${digest}")
+            throw new IllegalStateException("Baritone API SHA-256 mismatch: ${digest}")
         }
     }
 }
