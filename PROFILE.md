@@ -18,7 +18,7 @@ Open commands with `Ctrl+Shift+P` and type the extension name.
 
 | Extension | Useful commands |
 |---|---|
-| Universal Minecraft Modder | New Multi-Loader Project, Build, Run Client, Run Server, Generate Data, Run Game Tests, Validate, Open AI Workflow |
+| Universal Minecraft Modder | Open Mod Studio, New Mod Project, Build, Run/Debug Client, Run Server, Data Generation, Game Tests, Validate, Check for Toolchain Updates, Open Latest Log/Crash Report, Install Agent Plugin |
 | Language Support for Java | Java: Clean Java Language Server Workspace, Java: Open Java Projects, Java: Import Java Projects, Java: Update Project Configuration |
 | Debugger for Java | Java: Run Java, Java: Debug Java, Java: Add Configuration, Java: Attach to Port |
 | Test Runner for Java | Java: Run Tests, Java: Debug Tests, Java: Refresh Explorer |

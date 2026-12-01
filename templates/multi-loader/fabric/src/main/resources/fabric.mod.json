@@ -1,15 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "examplemod",
-  "version": "0.1.0",
-  "name": "Example Mod",
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_author}"],
+  "license": "${mod_license}",
   "environment": "*",
   "entrypoints": {
     "main": ["com.example.examplemod.fabric.ExampleModFabric"]
   },
   "depends": {
-    "fabricloader": ">=0.18",
-    "minecraft": "~26.3",
-    "java": ">=25"
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}"
   }
 }

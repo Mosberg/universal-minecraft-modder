@@ -1,12 +1,37 @@
+# Sources and tooling (the extension ships dist/ + scripts/ + templates/ + media/)
+src/**
+test/**
+tests/**
 node_modules/**
 .git/**
 .github/**
 .agents/**
 .vscode/**
-dev_docs/**
-test/**
-tests/**
-**/.gradle/**
-**/build/**
-**/out/**
+.claude/**
+esbuild.mjs
+tsconfig.json
+**/*.map
 **/*.vsix
+**/*.code-profile
+PROFILE.md
+AGENTS.md
+scripts/*.ps1
+scripts/check-plugin.mjs
+
+# Agent plugin pack is installed via the marketplace, not the VSIX
+.claude-plugin/**
+skills/**
+agents/**
+commands/**
+
+# Docs: keep only the knowledge base used by "Open Knowledge Base"
+dev_docs/**
+!dev_docs/knowledge-base/**
+
+# Template build output
+templates/**/.gradle/**
+templates/**/build/**
+templates/**/run/**
+templates/**/runs/**
+templates/**/.vscode/**
+templates/**/bin/**

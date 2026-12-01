@@ -1,0 +1,30 @@
+{
+  "name": "universal-minecraft-modder",
+  "version": "0.2.0",
+  "description": "AI-assisted Minecraft Java modding: multi-loader scaffolding, live toolchain versions, project validation, mixins, data generation, crash diagnosis and release checks for Fabric, NeoForge and Forge.",
+  "author": {
+    "name": "Mosberg",
+    "url": "https://github.com/Mosberg"
+  },
+  "homepage": "https://github.com/Mosberg/universal-minecraft-modder",
+  "repository": "https://github.com/Mosberg/universal-minecraft-modder",
+  "license": "MIT",
+  "keywords": [
+    "minecraft",
+    "fabric",
+    "neoforge",
+    "forge",
+    "gradle",
+    "mixin",
+    "modding",
+    "game-modding"
+  ],
+  "mcpServers": {
+    "minecraft-modder": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/mcp-server.mjs"
+      ]
+    }
+  }
+}

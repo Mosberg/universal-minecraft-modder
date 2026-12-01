@@ -1,18 +1,30 @@
+# Thin wrapper around the cross-platform CLI (scripts/umm.mjs). Requires Node.js 20+.
 param(
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$ModId,
-    [Parameter(Mandatory=$true)]
-    [string]$Destination
+    [Parameter(Mandatory = $true)]
+    [string]$Destination,
+    [string]$Name,
+    [string]$Group = "com.example",
+    [string]$Author = $env:USERNAME,
+    [string]$Description,
+    [string]$License = "MIT",
+    [string[]]$Loaders = @("fabric", "neoforge"),
+    [string]$MinecraftVersion,
+    [switch]$NoCi,
+    [switch]$Offline
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-if ($ModId -notmatch '^[a-z][a-z0-9_-]*$') {
-    throw "Mod ID must be lowercase and contain only letters, digits, hyphens, or underscores."
-}
+$cli = Join-Path $PSScriptRoot "umm.mjs"
+$cliArgs = @("new", $ModId, "--dest", $Destination, "--group", $Group, "--author", $Author, "--license", $License, "--loaders", ($Loaders -join ","))
+if ($Name) { $cliArgs += @("--name", $Name) }
+if ($Description) { $cliArgs += @("--description", $Description) }
+if ($MinecraftVersion) { $cliArgs += @("--mc", $MinecraftVersion) }
+if ($NoCi) { $cliArgs += "--no-ci" }
+if ($Offline) { $cliArgs += "--offline" }
 
-$template = Join-Path $PSScriptRoot "..\templates\multi-loader"
-$target = Join-Path $Destination $ModId
-Copy-Item -LiteralPath $template -Destination $target -Recurse
-Write-Output "Created Minecraft multi-loader project at $target"
+& node $cli @cliArgs
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -2,3 +2,12 @@ node_modules/
 dist/
 out/
 *.vsix
+.vscode-test/
+
+# Gradle output if someone builds the template in place
+templates/**/.gradle/
+templates/**/build/
+templates/**/run/
+templates/**/runs/
+templates/**/.vscode/
+templates/**/bin/
