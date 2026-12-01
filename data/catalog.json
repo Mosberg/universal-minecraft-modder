@@ -17,6 +17,11 @@
       "emoji": "📘"
     },
     {
+      "id": "testing",
+      "title": "Testing & Automation",
+      "emoji": "🧪"
+    },
+    {
       "id": "performance",
       "title": "Performance",
       "emoji": "⚡"
@@ -1432,6 +1437,30 @@
       "category": "collections",
       "url": "https://modrinth.com/mods?l=open_source",
       "summary": "Modrinth's open-source filter, linking each mod to its source."
+    },
+    {
+      "id": "baritone",
+      "name": "Baritone",
+      "category": "testing",
+      "repo": "github:cabaletta/baritone",
+      "summary": "Client pathfinding and automation bot (Fabric, Forge, NeoForge; 1.20.0 targets 26.3). Useful for automated smoke tests in dev worlds only.",
+      "loaders": [
+        "fabric",
+        "neoforge",
+        "forge"
+      ],
+      "studyFor": [
+        "pathfinding",
+        "automated in-game testing"
+      ],
+      "note": "Never use on public servers. See dev_docs/BLUEPRINT.md.",
+      "meta": {
+        "stars": 9394,
+        "lastPush": "2026-11-22T18:01:54Z",
+        "archived": false,
+        "license": "LGPL-3.0",
+        "description": "google maps for block game"
+      }
     }
   ],
   "excluded": [
@@ -1444,5 +1473,5 @@
       "reason": "Not open source; no public source repository."
     }
   ],
-  "refreshedAt": "2026-12-01T14:07:21.088Z"
+  "refreshedAt": "2026-12-01T14:25:01.112Z"
 }

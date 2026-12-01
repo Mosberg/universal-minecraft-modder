@@ -16,7 +16,7 @@ last push, status and **what it is worth studying for**.
 - CLI: `node <plugin-root>/scripts/umm.mjs refs <query> [--category c] [--loader l] [--json]`.
 - Human-readable list: `dev_docs/OPENSOURCE.md` (generated from the catalog).
 
-Categories: `frameworks`, `build`, `templates`, `performance`, `technology`, `magic`, `worldgen`,
+Categories: `frameworks`, `build`, `templates`, `testing`, `performance`, `technology`, `magic`, `worldgen`,
 `adventure`, `qol`, `creatures`, `servers`, `assets`, `collections`.
 
 ## Read effectively

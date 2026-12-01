@@ -13,6 +13,7 @@ Background research, inventories and planning for Universal Minecraft Modder. La
 | [OPENSOURCE.md](OPENSOURCE.md) | Verified catalog of open-source mods, loaders and tools to learn from. **Generated** from [`data/catalog.json`](../data/catalog.json). |
 | [COMPONENTS.md](COMPONENTS.md) | Required, recommended and optional components, with the recommended 2026 stack |
 | [ROADMAP.md](ROADMAP.md) | What has shipped, what comes next, and the non-goals |
+| [BLUEPRINT.md](BLUEPRINT.md) | Automated in-game smoke tests with Baritone and a local VLM, expandable to RL |
 
 ## Knowledge base
 

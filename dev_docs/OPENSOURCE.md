@@ -24,6 +24,7 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 - [🔧 Loaders, APIs & Frameworks](#-loaders-apis--frameworks)
 - [🧰 Build Tooling, Mappings & Bytecode](#-build-tooling-mappings--bytecode)
 - [📘 Templates, Docs & Learning](#-templates-docs--learning)
+- [🧪 Testing & Automation](#-testing--automation)
 - [⚡ Performance](#-performance)
 - [🏭 Technology](#-technology)
 - [🧙 Magic](#-magic)
@@ -78,6 +79,12 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 | [Minecraft Developer Guide (中文)](https://github.com/mouse0w0/MinecraftDeveloperGuide) | Large Chinese-language developer guide; partly focused on older versions. | - | ? | 3.4k | 🟢 active |
 | [Fabric Documentation](https://github.com/FabricMC/fabric-docs) | Official curated Fabric docs (source). | Fabric | custom | 237 | 🟢 active |
 | [NeoForge Documentation](https://github.com/neoforged/Documentation) | Official NeoForge docs, including version primers for each Minecraft update. | NeoForge | MIT | 92 | 🟢 active |
+
+## 🧪 Testing & Automation
+
+| Project | What it is | Loaders | License | ★ | Status |
+| --- | --- | --- | --- | --- | --- |
+| [Baritone](https://github.com/cabaletta/baritone) | Client pathfinding and automation bot (Fabric, Forge, NeoForge; 1.20.0 targets 26.3). Useful for automated smoke tests in dev worlds only. _Never use on public servers. See dev_docs/BLUEPRINT.md._ | Fabric, NeoForge, Forge | LGPL-3.0 | 9.4k | 🟢 active |
 
 ## ⚡ Performance
 
@@ -184,6 +191,7 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 | Pattern | Read |
 | --- | --- |
 | 1.20.1 maintenance | [Minecraft Forge](https://github.com/MinecraftForge/MinecraftForge) |
+| automated in-game testing | [Baritone](https://github.com/cabaletta/baritone) |
 | battle systems | [Cobblemon](https://gitlab.com/cable-mc/cobblemon) |
 | biome injection | [Biomes O' Plenty](https://github.com/Glitchfiend/BiomesOPlenty) |
 | Blaze3D integration | [Sodium](https://github.com/CaffeineMC/sodium) |
@@ -225,7 +233,7 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 | multi-version builds | [Stonecutter](https://github.com/stonecutter-versioning/stonecutter) |
 | multiblocks | [Mekanism](https://github.com/mekanism/Mekanism), [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering) |
 | noise settings | [Tectonic](https://github.com/Apollounknowndev/tectonic) |
-| pathfinding | [MineColonies](https://github.com/ldtteam/minecolonies) |
+| pathfinding | [MineColonies](https://github.com/ldtteam/minecolonies), [Baritone](https://github.com/cabaletta/baritone) |
 | payload networking | [Fabric API](https://github.com/FabricMC/fabric-api) |
 | plugin APIs | [Just Enough Items (JEI)](https://github.com/mezz/JustEnoughItems) |
 | Ponder scenes | [Create](https://github.com/Creators-of-Create/Create) |

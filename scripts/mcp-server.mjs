@@ -86,7 +86,7 @@ const TOOLS = [
       type: "object",
       properties: {
         query: { type: "string", description: "Keywords; empty lists everything in the filters" },
-        category: { type: "string", enum: ["frameworks", "build", "templates", "performance", "technology", "magic", "worldgen", "adventure", "qol", "creatures", "servers", "assets", "collections"] },
+        category: { type: "string", enum: ["frameworks", "build", "templates", "testing", "performance", "technology", "magic", "worldgen", "adventure", "qol", "creatures", "servers", "assets", "collections"] },
         loader: { type: "string", enum: ["fabric", "neoforge", "forge", "quilt"] },
         recommended_only: { type: "boolean" },
         include_inactive: { type: "boolean", description: "Include archived/superseded entries" },
