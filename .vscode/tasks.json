@@ -5,35 +5,94 @@
       "label": "npm: build",
       "type": "npm",
       "script": "build",
-      "group": { "kind": "build", "isDefault": true },
-      "problemMatcher": ["$esbuild"],
-      "presentation": { "reveal": "silent" }
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$esbuild"
+      ],
+      "presentation": {
+        "reveal": "silent"
+      }
     },
     {
       "label": "npm: watch",
       "type": "npm",
       "script": "watch",
       "isBackground": true,
-      "problemMatcher": ["$esbuild-watch"]
+      "problemMatcher": [
+        "$esbuild-watch"
+      ]
     },
     {
       "label": "npm: test",
       "type": "npm",
       "script": "test",
       "group": "test",
-      "problemMatcher": ["$tsc"]
+      "problemMatcher": [
+        "$tsc"
+      ]
     },
     {
       "label": "UMM: Validate template",
       "type": "shell",
       "command": "node",
-      "args": ["scripts/umm.mjs", "validate", "templates/multi-loader"],
+      "args": [
+        "scripts/umm.mjs",
+        "validate",
+        "templates/multi-loader"
+      ],
       "problemMatcher": []
     },
     {
       "label": "UMM: Package VSIX",
       "type": "npm",
       "script": "package",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docs: Update generated docs",
+      "type": "npm",
+      "script": "docs:update",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docs: Check (CI)",
+      "type": "npm",
+      "script": "docs:check",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Docs: Refresh live data (versions + catalog)",
+      "type": "npm",
+      "script": "docs:refresh",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docs: Render screenshots",
+      "type": "npm",
+      "script": "docs:screenshots",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docs: Build site",
+      "type": "npm",
+      "script": "docs:site",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docs: Serve site (live reload)",
+      "type": "npm",
+      "script": "docs:serve",
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "Docs: Build wiki pages",
+      "type": "npm",
+      "script": "docs:wiki",
       "problemMatcher": []
     }
   ]

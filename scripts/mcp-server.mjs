@@ -4,6 +4,7 @@
 import path from "node:path";
 import process from "node:process";
 import readline from "node:readline";
+import { fileURLToPath } from "node:url";
 import { loadCatalog, searchCatalog } from "./lib/catalog.mjs";
 import { findCrashReports, findLatestLogs, summarizeCrash, tail } from "./lib/logs.mjs";
 import { detectProject, findProjectRoots } from "./lib/project.mjs";
@@ -16,7 +17,7 @@ const PROTOCOL = "2025-06-18";
 
 const pathArg = { type: "string", description: "Project directory (defaults to the server's working directory). Subfolders are searched for a Gradle root." };
 
-const TOOLS = [
+export const TOOLS = [
   {
     name: "umm_project_info",
     description: "Describe a Minecraft mod project: loaders, modules, Gradle task paths, mod id, Minecraft/Java/Gradle versions.",
@@ -209,13 +210,17 @@ async function handle(msg) {
   }
 }
 
-readline.createInterface({ input: process.stdin }).on("line", line => {
-  if (!line.trim()) return;
-  let msg;
-  try {
-    msg = JSON.parse(line);
-  } catch {
-    return send({ id: null, error: { code: -32700, message: "Parse error" } });
-  }
-  for (const m of Array.isArray(msg) ? msg : [msg]) handle(m);
-});
+// Start the stdio loop only when executed directly; importing this module (docs generator) just exposes TOOLS.
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+if (isMain) {
+  readline.createInterface({ input: process.stdin }).on("line", line => {
+    if (!line.trim()) return;
+    let msg;
+    try {
+      msg = JSON.parse(line);
+    } catch {
+      return send({ id: null, error: { code: -32700, message: "Parse error" } });
+    }
+    for (const m of Array.isArray(msg) ? msg : [msg]) handle(m);
+  });
+}

@@ -1,0 +1,1020 @@
+{
+  "$comment": "Single source of truth for dev_docs/TODO.md, dev_docs/MISSING.md and the generated sections of dev_docs/PLAN.md. Edit here, then run `npm run docs:update`. Every item cites the doc(s) that describe it.",
+  "reviewedAt": "2026-12-01",
+  "milestones": [
+    {
+      "id": "0.3",
+      "title": "Template depth",
+      "goal": "The template demonstrates every core pattern the docs teach: content, datagen, GameTests, config, networking and attachments, all verified by a real build."
+    },
+    {
+      "id": "0.4",
+      "title": "Release & quality tooling",
+      "goal": "Shipping a mod is safe and one command away: publish checks, publishing, formatting and asset validation."
+    },
+    {
+      "id": "0.5",
+      "title": "Local QA harness",
+      "goal": "The Baritone + LM Studio + asset-pipeline designs from the docs become a runnable, tested harness."
+    },
+    {
+      "id": "1.0",
+      "title": "Multi-version & distribution",
+      "goal": "Multi-version builds, Forge and legacy targets, and the extension on the VS Code Marketplace and Open VSX."
+    },
+    {
+      "id": "later",
+      "title": "Later / research",
+      "goal": "Valuable but large or speculative work."
+    }
+  ],
+  "areas": {
+    "template": "Project template",
+    "engine": "Engine / CLI / MCP",
+    "extension": "VS Code extension",
+    "plugin": "Agent plugin",
+    "harness": "QA harness (Python)",
+    "docs": "Documentation",
+    "ci": "CI / automation"
+  },
+  "items": [
+    {
+      "id": "T-01",
+      "title": "Sample content: crystal lamp block, item and sword",
+      "area": "template",
+      "priority": "P1",
+      "status": "todo",
+      "milestone": "0.3",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Minecraft_26.3_Multi-Loader_Starter_Code_Blueprint.md",
+          "section": "Shared content bootstrapper"
+        },
+        {
+          "doc": "skills/content-and-datagen/SKILL.md",
+          "section": "Registration patterns"
+        }
+      ],
+      "why": "The blueprint describes ModContent registering CRYSTAL_LAMP (light 12), its item and CRYSTAL_SWORD through a loader-neutral registration layer; the template ships no content at all.",
+      "acceptance": [
+        "common/ declares content behind a small registration interface",
+        "Fabric and NeoForge register it (Registry.register / DeferredRegister)",
+        "Item properties call setId (1.21.2+)",
+        "`umm validate` and `gradlew build` pass"
+      ]
+    },
+    {
+      "id": "T-02",
+      "title": "Data generation for both loaders",
+      "area": "template",
+      "priority": "P1",
+      "status": "todo",
+      "milestone": "0.3",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Minecraft_26.3_Multi-Loader_Starter_Code_Blueprint.md",
+          "section": "Fabric & NeoForge model datagen"
+        },
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "Missing Components Identified"
+        },
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "GatherDataEvent.Client / ModelProvider"
+        }
+      ],
+      "why": "Docs recommend generating models, blockstates, lang, loot and recipes; the template has no datagen entrypoints.",
+      "acceptance": [
+        "Fabric `fabric-datagen` entrypoint + `fabricApi.configureDataGeneration`",
+        "NeoForge `GatherDataEvent.Client` with ModelProvider, LanguageProvider, recipe and loot providers",
+        "Generated output committed; `runDatagen`/`runData` reproducible"
+      ]
+    },
+    {
+      "id": "T-03",
+      "title": "GameTest verifying placement and light level ≥ 12",
+      "area": "template",
+      "priority": "P1",
+      "status": "todo",
+      "milestone": "0.3",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Minecraft_26.3_Multi-Loader_Starter_Code_Blueprint.md",
+          "section": "@GameTest verification"
+        },
+        {
+          "doc": "dev_docs/TESTING.md",
+          "section": "Testing a mod: cheapest checks first"
+        }
+      ],
+      "why": "GameTests are step 5 of the testing ladder but the template has none, so CI cannot exercise in-world behaviour.",
+      "acceptance": [
+        "`runGameTestServer` passes headlessly",
+        "Template CI runs the GameTest job",
+        "A deliberately broken assertion fails CI"
+      ]
+    },
+    {
+      "id": "T-04",
+      "title": "Config sample (NeoForge ModConfigSpec + Fabric config)",
+      "area": "template",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "0.3",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "ModConfigSpec.Builder"
+        },
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "YetAnotherConfigLib (YACL)"
+        }
+      ],
+      "why": "Configuration is described for both loaders (ModConfigSpec; YACL recommended over Cloth Config) but not demonstrated.",
+      "acceptance": [
+        "Common config values read through IPlatformHelper",
+        "NeoForge ModConfigSpec registered",
+        "Fabric side documented with optional YACL screen"
+      ]
+    },
+    {
+      "id": "T-05",
+      "title": "Networking sample: CustomPacketPayload + StreamCodec",
+      "area": "template",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "0.3",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "Topic 2: Modern Networking"
+        },
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "RegisterPayloadHandlersEvent / PayloadTypeRegistry"
+        }
+      ],
+      "why": "Both docs teach typed payloads with bounded StreamCodecs and server-side validation; no sample exists.",
+      "acceptance": [
+        "Payload record in common with `ByteBufCodecs.stringUtf8(max)` bounds",
+        "Registered via PayloadTypeRegistry (Fabric) and RegisterPayloadHandlersEvent (NeoForge)",
+        "Server handler validates and uses enqueueWork"
+      ]
+    },
+    {
+      "id": "T-06",
+      "title": "Data attachment sample",
+      "area": "template",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "0.3",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "Data Attachments / AttachmentRegistry"
+        }
+      ],
+      "why": "Persistent per-entity data (Fabric AttachmentRegistry, NeoForge AttachmentType with copyOnDeath) is documented but not shown.",
+      "acceptance": [
+        "Player attachment with Codec persistence on both loaders",
+        "Dirty-marking caveat documented in code comments"
+      ]
+    },
+    {
+      "id": "T-07",
+      "title": "Access transformer / widener validation and examples",
+      "area": "template",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "0.3",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "NeoForge ModDevGradle (validateAccessTransformers)"
+        },
+        {
+          "doc": "skills/mixins-and-access/SKILL.md",
+          "section": "Access wideners and access transformers"
+        }
+      ],
+      "why": "MDG supports `validateAccessTransformers = true`; docs list AT/AW validators as a missing component.",
+      "acceptance": [
+        "`validateAccessTransformers = true` in neoforge/build.gradle",
+        "Commented AT/AW example files",
+        "Validator recognises `classTweaker` (26.x) as well as `accessWidener`"
+      ]
+    },
+    {
+      "id": "T-08",
+      "title": "Opt-in publishing (mod-publish-plugin + tag release workflow)",
+      "area": "template",
+      "priority": "P1",
+      "status": "todo",
+      "milestone": "0.4",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "Mod Publish Plugin"
+        },
+        {
+          "doc": "skills/mod-release/SKILL.md",
+          "section": "Publishing"
+        },
+        {
+          "doc": "dev_docs/ROADMAP.md",
+          "section": "Next (0.3)"
+        }
+      ],
+      "why": "Publishing is fully documented but the template has no release path; tokens must come from CI secrets.",
+      "acceptance": [
+        "`publishMods` configured per loader jar, disabled unless tokens exist",
+        "`.github/workflows/release.yml` on tags with dry-run on PRs",
+        "Wizard checkbox 'Publishing setup'"
+      ]
+    },
+    {
+      "id": "T-09",
+      "title": "Spotless formatting (opt-in)",
+      "area": "template",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "0.4",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "Spotless Code Formatter Plugin"
+        }
+      ],
+      "why": "Docs recommend `./gradlew check` running Spotless in CI.",
+      "acceptance": [
+        "Spotless with a current Java formatter, LF endings",
+        "`spotlessCheck` wired into `check`",
+        "Wizard option, off by default"
+      ]
+    },
+    {
+      "id": "T-10",
+      "title": "Gradle version catalog option (libs.versions.toml)",
+      "area": "template",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "1.0",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/COMPONENTS.md",
+          "section": "Kotlin Language & libs.versions.toml"
+        },
+        {
+          "doc": "dev_docs/ROADMAP.md",
+          "section": "Version catalogs"
+        }
+      ],
+      "why": "Catalogs are the Gradle-recommended way to centralise versions; `umm update` only understands gradle.properties.",
+      "acceptance": [
+        "Wizard option emits gradle/libs.versions.toml",
+        "`umm outdated/update` and the validator read catalogs"
+      ]
+    },
+    {
+      "id": "T-11",
+      "title": "Kotlin option (Mixins kept in Java)",
+      "area": "template",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "later",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/COMPONENTS.md",
+          "section": "Kotlin Language"
+        },
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "Kotlin-Multiloader-Template"
+        }
+      ],
+      "why": "Kotlin is a documented option (fabric-language-kotlin / KotlinForForge) with the rule that Mixins stay in Java.",
+      "acceptance": [
+        "Kotlin entrypoints compile on both loaders",
+        "Language adapter dependencies declared"
+      ]
+    },
+    {
+      "id": "T-12",
+      "title": "Forge module (ForgeGradle 7) in the wizard",
+      "area": "template",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "1.0",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/ROADMAP.md",
+          "section": "Forge module option"
+        },
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "NeoForge ModDevGradle, NeoGradle, and ForgeGradle"
+        }
+      ],
+      "why": "Forge still ships 26.x builds (66.1.9 on 26.3); the template only covers Fabric and NeoForge.",
+      "acceptance": [
+        "Forge module builds on 26.3 with FG7 in CI",
+        "Validator and run commands already support Forge projects"
+      ]
+    },
+    {
+      "id": "T-13",
+      "title": "Legacy 1.20.1 Forge path (FG6 or MDG legacyforge)",
+      "area": "template",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "later",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "Legacy 1.20.1 maintenance"
+        }
+      ],
+      "why": "1.20.1 Forge remains a large modpack ecosystem; docs describe FG6 / MDG legacyforge.",
+      "acceptance": [
+        "`umm new --mc 1.20.1 --loaders forge` builds"
+      ]
+    },
+    {
+      "id": "T-14",
+      "title": "Multi-version builds with Stonecutter",
+      "area": "template",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "1.0",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "Stonecutter Preprocessor"
+        },
+        {
+          "doc": "dev_docs/ROADMAP.md",
+          "section": "Later"
+        }
+      ],
+      "why": "Docs recommend Stonecutter over long-lived version branches.",
+      "acceptance": [
+        "Wizard option with a version matrix",
+        "`umm` understands Stonecutter chains"
+      ]
+    },
+    {
+      "id": "T-15",
+      "title": "Architectury variant (Architectury Loom + API, optional Forgix)",
+      "area": "template",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "later",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "Architectury Plugin & API"
+        },
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "Unified Loom + Preprocessor + JAR Merger"
+        }
+      ],
+      "why": "The second documented multi-loader pattern (@ExpectPlatform) is not offered.",
+      "acceptance": [
+        "Alternate template folder, verified build"
+      ]
+    },
+    {
+      "id": "T-16",
+      "title": "Optional dependency wiring in the wizard",
+      "area": "template",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "0.4",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "NyfsMultiLoader-Template"
+        }
+      ],
+      "why": "Adding optional dependencies (fabric.mod.json `suggests`, mods.toml `type=\"optional\"`) is manual today.",
+      "acceptance": [
+        "`umm add-dependency <modid> --optional` updates both descriptors"
+      ]
+    },
+    {
+      "id": "T-17",
+      "title": "Dev run conveniences: DevLogin and local server setup",
+      "area": "template",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "0.4",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "DevLogin Authentication Utility"
+        },
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "runServer with eula.txt accepted"
+        }
+      ],
+      "why": "MDG `devLogin` and a dev-only `eula.txt`/`online-mode=false` setup for `runServer` are documented but not configured.",
+      "acceptance": [
+        "Opt-in `devLogin = true` client run",
+        "Server run dir pre-seeded only for dev runs, never in release"
+      ]
+    },
+    {
+      "id": "T-18",
+      "title": "Recipe-viewer plugin stubs (JEI / EMI)",
+      "area": "template",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "later",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "EMI / JEI / REI"
+        }
+      ],
+      "why": "Recipe viewer integration is documented with an EmiPlugin example.",
+      "acceptance": [
+        "compileOnly API deps + plugin class behind an optional dependency"
+      ]
+    },
+    {
+      "id": "E-01",
+      "title": "`umm publish-check`: release hygiene scanner",
+      "area": "engine",
+      "priority": "P1",
+      "status": "todo",
+      "milestone": "0.4",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "um publish check"
+        },
+        {
+          "doc": "commands/mc-release-check.md",
+          "section": "steps 3–4"
+        },
+        {
+          "doc": "dev_docs/COMPONENTS.md",
+          "section": "Security & EULA Compliance"
+        }
+      ],
+      "why": "The docs rely on `um publish check` (a different tool); our equivalent jar/index inspection is only a manual slash-command checklist.",
+      "acceptance": [
+        "Scans git index for game jars, decompiled dumps, saves, logs and tokens",
+        "Inspects built jars: no `${`, no `net/minecraft` classes, license present",
+        "CLI + MCP tool + Studio button; non-zero exit on failure"
+      ]
+    },
+    {
+      "id": "E-02",
+      "title": "Asset validation: models → textures, lang coverage, .mcmeta",
+      "area": "engine",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "0.4",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Blockbench_LibreSprite_Asset_Pipeline_Notes.md",
+          "section": "asset layout / .mcmeta"
+        },
+        {
+          "doc": "dev_docs/local-asset-generation/texture-qa-pipeline.md",
+          "section": "LibreSprite batch sprites"
+        }
+      ],
+      "why": "Missing textures, unlocalised names and broken animation strips are the most common visual bugs and are statically detectable.",
+      "acceptance": [
+        "Every model texture reference resolves",
+        "Every registered item/block has a lang key",
+        "Animated strips are height = n × width with valid .mcmeta",
+        "Issues surface in Problems"
+      ]
+    },
+    {
+      "id": "E-03",
+      "title": "Mixin target assistance",
+      "area": "engine",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "later",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/ROADMAP.md",
+          "section": "Later"
+        },
+        {
+          "doc": "skills/mixins-and-access/SKILL.md",
+          "section": "Debugging"
+        }
+      ],
+      "why": "\"found 0 targets\" is a top crash cause after version bumps.",
+      "acceptance": [
+        "Validate `method`/`at` targets against the pinned version's sources (26.x unobfuscated)"
+      ]
+    },
+    {
+      "id": "E-04",
+      "title": "Crash signature matcher",
+      "area": "engine",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "0.4",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "skills/crash-debugging/SKILL.md",
+          "section": "Known signatures"
+        },
+        {
+          "doc": "dev_docs/ROADMAP.md",
+          "section": "Crash report knowledge base"
+        }
+      ],
+      "why": "The signature table exists only as prose; `umm_logs` could return the matching cause and fix.",
+      "acceptance": [
+        "`data/crash-signatures.json` drives both the skill table and `umm_logs`"
+      ]
+    },
+    {
+      "id": "E-05",
+      "title": "Profiling helpers: spark and JFR run modes",
+      "area": "extension",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "later",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "Spark Performance Profiler / Topic 3"
+        }
+      ],
+      "why": "Profiling with spark and JFR is documented; launching a profiled dev client is manual.",
+      "acceptance": [
+        "'Profile Client' command adds spark as a dev runtime mod or `-XX:StartFlightRecording`"
+      ]
+    },
+    {
+      "id": "E-06",
+      "title": "Mapping migration helper (Yarn → Mojang names)",
+      "area": "engine",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "later",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "skills/minecraft-toolchains/SKILL.md",
+          "section": "Fabric on 26.1+"
+        },
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "Yarn migration steps"
+        }
+      ],
+      "why": "The 6-step Yarn migration is documented; detection and guidance could be automated.",
+      "acceptance": [
+        "Validator flags Yarn mappings with the migration command for the project"
+      ]
+    },
+    {
+      "id": "X-01",
+      "title": "Publish the extension to the VS Code Marketplace and Open VSX",
+      "area": "ci",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "1.0",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/ROADMAP.md",
+          "section": "Later"
+        }
+      ],
+      "why": "Users currently need the VSIX or a source checkout.",
+      "acceptance": [
+        "Tag-triggered `vsce publish` and `ovsx publish` with secrets"
+      ]
+    },
+    {
+      "id": "X-02",
+      "title": "Migrate the docs site from Material for MkDocs to Zensical",
+      "area": "ci",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "1.0",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/DOCS_AUTOMATION.md",
+          "section": "Site and wiki"
+        },
+        {
+          "doc": "dev_docs/PLAN.md",
+          "section": "Tooling notes"
+        }
+      ],
+      "why": "Material for MkDocs reaches end of life on May 5, 2027 (announced in its own build output); Zensical is the maintained, mkdocs.yml-compatible successor.",
+      "acceptance": [
+        "`.site/mkdocs.yml` builds with Zensical in CI",
+        "Pages workflow switched; strict build passes"
+      ]
+    },
+    {
+      "id": "H-01",
+      "title": "Python QA harness package (FrameRecorder, LogErrorWatchdog, smoke runner)",
+      "area": "harness",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "0.5",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/local-asset-generation/automation-harness.md",
+          "section": "LogErrorWatchdog / smoke-test loop"
+        },
+        {
+          "doc": "dev_docs/local-asset-generation/texture-qa-pipeline.md",
+          "section": "FrameRecorder"
+        },
+        {
+          "doc": "dev_docs/BLUEPRINT.md",
+          "section": "Python orchestrator"
+        }
+      ],
+      "why": "The docs import `frame_recorder`, `log_watchdog` and `comfy_mc_textures` modules that exist nowhere in the repository.",
+      "acceptance": [
+        "`tools/qa-harness/` Python package with pyproject, timeouts everywhere, unit tests against a fake bridge",
+        "CLI: `umm-qa smoke --goal …`"
+      ]
+    },
+    {
+      "id": "H-02",
+      "title": "Java test bridge (/state, /screenshot, /command, /reset)",
+      "area": "harness",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "0.5",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/BLUEPRINT.md",
+          "section": "Java bridge"
+        },
+        {
+          "doc": "dev_docs/TESTING.md",
+          "section": "Automated playtesting architecture"
+        }
+      ],
+      "why": "Every harness doc depends on the localhost bridge; only its design exists.",
+      "acceptance": [
+        "Optional dev-only template module, bound to 127.0.0.1",
+        "Never packaged in release jars (verified by E-01)"
+      ]
+    },
+    {
+      "id": "H-03",
+      "title": "Gymnasium environment (MinecraftBaritoneEnv)",
+      "area": "harness",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "later",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/local-asset-generation/automation-harness.md",
+          "section": "Gymnasium RL Environment"
+        }
+      ],
+      "why": "Fully specified in the docs but not packaged or tested.",
+      "acceptance": [
+        "Passes `gymnasium.utils.env_checker.check_env` against a fake bridge"
+      ]
+    },
+    {
+      "id": "H-04",
+      "title": "Asset pipeline scripts (ComfyUI → pixel texture, Blender previews, sprite strips)",
+      "area": "harness",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "0.5",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/local-asset-generation/texture-qa-automation-pipeline.md",
+          "section": "ComfyUI / Blender / Blockbench"
+        },
+        {
+          "doc": "dev_docs/local-asset-generation/texture-qa-pipeline.md",
+          "section": "Unified QA script"
+        }
+      ],
+      "why": "Scripts exist only as doc snippets and contain bugs (unbounded polling, a NameError in the strip stacker).",
+      "acceptance": [
+        "Scripts live in `tools/qa-harness/`, write to a staging folder, have timeouts and tests"
+      ]
+    },
+    {
+      "id": "D-01",
+      "title": "Errata: Engineering KB samples are 1.21-era",
+      "area": "docs",
+      "priority": "P2",
+      "status": "todo",
+      "milestone": "0.3",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "JDK 21 baseline, RegisterPayloadHandlerEvent, Loom 1.9 + mappings"
+        }
+      ],
+      "why": "Code samples target 1.21 (JDK 21, `RegisterPayloadHandlerEvent`/`IPayloadRegistrar`, `fabric-loom` with mappings) and would mislead on 26.x.",
+      "acceptance": [
+        "Each outdated sample annotated or updated and checked by compiling it in the template"
+      ]
+    },
+    {
+      "id": "D-02",
+      "title": "Errata: Architecture KB §4 uses Yarn-era Fabric",
+      "area": "docs",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "0.3",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Architecture_and_Engineering_of_Modern_Game_Modding_Frameworks.md",
+          "section": "4. Java Virtual Machine Architecture"
+        }
+      ],
+      "why": "The Minecraft section teaches Yarn mappings, unsupported on 26.1+.",
+      "acceptance": [
+        "Section labelled as legacy with a pointer to minecraft-toolchains"
+      ]
+    },
+    {
+      "id": "D-03",
+      "title": "Fix code bugs in local-asset-generation snippets",
+      "area": "docs",
+      "priority": "P2",
+      "status": "done",
+      "milestone": "0.3",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/local-asset-generation/texture-qa-pipeline.md",
+          "section": "stack_vertical_mc_strip"
+        },
+        {
+          "doc": "dev_docs/local-asset-generation/texture-qa-automation-pipeline.md",
+          "section": "generate_mc_texture"
+        }
+      ],
+      "why": "NameError (`p` undefined) in the strip stacker; ComfyUI polling without timeout; requests without timeouts; non-clickable backticked links.",
+      "acceptance": [
+        "Snippets parse and have bounded waits"
+      ]
+    },
+    {
+      "id": "D-04",
+      "title": "Consolidate duplicated asset-pipeline content",
+      "area": "docs",
+      "priority": "P3",
+      "status": "done",
+      "milestone": "0.3",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/local-asset-generation/README.md",
+          "section": "Index"
+        }
+      ],
+      "why": "The texture-automation doc duplicated the second half of the asset-generation guide verbatim; file names contained spaces and '&'.",
+      "acceptance": [
+        "Each script appears once; kebab-case file names; folder index"
+      ]
+    },
+    {
+      "id": "D-05",
+      "title": "Screenshots and GIFs of real VS Code usage",
+      "area": "docs",
+      "priority": "P3",
+      "status": "todo",
+      "milestone": "0.4",
+      "effort": "S",
+      "sources": [
+        {
+          "doc": "dev_docs/DOCS_AUTOMATION.md",
+          "section": "Screenshots"
+        }
+      ],
+      "why": "Generated Mod Studio screenshots exist; recordings of the full editor (tasks, Problems, debugging) do not.",
+      "acceptance": [
+        "Captured from the integration-test VS Code session"
+      ]
+    },
+    {
+      "id": "DONE-01",
+      "title": "Agent plugin marketplace (skills, agents, commands, MCP)",
+      "area": "plugin",
+      "priority": "P1",
+      "status": "done",
+      "milestone": "0.3",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/COMPONENTS.md",
+          "section": "AI orchestration"
+        }
+      ],
+      "why": "Fixed the marketplace error; 8 skills, 3 agents, 5 commands, 9 MCP tools.",
+      "acceptance": []
+    },
+    {
+      "id": "DONE-02",
+      "title": "CI/CD with secret hygiene",
+      "area": "ci",
+      "priority": "P1",
+      "status": "done",
+      "milestone": "0.3",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/COMPONENTS.md",
+          "section": "Previously Missing Components"
+        }
+      ],
+      "why": "Extension, real-VS-Code and template build jobs; validator flags committed tokens.",
+      "acceptance": []
+    },
+    {
+      "id": "DONE-03",
+      "title": "Live toolchain versions and migration checklist",
+      "area": "engine",
+      "priority": "P1",
+      "status": "done",
+      "milestone": "0.3",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/COMPONENTS.md",
+          "section": "Pinned Mapping & API Migration Checklists"
+        }
+      ],
+      "why": "`umm versions/outdated/update`, the minecraft-toolchains skill.",
+      "acceptance": []
+    },
+    {
+      "id": "DONE-04",
+      "title": "Open-source catalog",
+      "area": "docs",
+      "priority": "P1",
+      "status": "done",
+      "milestone": "0.3",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/OPENSOURCE.md",
+          "section": "all"
+        }
+      ],
+      "why": "79 verified entries, generated doc, monthly refresh, Explore tab.",
+      "acceptance": []
+    },
+    {
+      "id": "DONE-05",
+      "title": "Static validator and crash/log triage",
+      "area": "engine",
+      "priority": "P1",
+      "status": "done",
+      "milestone": "0.3",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md",
+          "section": "Missing Components Identified"
+        }
+      ],
+      "why": "`umm validate`, Problems panel, `umm_logs`, crash-doctor agent.",
+      "acceptance": []
+    },
+    {
+      "id": "OOS-01",
+      "title": "Native hooking, Unity/BepInEx, Unreal/UE4SS, Bethesda tooling",
+      "area": "docs",
+      "priority": "P3",
+      "status": "out-of-scope",
+      "milestone": "later",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Architecture_and_Engineering_of_Modern_Game_Modding_Frameworks.md",
+          "section": "§1–3"
+        },
+        {
+          "doc": "dev_docs/studio-artifacts/01_game_modding_flashcards.md",
+          "section": "all"
+        }
+      ],
+      "why": "Cross-game research. This toolkit is Minecraft Java only; use rehan-remade/universal-modder for other games.",
+      "acceptance": []
+    },
+    {
+      "id": "OOS-02",
+      "title": "Production web stack (Next.js, Drizzle, tRPC, Stripe …)",
+      "area": "docs",
+      "priority": "P3",
+      "status": "out-of-scope",
+      "milestone": "later",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Production_Software_Engineering_Architecture_Blueprint_2026.md",
+          "section": "all"
+        }
+      ],
+      "why": "General SaaS reference kept for background; not part of a Minecraft toolkit.",
+      "acceptance": []
+    },
+    {
+      "id": "OOS-03",
+      "title": "Cross-game passthrough and um asset CLIs (fal, comfy, sprixen, voidless)",
+      "area": "docs",
+      "priority": "P3",
+      "status": "out-of-scope",
+      "milestone": "later",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md",
+          "section": "AI-Orchestrated Modding … Universal Modder"
+        }
+      ],
+      "why": "Provided by rehan-remade/universal-modder; our local ComfyUI path is H-04.",
+      "acceptance": []
+    },
+    {
+      "id": "DONE-06",
+      "title": "Interactive mod directory, link checking and verification policy",
+      "area": "docs",
+      "priority": "P2",
+      "status": "done",
+      "milestone": "0.3",
+      "effort": "M",
+      "sources": [
+        {
+          "doc": "dev_docs/OPENSOURCE.md",
+          "section": "verification policy / directory"
+        }
+      ],
+      "why": "From the OPENSOURCE V2–V4 drafts: 19 new verified entries and 4 categories, the verification policy, a searchable directory page (mods.json + JS + CSS) and a lychee link-check workflow.",
+      "acceptance": []
+    },
+    {
+      "id": "DONE-07",
+      "title": "Automated docs: generators, site, wiki, screenshots, weekly refresh",
+      "area": "ci",
+      "priority": "P1",
+      "status": "done",
+      "milestone": "0.3",
+      "effort": "L",
+      "sources": [
+        {
+          "doc": "dev_docs/DOCS_AUTOMATION.md",
+          "section": "all"
+        }
+      ],
+      "why": "`npm run docs:*`, docs/docs-refresh/link-check workflows, MkDocs site with directory, wiki sync, rendered screenshots.",
+      "acceptance": []
+    }
+  ]
+}

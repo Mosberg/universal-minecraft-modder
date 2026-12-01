@@ -1,0 +1,50 @@
+/* Interactive mod directory (docs site). Uses Material for MkDocs CSS variables, so light and dark modes both work. */
+.umm-dir-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin: 1rem 0 0.5rem;
+}
+.umm-dir-controls input[type="search"],
+.umm-dir-controls select {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.3rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.umm-dir-controls input[type="search"] { flex: 1 1 18rem; }
+.umm-dir-controls label { font-size: 0.75rem; cursor: pointer; }
+.umm-dir-count { font-size: 0.7rem; color: var(--md-default-fg-color--light); }
+.umm-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.8rem;
+}
+.umm-dir-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--md-code-bg-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.umm-dir-card header { font-weight: 700; font-size: 0.85rem; }
+.umm-dir-card p { margin: 0; font-size: 0.72rem; }
+.umm-dir-note, .umm-dir-study { color: var(--md-default-fg-color--light); }
+.umm-dir-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: auto; padding-top: 0.3rem; }
+.umm-dir-tag {
+  font-size: 0.62rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  white-space: nowrap;
+}
+.umm-dir-fabric { background: #dbd0b4; color: #222; border-color: transparent; }
+.umm-dir-neoforge { background: #e68c37; color: #111; border-color: transparent; }
+.umm-dir-forge { background: #6f8fc7; color: #111; border-color: transparent; }
+.umm-dir-quilt { background: #a07ad6; color: #111; border-color: transparent; }
+.umm-dir-empty { font-style: italic; }

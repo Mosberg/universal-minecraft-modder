@@ -18,7 +18,8 @@ node scripts/umm.mjs new demo --dest <tmp> # then ./gradlew build in <tmp>/demo 
   the MCP server only wrap it. Add tests to `test/engine.test.mjs`.
 - The template in `templates/multi-loader` must keep building. Verify version changes with
   `umm versions` and a real Gradle build, and never guess version numbers.
-- `dev_docs/OPENSOURCE.md` is generated. Edit `data/catalog.json`, then run `npm run catalog:refresh`.
+- `dev_docs/OPENSOURCE.md`, `TODO.md`, `MISSING.md` and every `<!-- AUTO:… -->` block are generated. Edit `data/*.json`
+  (catalog, backlog, versions, docs registry), then run `npm run docs:update`. `npm run docs:check` must pass.
 - Keep the versions in `package.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
   identical, and record changes in `CHANGELOG.md`.
 - Skills: `skills/<name>/SKILL.md`, with a frontmatter `name` equal to the folder name.

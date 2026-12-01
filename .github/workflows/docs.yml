@@ -1,0 +1,101 @@
+name: Docs
+
+# Checks generated docs on every PR; on main, renders screenshots, builds the MkDocs site,
+# deploys GitHub Pages and syncs the GitHub wiki. See dev_docs/DOCS_AUTOMATION.md.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Check & build site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Generated docs are up to date
+        run: npm run docs:check
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+      - run: pip install -r requirements-docs.txt
+      - name: Render Mod Studio screenshots
+        run: npm run docs:screenshots
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: Build site (strict)
+        run: npm run docs:site
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+      - name: Build wiki pages
+        run: npm run docs:wiki
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: .site/build
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: wiki
+          path: .site/wiki
+
+  deploy-pages:
+    name: Deploy GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  sync-wiki:
+    name: Sync GitHub wiki
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: wiki
+          path: wiki-src
+      - name: Push pages to <repo>.wiki.git
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          if ! git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${REPO}.wiki.git" wiki 2>/dev/null; then
+            echo "::notice::Wiki not initialised yet. Enable Wikis and create the first page once (see dev_docs/DOCS_AUTOMATION.md)."
+            exit 0
+          fi
+          find wiki -maxdepth 1 -name '*.md' -delete
+          cp wiki-src/*.md wiki/
+          cd wiki
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Wiki already up to date"; exit 0; }
+          git commit -m "docs: sync wiki from ${GITHUB_SHA::7}"
+          git push

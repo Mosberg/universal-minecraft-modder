@@ -12,6 +12,11 @@
       "emoji": "🧰"
     },
     {
+      "id": "mappings",
+      "title": "Mappings, Decompilers & Remapping",
+      "emoji": "🔬"
+    },
+    {
       "id": "templates",
       "title": "Templates, Docs & Learning",
       "emoji": "📘"
@@ -25,6 +30,11 @@
       "id": "performance",
       "title": "Performance",
       "emoji": "⚡"
+    },
+    {
+      "id": "rendering",
+      "title": "Rendering & Graphics",
+      "emoji": "🎨"
     },
     {
       "id": "technology",
@@ -49,7 +59,7 @@
     {
       "id": "qol",
       "title": "Building, UI & QoL",
-      "emoji": "🎨"
+      "emoji": "🧱"
     },
     {
       "id": "creatures",
@@ -62,9 +72,19 @@
       "emoji": "🌐"
     },
     {
+      "id": "launchers",
+      "title": "Launchers",
+      "emoji": "🚀"
+    },
+    {
       "id": "assets",
       "title": "Assets, Scripting & Publishing",
       "emoji": "📦"
+    },
+    {
+      "id": "animation",
+      "title": "Asset & Animation Frameworks",
+      "emoji": "🎭"
     },
     {
       "id": "collections",
@@ -423,7 +443,7 @@
     {
       "id": "parchment",
       "name": "Parchment",
-      "category": "build",
+      "category": "mappings",
       "repo": "github:ParchmentMC/Parchment",
       "summary": "Parameter names and Javadoc layered on Mojang mappings for obfuscated versions (≤ 1.21.11).",
       "statusOverride": "maintenance",
@@ -439,7 +459,7 @@
     {
       "id": "yarn",
       "name": "Yarn",
-      "category": "build",
+      "category": "mappings",
       "repo": "github:FabricMC/yarn",
       "summary": "Fabric's community mappings for obfuscated versions.",
       "statusOverride": "superseded",
@@ -576,7 +596,7 @@
         "Blaze3D integration"
       ],
       "meta": {
-        "stars": 5873,
+        "stars": 5874,
         "lastPush": "2026-11-28T21:19:29Z",
         "archived": false,
         "license": "custom",
@@ -907,7 +927,7 @@
         "density functions"
       ],
       "meta": {
-        "stars": 188,
+        "stars": 189,
         "lastPush": "2025-02-07T19:22:01Z",
         "archived": false,
         "license": "custom",
@@ -1332,7 +1352,7 @@
       "repo": "github:LibreSprite/LibreSprite",
       "summary": "Open-source pixel art and animated sprite editor (GPLv2 Aseprite fork).",
       "meta": {
-        "stars": 8904,
+        "stars": 8905,
         "lastPush": "2026-11-21T13:50:46Z",
         "archived": false,
         "license": "GPL-2.0",
@@ -1408,7 +1428,8 @@
       "name": "FabricMC on GitLab",
       "category": "collections",
       "url": "https://gitlab.com/fabricmc",
-      "summary": "Mirrors of Fabric projects; development happens on GitHub."
+      "summary": "Mirrors of Fabric projects; primary development happens on GitHub.",
+      "mirror": true
     },
     {
       "id": "gitlab-search-minecraft",
@@ -1461,6 +1482,335 @@
         "license": "LGPL-3.0",
         "description": "google maps for block game"
       }
+    },
+    {
+      "id": "fabric-installer",
+      "name": "Fabric Installer",
+      "category": "frameworks",
+      "repo": "github:FabricMC/fabric-installer",
+      "summary": "Installs Fabric Loader into the vanilla launcher or a server.",
+      "loaders": [
+        "fabric"
+      ],
+      "meta": {
+        "stars": 113,
+        "lastPush": "2026-10-17T11:44:10Z",
+        "archived": false,
+        "license": "Apache-2.0",
+        "description": "An Installer for Fabric. For the vanilla launcher"
+      }
+    },
+    {
+      "id": "neoform",
+      "name": "NeoForm",
+      "category": "build",
+      "repo": "github:neoforged/NeoForm",
+      "summary": "Patches and configuration that produce recompilable Minecraft sources for NeoForge tooling (used by ModDevGradle).",
+      "loaders": [
+        "neoforge"
+      ],
+      "studyFor": [
+        "decompile/recompile pipeline"
+      ],
+      "note": "No SPDX license detected; check the repo before reusing code.",
+      "meta": {
+        "stars": 54,
+        "lastPush": "2026-11-27T13:22:06Z",
+        "archived": false,
+        "description": "Patches and configuration for recompilable Minecraft sources"
+      }
+    },
+    {
+      "id": "tiny-remapper",
+      "name": "Tiny Remapper",
+      "category": "mappings",
+      "repo": "github:FabricMC/tiny-remapper",
+      "summary": "Fast JAR remapper behind Loom's remapping (obfuscated versions).",
+      "loaders": [
+        "fabric"
+      ],
+      "studyFor": [
+        "bytecode remapping"
+      ],
+      "meta": {
+        "stars": 160,
+        "lastPush": "2026-10-10T15:40:36Z",
+        "archived": false,
+        "license": "LGPL-3.0",
+        "description": "Tiny JAR remapping tool."
+      }
+    },
+    {
+      "id": "enigma",
+      "name": "Enigma",
+      "category": "mappings",
+      "repo": "github:FabricMC/Enigma",
+      "summary": "Deobfuscation and mapping editor used to author Yarn.",
+      "studyFor": [
+        "mapping tooling"
+      ],
+      "meta": {
+        "stars": 550,
+        "lastPush": "2026-02-03T12:49:55Z",
+        "archived": false,
+        "license": "LGPL-3.0",
+        "description": "This is a fork of cuchaz's Enigma, a deobfuscation/remapping tool for Java software."
+      }
+    },
+    {
+      "id": "stitch",
+      "name": "Stitch",
+      "category": "mappings",
+      "repo": "github:FabricMC/stitch",
+      "summary": "Tools for Tiny-format mappings.",
+      "note": "Archived; history only.",
+      "meta": {
+        "stars": 25,
+        "lastPush": "2023-06-20T20:47:29Z",
+        "archived": true,
+        "license": "Apache-2.0",
+        "description": "Stitch is a set of tools for working with and updating Tiny-format mappings. Potentially a future replacement for Weave."
+      }
+    },
+    {
+      "id": "quilt-mappings",
+      "name": "Quilt Mappings",
+      "category": "mappings",
+      "repo": "github:QuiltMC/quilt-mappings",
+      "summary": "Quilt's community mappings for obfuscated versions.",
+      "loaders": [
+        "quilt"
+      ],
+      "supersededBy": "Mojang names on 26.1+ (unobfuscated)",
+      "meta": {
+        "stars": 97,
+        "lastPush": "2025-12-12T16:08:09Z",
+        "archived": false,
+        "license": "CC0-1.0",
+        "description": "Quilt's Mappings for Minecraft"
+      }
+    },
+    {
+      "id": "mcpconfig",
+      "name": "MCPConfig",
+      "category": "mappings",
+      "repo": "github:MinecraftForge/MCPConfig",
+      "summary": "Forge's decompile/SRG configuration for Minecraft.",
+      "loaders": [
+        "forge"
+      ],
+      "note": "Custom license; check before reuse.",
+      "meta": {
+        "stars": 248,
+        "lastPush": "2026-09-19T06:00:34Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Public facing repo for MCP SRG mappings."
+      }
+    },
+    {
+      "id": "specialsource",
+      "name": "SpecialSource",
+      "category": "mappings",
+      "repo": "github:md-5/SpecialSource",
+      "summary": "Generator and renamer of jar obfuscation mappings (Spigot/Bukkit tooling).",
+      "note": "Custom license; check before reuse.",
+      "meta": {
+        "stars": 250,
+        "lastPush": "2026-12-01T11:08:56Z",
+        "archived": false,
+        "license": "custom",
+        "description": "Automatic generator and renamer of jar obfuscation mappings."
+      }
+    },
+    {
+      "id": "vineflower",
+      "name": "Vineflower",
+      "category": "mappings",
+      "repo": "github:Vineflower/vineflower",
+      "summary": "Modern Java decompiler (Fernflower fork) used by Loom and others; best output quality for reading vanilla code.",
+      "recommended": true,
+      "studyFor": [
+        "reading decompiled vanilla code"
+      ],
+      "meta": {
+        "stars": 2499,
+        "lastPush": "2026-11-30T00:22:39Z",
+        "archived": false,
+        "license": "Apache-2.0",
+        "description": "Modern Java decompiler aiming to be as accurate as possible, with an emphasis on output quality. Fork of the Fernflower decompiler."
+      }
+    },
+    {
+      "id": "forgeflower",
+      "name": "ForgeFlower",
+      "category": "mappings",
+      "repo": "github:MinecraftForge/ForgeFlower",
+      "summary": "Forge's FernFlower modifications.",
+      "loaders": [
+        "forge"
+      ],
+      "meta": {
+        "stars": 109,
+        "lastPush": "2026-06-01T22:37:45Z",
+        "archived": false,
+        "license": "Apache-2.0",
+        "description": "Forge's modifications to FernFlower. Fixing various bugs/inconsistencies. Main Repo: https://github.com/MinecraftForge/FernFlower"
+      }
+    },
+    {
+      "id": "iris",
+      "name": "Iris Shaders",
+      "category": "rendering",
+      "repo": "github:IrisShaders/Iris",
+      "summary": "Modern shader mod compatible with OptiFine shader packs; works with Sodium.",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "shader pipeline integration",
+        "rendering compatibility"
+      ],
+      "meta": {
+        "stars": 3910,
+        "lastPush": "2026-11-25T17:47:20Z",
+        "archived": false,
+        "license": "LGPL-3.0",
+        "description": "A modern shaders mod for Minecraft compatible with existing OptiFine shader packs"
+      }
+    },
+    {
+      "id": "indium",
+      "name": "Indium",
+      "category": "rendering",
+      "repo": "github:comp500/Indium",
+      "summary": "Sodium addon implementing the Fabric Rendering API.",
+      "loaders": [
+        "fabric"
+      ],
+      "supersededBy": "Sodium 0.6+, which implements the Fabric Rendering API itself",
+      "meta": {
+        "stars": 369,
+        "lastPush": "2025-02-25T22:48:48Z",
+        "archived": false,
+        "license": "Apache-2.0",
+        "description": "Sodium addon providing support for the Fabric Rendering API, based on Indigo"
+      }
+    },
+    {
+      "id": "continuity",
+      "name": "Continuity",
+      "category": "rendering",
+      "repo": "github:PepperCode1/Continuity",
+      "summary": "Efficient connected textures (OptiFine CTM format).",
+      "loaders": [
+        "fabric"
+      ],
+      "studyFor": [
+        "baked model wrapping",
+        "connected textures"
+      ],
+      "meta": {
+        "stars": 350,
+        "lastPush": "2026-09-16T03:16:16Z",
+        "archived": false,
+        "license": "LGPL-3.0",
+        "description": "A Minecraft mod that allows for efficient connected textures"
+      }
+    },
+    {
+      "id": "prism-launcher",
+      "name": "Prism Launcher",
+      "category": "launchers",
+      "repo": "github:PrismLauncher/PrismLauncher",
+      "summary": "Instance-based launcher (MultiMC fork) with Fabric, NeoForge, Forge, Quilt and Modrinth support; ideal for testing mod jars.",
+      "loaders": [
+        "fabric",
+        "neoforge",
+        "forge",
+        "quilt"
+      ],
+      "recommended": true,
+      "meta": {
+        "stars": 11265,
+        "lastPush": "2026-12-01T14:59:58Z",
+        "archived": false,
+        "license": "GPL-3.0",
+        "description": "A custom launcher for Minecraft that allows you to easily manage multiple installations of Minecraft at once (Fork of MultiMC)"
+      }
+    },
+    {
+      "id": "multimc",
+      "name": "MultiMC",
+      "category": "launchers",
+      "repo": "github:MultiMC/Launcher",
+      "summary": "The original instance-based launcher.",
+      "note": "Custom license; Prism Launcher is the actively extended fork.",
+      "meta": {
+        "stars": 4705,
+        "lastPush": "2026-11-30T14:26:20Z",
+        "archived": false,
+        "license": "custom",
+        "description": "A custom launcher for Minecraft that allows you to easily manage multiple installations of Minecraft at once"
+      }
+    },
+    {
+      "id": "geckolib",
+      "name": "GeckoLib",
+      "category": "animation",
+      "repo": "github:bernie-g/geckolib",
+      "summary": "Keyframe animation engine for entities, blocks, items and armor, exported from Blockbench; all major loaders.",
+      "loaders": [
+        "fabric",
+        "neoforge",
+        "forge"
+      ],
+      "recommended": true,
+      "studyFor": [
+        "entity animation",
+        "Blockbench model pipeline"
+      ],
+      "meta": {
+        "stars": 852,
+        "lastPush": "2026-11-30T21:52:10Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "GeckoLib is an animation engine for Minecraft mods, with support for complex 3D keyframe-based animations, numerous easings, concurrent animation support, sound and particle keyframes, event keyframes, math-based animations, and more. Available for all major modloaders."
+      }
+    },
+    {
+      "id": "azurelib",
+      "name": "AzureLib",
+      "category": "animation",
+      "repo": "github:AzureDoom/AzureLib",
+      "summary": "Animation library using Bedrock-format models (GeckoLib alternative).",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "meta": {
+        "stars": 49,
+        "lastPush": "2026-11-29T00:23:49Z",
+        "archived": false,
+        "license": "MIT",
+        "description": "Java Minecraft mod using Bedrock models to create custom models and animations for items, blocks, entities"
+      }
+    },
+    {
+      "id": "gitlab-search-modrinth",
+      "name": "GitLab search: modrinth",
+      "category": "collections",
+      "url": "https://gitlab.com/explore/projects?search=modrinth&sort=latest_activity_desc",
+      "summary": "Modrinth-related GitLab projects."
+    },
+    {
+      "id": "github-org-fabricmc",
+      "name": "FabricMC on GitHub",
+      "category": "collections",
+      "url": "https://github.com/FabricMC",
+      "summary": "Fabric's organisation: API, Loader, Loom, Installer, Yarn, Tiny Remapper, Enigma."
     }
   ],
   "excluded": [
@@ -1471,7 +1821,11 @@
     {
       "name": "Blue Skies",
       "reason": "Not open source; no public source repository."
+    },
+    {
+      "name": "Tectonic (Stardust-Labs-MC path)",
+      "reason": "That path does not exist; Tectonic lives at Apollounknowndev/tectonic (listed)."
     }
   ],
-  "refreshedAt": "2026-12-01T14:25:01.112Z"
+  "refreshedAt": "2026-12-01T15:10:10.877Z"
 }

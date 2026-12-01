@@ -169,6 +169,7 @@ button.link {
 button.link:hover { text-decoration: underline; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; }
+.grid > .btn { min-width: 0; overflow: hidden; text-overflow: ellipsis; display: block; text-align: center; }
 .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .row.between { justify-content: space-between; }
 .stack > * + * { margin-top: 8px; }

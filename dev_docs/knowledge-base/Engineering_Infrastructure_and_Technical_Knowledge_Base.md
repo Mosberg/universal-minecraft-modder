@@ -1,12 +1,14 @@
 # Engineering Infrastructure and Technical Knowledge Base for Universal Minecraft Mod Development
 
-> **Status, verified 2026-12-01.** Current stable toolchain for Minecraft **26.3**, the latest release; 26.4 is in
-> pre-release: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6 (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1,
-> Fabric API 0.167.0+26.3, NeoForge 26.3.0.118 with ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41.
-> Versions in the text below are minimums or were correct when it was researched. For live values, run
-> `node scripts/umm.mjs versions --mc 26.3` or use Mod Studio's **Versions** tab. "`um`" commands refer to the
-> separate [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) CLI. This
-> repository's equivalents are `umm validate` (including the secret scan), `umm versions` and `umm new`.
+<!-- AUTO:status (generated from data/versions.json by npm run docs:update) -->
+> [!NOTE]
+> **Status, verified 2026-12-01.** Latest Minecraft release: **26.3** (2026-09-15); latest
+> snapshot: 26.4-pre-2. Current toolchain: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6
+> (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1, Fabric API 0.168.0+26.3, NeoForge 26.3.0.118 with
+> ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41. Versions in the text below are minimums or
+> were correct when researched; for live values run `node scripts/umm.mjs versions --mc 26.3`.
+> "`um`" commands refer to the separate [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) CLI; this repository's equivalents are `umm validate`, `umm versions` and `umm new`.
+<!-- /AUTO:status -->
 
 ## Executive Architectural Strategy
 
@@ -53,7 +55,7 @@ Components designated as **Required** constitute the non-negotiable core infrast
 
 15. **Implementation priority**: Priority 1 (Critical).
 
-#### 2. Gradle Build Tool & Wrapper
+### 2. Gradle Build Tool & Wrapper
 
 1. **Name**: Gradle Build Tool (`gradlew`)
 2. **Category**: Build Automation System
@@ -78,7 +80,7 @@ Components designated as **Required** constitute the non-negotiable core infrast
 
 15. **Implementation priority**: Priority 1 (Critical).
 
-#### 3. NeoForge ModDevGradle
+### 3. NeoForge ModDevGradle
 
 1. **Name**: ModDevGradle (`net.neoforged.moddev`)
 2. **Category**: Gradle Build Plugin
@@ -113,7 +115,7 @@ Components designated as **Required** constitute the non-negotiable core infrast
 
 15. **Implementation priority**: Priority 1 (Critical).
 
-#### 4. Fabric Loom
+### 4. Fabric Loom
 
 1. **Name**: Fabric Loom (`fabric-loom`)
 2. **Category**: Gradle Build Plugin
@@ -145,7 +147,7 @@ Components designated as **Required** constitute the non-negotiable core infrast
 
 15. **Implementation priority**: Priority 1 (Critical).
 
-#### 5. Git Version Control System
+### 5. Git Version Control System
 
 1. **Name**: Git
 2. **Category**: Version Control Tool
@@ -197,7 +199,7 @@ Components designated as **Recommended** significantly enhance developer product
 14. **Usage example**: Open root `build.gradle.kts` as project directory; auto-import Gradle workspace.
 15. **Implementation priority**: Priority 2 (High).
 
-#### 2. Minecraft Development Plugin for IntelliJ
+### 2. Minecraft Development Plugin for IntelliJ
 
 1. **Name**: Minecraft Development Plugin
 2. **Category**: IDE Extension
@@ -217,7 +219,7 @@ Components designated as **Recommended** significantly enhance developer product
 14. **Usage example**: Right-click package -> `New -> Mixin` auto-creates target shadow methods.
 15. **Implementation priority**: Priority 2 (High).
 
-#### 3. Architectury Plugin & API
+### 3. Architectury Plugin & API
 
 1. **Name**: Architectury Framework (Plugin & API)
 2. **Category**: Framework / Build Tool / Library
@@ -245,7 +247,7 @@ Components designated as **Recommended** significantly enhance developer product
 
 15. **Implementation priority**: Priority 2 (High).
 
-#### 4. Stonecutter Preprocessor
+### 4. Stonecutter Preprocessor
 
 1. **Name**: Stonecutter
 2. **Category**: Source Preprocessor / Build Automation Tool
@@ -274,7 +276,7 @@ Components designated as **Recommended** significantly enhance developer product
 
 15. **Implementation priority**: Priority 2 (High).
 
-#### 5. Parchment Mappings
+### 5. Parchment Mappings
 
 1. **Name**: Parchment Mappings
 2. **Category**: Mapping Data / Documentation
@@ -302,7 +304,7 @@ Components designated as **Recommended** significantly enhance developer product
 
 15. **Implementation priority**: Priority 2 (High).
 
-#### 6. YetAnotherConfigLib (YACL)
+### 6. YetAnotherConfigLib (YACL)
 
 1. **Name**: YetAnotherConfigLib (YACL)
 2. **Category**: GUI & Configuration Library
@@ -329,7 +331,7 @@ Components designated as **Recommended** significantly enhance developer product
 
 15. **Implementation priority**: Priority 2 (High).
 
-#### 7. Mod Publish Plugin (`me.modmuss50.mod-publish-plugin`)
+### 7. Mod Publish Plugin (`me.modmuss50.mod-publish-plugin`)
 
 1. **Name**: Mod Publish Plugin
 2. **Category**: Deployment / CI/CD Automation Plugin
@@ -361,7 +363,7 @@ Components designated as **Recommended** significantly enhance developer product
 
 15. **Implementation priority**: Priority 2 (High).
 
-#### 8. MixinExtras
+### 8. MixinExtras
 
 1. **Name**: MixinExtras
 2. **Category**: Bytecode Manipulation Utility
@@ -416,7 +418,7 @@ Components designated as **Optional** provide auxiliary capabilities, including 
 14. **Usage example**: `/spark profiler --timeout 30` generates a detailed performance flame graph link.
 15. **Implementation priority**: Priority 3 (Enhancement).
 
-#### 2. EMI / JEI / REI (Recipe Viewer Integrations)
+### 2. EMI / JEI / REI (Recipe Viewer Integrations)
 
 1. **Name**: EMI (Explicit Item Integration) / JEI / REI
 2. **Category**: Quality-of-Life / API Integration
@@ -447,7 +449,7 @@ Components designated as **Optional** provide auxiliary capabilities, including 
 
 15. **Implementation priority**: Priority 3 (Enhancement).
 
-#### 3. Blockbench 3D Asset Pipeline
+### 3. Blockbench 3D Asset Pipeline
 
 1. **Name**: Blockbench
 2. **Category**: Asset Pipeline / Content Creation Tool
@@ -467,7 +469,7 @@ Components designated as **Optional** provide auxiliary capabilities, including 
 14. **Usage example**: Create model -> `File -> Export -> Export Minecraft Block/Item Model`.
 15. **Implementation priority**: Priority 3 (Enhancement).
 
-#### 4. Spotless Code Formatter Plugin
+### 4. Spotless Code Formatter Plugin
 
 1. **Name**: Spotless Gradle Plugin
 2. **Category**: Code Formatting / Validation Tool
@@ -495,7 +497,7 @@ Components designated as **Optional** provide auxiliary capabilities, including 
 
 15. **Implementation priority**: Priority 3 (Enhancement).
 
-#### 5. DevLogin Authentication Utility
+### 5. DevLogin Authentication Utility
 
 1. **Name**: DevLogin
 2. **Category**: Development Utility / Auth Service

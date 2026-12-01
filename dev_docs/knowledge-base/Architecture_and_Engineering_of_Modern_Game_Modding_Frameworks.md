@@ -1,12 +1,14 @@
 # Architecture and Engineering of Modern Game Modding Frameworks: Runtime Hooking, Binary Instrumentation, and Asset Pipeline Integration
 
-> **Status, verified 2026-12-01.** Current stable toolchain for Minecraft **26.3**, the latest release; 26.4 is in
-> pre-release: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6 (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1,
-> Fabric API 0.167.0+26.3, NeoForge 26.3.0.118 with ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41.
-> Versions in the text below are minimums or were correct when it was researched. For live values, run
-> `node scripts/umm.mjs versions --mc 26.3` or use Mod Studio's **Versions** tab. "`um`" commands refer to the
-> separate [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) CLI. This
-> repository's equivalents are `umm validate` (including the secret scan), `umm versions` and `umm new`.
+<!-- AUTO:status (generated from data/versions.json by npm run docs:update) -->
+> [!NOTE]
+> **Status, verified 2026-12-01.** Latest Minecraft release: **26.3** (2026-09-15); latest
+> snapshot: 26.4-pre-2. Current toolchain: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6
+> (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1, Fabric API 0.168.0+26.3, NeoForge 26.3.0.118 with
+> ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41. Versions in the text below are minimums or
+> were correct when researched; for live values run `node scripts/umm.mjs versions --mc 26.3`.
+> This article is background reading; the Minecraft-specific guidance in `skills/` takes precedence.
+<!-- /AUTO:status -->
 
 ## 1. Low-Level Native Binary Instrumentation and Runtime Hooking Systems
 
@@ -313,7 +315,7 @@ Modifying Unreal Engine titles requires competence in modern C++, Lua scripting,
 
 This guide walks through deploying UE4SS via native DLL proxying, writing a Lua mod that intercepts engine events, and overriding character meshes using cooked Pak archives [cite: 5, 6, 9, 16].
 
-#### 1. Directory Setup for Native Proxy Loading
+### 1. Directory Setup for Native Proxy Loading
 
 Place UE4SS binaries into the executable binary path alongside a native proxy DLL [cite: 5, 6, 9]:
 
@@ -321,7 +323,7 @@ Place UE4SS binaries into the executable binary path alongside a native proxy DL
 * `[GameName]/Binaries/Win64/ue4ss/UE4SS.dll` [cite: 6]
 * `[GameName]/Binaries/Win64/ue4ss/mods/` [cite: 6]
 
-#### 2. Writing a UE4SS Lua Mod Script (`main.lua`)
+### 2. Writing a UE4SS Lua Mod Script (`main.lua`)
 
 Create a new directory in `ue4ss/mods/EnhancementMod/scripts/main.lua` [cite: 6, 17]:
 
@@ -341,7 +343,7 @@ RegisterHook("/Script/Engine.PlayerController:ClientRestart", function(self, new
 end)
 ```
 
-#### 3. Creating and Packaging Asset Pak Overrides
+### 3. Creating and Packaging Asset Pak Overrides
 
 To replace an internal texture or mesh asset:
 
@@ -417,7 +419,7 @@ Developing Fabric mods requires proficiency in Java SE (Java 17/21 standards), t
 
 This guide demonstrates constructing a Fabric mod that registers a non-cubic block with custom collision geometry (`VoxelShape`) and applies a Mixin hook to title screen initialization [cite: 20, 21, 22].
 
-#### 1. Custom Block and Registration Entrypoint (`ExampleMod.java`)
+### 1. Custom Block and Registration Entrypoint (`ExampleMod.java`)
 
 ```java
 package com.architect.tutorial;
@@ -472,7 +474,7 @@ public class ExampleMod implements ModInitializer {
 }
 ```
 
-#### 2. SpongePowered Mixin Implementation (`TitleScreenMixin.java`)
+### 2. SpongePowered Mixin Implementation (`TitleScreenMixin.java`)
 
 ```java
 package com.architect.tutorial.mixin;
@@ -492,7 +494,7 @@ public class TitleScreenMixin {
 }
 ```
 
-#### 3. Asset Resource Packaging Structure
+### 3. Asset Resource Packaging Structure
 
 Asset definitions must be placed in resource directories matching internal identifiers [cite: 22]:
 
@@ -567,7 +569,7 @@ Working with Creation Engine databases requires understanding relational data st
 
 This guide details configuring xEdit switches inside Mod Organizer 2, cleaning master files, resolving record conflicts, compacting FormIDs, and creating ModGroups for conflict suppression [cite: 23, 25, 26].
 
-#### 1. Configuring xEdit Executable Flags in Mod Organizer 2
+### 1. Configuring xEdit Executable Flags in Mod Organizer 2
 
 Configure xEdit shortcuts inside MO2 with specific command switches to enable targeted workflows [cite: 25]:
 
@@ -575,7 +577,7 @@ Configure xEdit shortcuts inside MO2 with specific command switches to enable ta
 * Automated Master Cleaner: `SSEEdit.exe -sse -iknowwhatimdoing -quickautoclean` [cite: 25]
 * ESL Flag Inspector: `SSEEdit.exe -sse -pseudoesl -iknowwhatimdoing` [cite: 25]
 
-#### 2. Cleaning Master Files (`-quickautoclean`)
+### 2. Cleaning Master Files (`-quickautoclean`)
 
 Launch the Automated Master Cleaner in MO2, selecting a single target master (e.g., `Update.esm` or `Dawnguard.esm`) [cite: 25].
 
@@ -584,7 +586,7 @@ Launch the Automated Master Cleaner in MO2, selecting a single target master (e.
 3. Locates **Deleted References** and converts them to "Undeleted and Disabled" states, re-positioning objects below terrain grids (`Z = -30000`) to prevent CTDs [cite: 26].
 4. Saves cleaned master outputs cleanly back to disk [cite: 25].
 
-#### 3. Manual Override Patching and ESL Compacting
+### 3. Manual Override Patching and ESL Compacting
 
 1. Open `SSEEdit.exe` via MO2, selecting target plugins (e.g., `WeaponMod.esp` and `ArmorMod.esp`) [cite: 25].
 2. Locate target record: `[WEAP:0001399E]` (Iron Broadsword) [cite: 23].
@@ -594,7 +596,7 @@ Launch the Automated Master Cleaner in MO2, selecting a single target master (e.
 6. Select File Header -> Toggle **ESL** flag to TRUE [cite: 25].
 7. Save patch plugin. The module now consumes slot space `0xFE` without occupying a standard plugin index [cite: 25].
 
-#### 4. Custom ModGroup Definition File (`CustomPatches.modgroups`)
+### 4. Custom ModGroup Definition File (`CustomPatches.modgroups`)
 
 Create a `.modgroups` file in the xEdit installation directory to suppress expected record overrides during conflict passes [cite: 23]:
 

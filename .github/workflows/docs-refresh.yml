@@ -1,0 +1,43 @@
+name: Refresh docs data
+
+# Weekly: re-resolve Minecraft + toolchain versions (data/versions.json, template defaults),
+# re-verify the open-source catalog, regenerate every doc, and open a pull request.
+# CI on that PR builds the template with the new versions before anything merges.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Refresh versions, template defaults, catalog and docs
+        run: npm run docs:refresh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/docs-refresh
+          title: "chore: refresh versions, catalog and generated docs"
+          commit-message: "chore: refresh versions, catalog and generated docs"
+          labels: documentation
+          body: |
+            Automated weekly refresh (`npm run docs:refresh`):
+
+            - `data/versions.json`: latest Minecraft release/snapshot and toolchain
+            - `templates/multi-loader/gradle.properties`: template defaults bumped to the newest versions (the CI template job verifies the build)
+            - `data/catalog.json`: stars, last push, archived state and licenses re-verified
+            - regenerated docs: status banners, README tables, OPENSOURCE / TODO / MISSING / PLAN
+
+            Review any repository that turned **archived** or **stale** before merging.

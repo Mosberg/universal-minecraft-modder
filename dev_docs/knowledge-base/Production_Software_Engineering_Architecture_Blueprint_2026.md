@@ -1,8 +1,14 @@
 # Production Software Engineering Architecture Blueprint and Ecosystem Inventory (2026 Edition)
 
-> **Status, reviewed 2026-12-01.** A general-purpose production software reference (web, data and infrastructure). It is
-> **not** Minecraft-specific and is kept for background. Library versions are as researched; check the upstream
-> release notes before adopting any of them.
+<!-- AUTO:status (generated from data/versions.json by npm run docs:update) -->
+> [!NOTE]
+> **Status, verified 2026-12-01.** Latest Minecraft release: **26.3** (2026-09-15); latest
+> snapshot: 26.4-pre-2. Current toolchain: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6
+> (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1, Fabric API 0.168.0+26.3, NeoForge 26.3.0.118 with
+> ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41. Versions in the text below are minimums or
+> were correct when researched; for live values run `node scripts/umm.mjs versions --mc 26.3`.
+> This article is background reading; the Minecraft-specific guidance in `skills/` takes precedence.
+<!-- /AUTO:status -->
 
 Modern software engineering in 2026 is defined by unified full-stack ecosystems, end-to-end type safety, high-performance compiled toolchains, and edge-native deployments [cite: 1, 2]. The operational standard for scalable web applications and Software-as-a-Service (SaaS) platforms centers on a TypeScript-first paradigm across the application layer, backed by relational data stores equipped with vector processing capabilities [cite: 3, 4]. Compiled Rust-based development tooling has superseded traditional JavaScript-interpreted utility chains, drastically accelerating build and continuous integration cycles [cite: 5, 6, 7].
 

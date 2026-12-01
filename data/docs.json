@@ -1,0 +1,87 @@
+{
+  "$comment": "Registry of documentation pages. Drives the dev_docs index, the GitHub Pages navigation and the wiki sidebar. `npm run docs:check` fails if a Markdown file under dev_docs/ is not registered here.",
+  "site": {
+    "name": "Universal Minecraft Modder",
+    "description": "Minecraft Java modding toolkit: VS Code Mod Studio, agent plugin, CLI and MCP server for Fabric, NeoForge and Forge.",
+    "repo": "Mosberg/universal-minecraft-modder",
+    "branch": "main",
+    "url": "https://mosberg.github.io/universal-minecraft-modder/"
+  },
+  "sections": [
+    {
+      "title": "Start",
+      "pages": [
+        { "path": "README.md", "title": "Home", "wiki": "Home", "description": "Overview, install, commands, settings and CLI." },
+        { "path": "workflows/minecraft-mod-workflow.md", "title": "AI Mod Workflow", "wiki": "AI-Mod-Workflow", "description": "Recon → plan → implement → verify → publish loop." },
+        { "path": "CHANGELOG.md", "title": "Changelog", "wiki": "Changelog", "description": "Release notes." }
+      ]
+    },
+    {
+      "title": "Developer Docs",
+      "pages": [
+        { "path": "dev_docs/README.md", "title": "Developer Docs Hub", "wiki": "Developer-Docs", "description": "Index of everything in dev_docs." },
+        { "path": "dev_docs/ARCHITECTURE.md", "title": "Architecture", "wiki": "Architecture", "description": "How the engine, extension, CLI, MCP server and plugin fit together." },
+        { "path": "dev_docs/TESTING.md", "title": "Testing Guide", "wiki": "Testing", "description": "Toolkit tests, the cheapest-first mod testing ladder, automated playtesting." },
+        { "path": "dev_docs/COMPONENTS.md", "title": "Component Inventory", "wiki": "Components", "description": "Required, recommended and optional components with the 2026 stack." },
+        { "path": "dev_docs/OPENSOURCE.md", "title": "Open-Source Catalog", "wiki": "Open-Source-Catalog", "description": "Verified open-source mods, loaders and tools to learn from (generated)." },
+        { "path": "dev_docs/DOCS_AUTOMATION.md", "title": "Docs Automation", "wiki": "Docs-Automation", "description": "How the docs, site, wiki and screenshots are generated and kept current." }
+      ]
+    },
+    {
+      "title": "Planning",
+      "pages": [
+        { "path": "dev_docs/PLAN.md", "title": "Plan", "wiki": "Plan", "description": "Milestones, sequencing and acceptance criteria." },
+        { "path": "dev_docs/TODO.md", "title": "TODO", "wiki": "TODO", "description": "Actionable checklist by milestone (generated)." },
+        { "path": "dev_docs/MISSING.md", "title": "Gap Analysis", "wiki": "Missing", "description": "What the docs describe that is not implemented yet, by source (generated)." },
+        { "path": "dev_docs/ROADMAP.md", "title": "Roadmap", "wiki": "Roadmap", "description": "Shipped, next and non-goals." }
+      ]
+    },
+    {
+      "title": "Designs",
+      "pages": [
+        { "path": "dev_docs/BLUEPRINT.md", "title": "Smoke-Test Blueprint", "wiki": "Blueprint", "description": "Baritone + local VLM smoke tests, expandable to RL." },
+        { "path": "dev_docs/local-asset-generation/README.md", "title": "Local Asset Generation & QA", "wiki": "Local-Asset-Generation", "description": "Index of the local asset and QA pipeline series." },
+        { "path": "dev_docs/local-asset-generation/asset-generation-guide.md", "title": "Asset Generation Guide", "wiki": "Asset-Generation-Guide", "description": "Tool matrix, pipelines, port and GPU hygiene." },
+        { "path": "dev_docs/local-asset-generation/texture-qa-automation-pipeline.md", "title": "Texture QA Automation", "wiki": "Texture-QA-Automation", "description": "ComfyUI textures, FFmpeg clips, Blender and Blockbench previews." },
+        { "path": "dev_docs/local-asset-generation/texture-qa-pipeline.md", "title": "Texture QA Pipeline", "wiki": "Texture-QA-Pipeline", "description": "Frame capture, LibreSprite batch export, unified QA script." },
+        { "path": "dev_docs/local-asset-generation/automation-harness.md", "title": "Automation Harness", "wiki": "Automation-Harness", "description": "Log watchdog, smoke runner, Gymnasium environment." }
+      ]
+    },
+    {
+      "title": "Knowledge Base",
+      "pages": [
+        { "path": "dev_docs/knowledge-base/Mastering_Minecraft_Java_Modding_2026.md", "title": "Mastering Minecraft Java Modding (2026)", "wiki": "KB-Mastering-Minecraft-Modding", "description": "Eras, loaders, toolchains, architecture across loaders." },
+        { "path": "dev_docs/knowledge-base/Engineering_Infrastructure_and_Technical_Knowledge_Base.md", "title": "Engineering Infrastructure", "wiki": "KB-Engineering-Infrastructure", "description": "Toolchain inventory and topic deep dives (1.21-era samples)." },
+        { "path": "dev_docs/knowledge-base/Minecraft_Modding_Inventory_Stack_Architecture.md", "title": "Stack Inventory", "wiki": "KB-Stack-Inventory", "description": "Condensed stack inventory and 26.x pitfalls." },
+        { "path": "dev_docs/knowledge-base/Minecraft_26.3_Multi-Loader_Starter_Code_Blueprint.md", "title": "26.3 Starter Blueprint", "wiki": "KB-Starter-Blueprint", "description": "The blueprint the template follows." },
+        { "path": "dev_docs/knowledge-base/Blockbench_LibreSprite_Asset_Pipeline_Notes.md", "title": "Blockbench & LibreSprite Notes", "wiki": "KB-Asset-Pipeline-Notes", "description": "Model and texture layout, animated textures." },
+        { "path": "dev_docs/knowledge-base/Architecture_and_Engineering_of_Modern_Game_Modding_Frameworks.md", "title": "Game Modding Frameworks", "wiki": "KB-Game-Modding-Frameworks", "description": "Cross-game hooking and runtimes (background)." },
+        { "path": "dev_docs/knowledge-base/Production_Software_Engineering_Architecture_Blueprint_2026.md", "title": "Production Software Blueprint", "wiki": "KB-Production-Software", "description": "General web/SaaS stack (background)." }
+      ]
+    },
+    {
+      "title": "Study Artifacts",
+      "pages": [
+        { "path": "dev_docs/studio-artifacts/01_game_modding_flashcards.md", "title": "Game Modding Flashcards", "wiki": "Study-Flashcards", "description": "Flashcard topics." },
+        { "path": "dev_docs/studio-artifacts/02_software_engineering_quiz.md", "title": "Software Engineering Quiz", "wiki": "Study-Quiz", "description": "Quiz sections." },
+        { "path": "dev_docs/studio-artifacts/03_engineering_modern_game_modding_frameworks_guided_view.md", "title": "Frameworks Guided View", "wiki": "Study-Guided-View", "description": "Guided tour summary." },
+        { "path": "dev_docs/studio-artifacts/04_minecraft_modding_mindmap.md", "title": "Minecraft Modding Mindmap", "wiki": "Study-Modding-Mindmap", "description": "Mappings, class loading, bytecode, registries." },
+        { "path": "dev_docs/studio-artifacts/05_managed_runtime_hooking_workflow_slides.md", "title": "Managed Runtime Hooking Slides", "wiki": "Study-Runtime-Hooking", "description": "Slide outline." },
+        { "path": "dev_docs/studio-artifacts/06_game_modding_architecture_diagram_infographic.md", "title": "Architecture Infographic", "wiki": "Study-Infographic", "description": "Layered modding architecture." },
+        { "path": "dev_docs/studio-artifacts/07_minecraft_mindmap.md", "title": "Universal Minecraft Modder Mindmap", "wiki": "Study-UMM-Mindmap", "description": "Ecosystem view." }
+      ]
+    },
+    {
+      "title": "Project",
+      "pages": [
+        { "path": "CONTRIBUTING.md", "title": "Contributing", "wiki": "Contributing", "description": "Layout, scripts and conventions." },
+        { "path": "SECURITY.md", "title": "Security", "wiki": "Security", "description": "Reporting vulnerabilities." },
+        { "path": "PROFILE.md", "title": "VS Code Profile", "wiki": "VS-Code-Profile", "description": "Recommended extensions and settings." },
+        { "path": "templates/multi-loader/README.md", "title": "Template README", "wiki": "Template", "description": "What a scaffolded mod contains." }
+      ]
+    }
+  ],
+  "generatedSections": {
+    "skills": { "title": "Agent Skills", "glob": "skills/*/SKILL.md", "wikiPrefix": "Skill-" }
+  }
+}

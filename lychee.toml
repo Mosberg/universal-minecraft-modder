@@ -1,0 +1,22 @@
+# lychee link checker configuration (used by .github/workflows/link-check.yml).
+max_concurrency = 16
+max_retries = 3
+timeout = 30
+accept = ["200..=299", "403", "429"] # 403/429: sites that block bots or rate-limit CI (reddit, curseforge)
+include_fragments = false
+exclude_all_private = true
+
+exclude_path = ["node_modules", ".vscode-test", ".site", "dist"]
+
+exclude = [
+  # Local services referenced in QA docs
+  '^https?://(127\.0\.0\.1|localhost)',
+  # Published after the first Pages/wiki deployment; checked once live
+  '^https://mosberg\.github\.io/universal-minecraft-modder',
+  '^https://github\.com/Mosberg/universal-minecraft-modder/wiki',
+  # Badge images and edit/compare links are generated
+  '^https://img\.shields\.io',
+  '^https://github\.com/Mosberg/universal-minecraft-modder/compare/',
+  # Placeholder/example domains in docs
+  'example\.com',
+]

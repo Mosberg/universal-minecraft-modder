@@ -48,6 +48,10 @@ Requirements: Node.js 20+ (CI uses the current LTS). Building the template also 
   the `description` must say when to use the skill. `npm run lint:plugin` checks this.
 - **Catalog**: edit `data/catalog.json`, then run `npm run catalog:refresh`. List open-source projects
   only.
+- **Docs**: generated sections sit between `<!-- AUTO:… -->` markers. Edit the `data/*.json` sources, then run
+  `npm run docs:update`. Register new files in `data/docs.json`. See
+  [dev_docs/DOCS_AUTOMATION.md](dev_docs/DOCS_AUTOMATION.md).
+- **Backlog**: plan work in `data/backlog.json`. `TODO.md`, `MISSING.md` and `PLAN.md` follow automatically.
 - **Docs**: use sentence-case headings and one H1 per file, put a language on every code block, and
   date any version-specific claim.
 - **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`,

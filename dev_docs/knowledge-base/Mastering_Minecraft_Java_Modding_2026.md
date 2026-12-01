@@ -1,12 +1,14 @@
 # **Mastering Minecraft Java Edition Modding: Fabric, NeoForge, Forge, Gradle, and Universal Modder**
 
-> **Status, verified 2026-12-01.** Current stable toolchain for Minecraft **26.3**, the latest release; 26.4 is in
-> pre-release: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6 (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1,
-> Fabric API 0.167.0+26.3, NeoForge 26.3.0.118 with ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41.
-> Versions in the text below are minimums or were correct when it was researched. For live values, run
-> `node scripts/umm.mjs versions --mc 26.3` or use Mod Studio's **Versions** tab. "`um`" commands refer to the
-> separate [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) CLI. This
-> repository's equivalents are `umm validate` (including the secret scan), `umm versions` and `umm new`.
+<!-- AUTO:status (generated from data/versions.json by npm run docs:update) -->
+> [!NOTE]
+> **Status, verified 2026-12-01.** Latest Minecraft release: **26.3** (2026-09-15); latest
+> snapshot: 26.4-pre-2. Current toolchain: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6
+> (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1, Fabric API 0.168.0+26.3, NeoForge 26.3.0.118 with
+> ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41. Versions in the text below are minimums or
+> were correct when researched; for live values run `node scripts/umm.mjs versions --mc 26.3`.
+> "`um`" commands refer to the separate [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) CLI; this repository's equivalents are `umm validate`, `umm versions` and `umm new`.
+<!-- /AUTO:status -->
 
 Mastering Minecraft: Java Edition modding in late 2026 requires operating fluently across two distinct technical eras: the legacy obfuscated era (1.20.1 through 1.21.11) and the unobfuscated Game Drop era (26.1 through 26.3, with 26.4 in pre-release: 26.4-pre-2 shipped on November 27, 2026\)1. Beginning with 26.1, Mojang eliminated code obfuscation, mandated Java 25, restructured world save layouts and ItemStack initialization, and—by 26.2—introduced an optional Vulkan rendering backend that makes Blaze3D mandatory over raw OpenGL2. Across the mod loader landscape, NeoForge and Fabric drive active 1.21+ and 26.x development, while MinecraftForge maintains both a large 1.20.1 ecosystem and ongoing builds up through 26.32.  
 Modern mod engineering combines deterministic Gradle toolchains—unobfuscated vs. remapping Fabric Loom, NeoForge ModDevGradle (MDG) or NeoGradle, ForgeGradle 6/7, and multi-loader templates built on ServiceLoader or Architectury Loom plus Stonecutter—with emerging AI-orchestrated workflows led by rehan-remade/universal-modder11. That MIT-licensed Python CLI (um) and agent-skill framework coordinates specialized worker agents (mod-orchestrator, mod-game-worker, mod-offline-worker), generative asset pipelines (fal, local ComfyUI, Blender), synthetic verification oracles, and cross-game passthrough architectures verified on Minecraft 26.311.  
@@ -118,7 +120,7 @@ Finally, universal-modder imposes strict operational constraints. CONTRIBUTING.m
 * **Legacy 1.20.1 maintenance**: Use ForgeGradle 6 (Gradle 8, Java 17\) with mods.toml, SimpleChannel, and LazyOptional capabilities, or MDG legacyforge if standardizing Gradle 9 builds5.  
 * **AI-assisted development and complex ports**: Clone rehan-remade/universal-modder, install the um CLI, isolate offline analysis from live game runs via mod-offline-worker and mod-game-worker, validate mechanics against headless or synthetic oracles first, and run um publish check before releasing11.
 
-### **Citerede værker**
+### **Works cited**
 
 > 1. Minecraft Java Deobfuscation: The Game-Changing 2026 Update, [https\://www\.javacodegeeks.com/2026/02/minecraft-java-deobfuscation-the-game-changing-2026-update.html](https://www.javacodegeeks.com/2026/02/minecraft-java-deobfuscation-the-game-changing-2026-update.html)  
 > 2. Latest Minecraft Version 26.3: What Changes on Servers, [https\://1up-servers.com/en/blog/minecraft-version-numbers-explained/](https://1up-servers.com/en/blog/minecraft-version-numbers-explained/)  

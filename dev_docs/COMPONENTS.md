@@ -2,13 +2,14 @@
 
 Required, recommended and optional components for building Minecraft Java mods with this toolkit. Each entry covers purpose, installation, version requirements, alternatives and priority.
 
-> **Status, verified 2026-12-01.** Current stable toolchain for Minecraft **26.3**, the latest release; 26.4 is in
-> pre-release: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6 (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1,
-> Fabric API 0.167.0+26.3, NeoForge 26.3.0.118 with ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41.
-> Versions in the text below are minimums or were correct when it was researched. For live values, run
-> `node scripts/umm.mjs versions --mc 26.3` or use Mod Studio's **Versions** tab. "`um`" commands refer to the
-> separate [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) CLI. This
-> repository's equivalents are `umm validate` (including the secret scan), `umm versions` and `umm new`.
+<!-- AUTO:status (generated from data/versions.json by npm run docs:update) -->
+> [!NOTE]
+> **Status, verified 2026-12-01.** Latest Minecraft release: **26.3** (2026-09-15); latest
+> snapshot: 26.4-pre-2. Current toolchain: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6
+> (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1, Fabric API 0.168.0+26.3, NeoForge 26.3.0.118 with
+> ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41. Versions in the text below are minimums or
+> were correct when researched; for live values run `node scripts/umm.mjs versions --mc 26.3`.
+<!-- /AUTO:status -->
 
 ## Required
 
@@ -521,21 +522,23 @@ Required, recommended and optional components for building Minecraft Java mods w
 
 ---
 
-## Final Recommended Technology Stack (verified 2026-12-01)
+## Final Recommended Technology Stack
 
-| Layer | Choice | Current version |
+<!-- AUTO:stack (generated from data/versions.json) -->
+| Layer | Choice | Current (2026-12-01) |
 | --- | --- | --- |
-| Game and runtime | Minecraft Java **26.3**, with 1.20.1 or 1.21.x branches only when needed | JDK **25** (Temurin or Microsoft) |
-| Build | Gradle wrapper with the foojay toolchain resolver | Gradle **9.9.3** |
-| Fabric | `net.fabricmc.fabric-loom`, no mappings | Loom **1.19.6**, Loader **0.20.1**, API **0.167.0+26.3** |
+| Game and runtime | Minecraft Java **26.3**; 1.20.1/1.21.x branches only when needed | JDK **25** |
+| Build | Gradle wrapper + foojay toolchain resolver | Gradle **9.9.3** |
+| Fabric | `net.fabricmc.fabric-loom`, no mappings | Loom **1.19.6**, Loader **0.20.1**, API **0.168.0+26.3** |
 | NeoForge | ModDevGradle | NeoForge **26.3.0.118**, MDG **2.0.149** |
 | Forge (optional) | ForgeGradle 7 | Forge **66.1.9**, FG **7.0.41** |
-| Multi-loader layout | `common` + loaders + ServiceLoader (the MultiLoader-Template pattern, used by this repo's template) | n/a |
-| Multi-version | Stonecutter or Architectury Loom | n/a |
-| Bytecode | MixinExtras (bundled), access wideners and access transformers | n/a |
-| IDE | VS Code with this extension and the Java pack, or IntelliJ IDEA 2025.3+ with MCDev | n/a |
-| Verification | `umm validate`, datagen, GameTest, `runServer`/`runClient`, spark | n/a |
-| AI tooling | This repo's agent plugin (skills, agents, MCP). Optionally rehan-remade/universal-modder for cross-game work. | n/a |
-| Release | mod-publish-plugin or mc-publish to Modrinth, CurseForge and GitHub | n/a |
+| Multi-loader layout | `common` + loaders + ServiceLoader (MultiLoader-Template pattern; this repo's template) | - |
+| Multi-version | Stonecutter or Architectury Loom | - |
+| Bytecode | MixinExtras (bundled), access wideners / transformers | - |
+| IDE | VS Code + this extension + Java pack, or IntelliJ IDEA 2025.3+ with MCDev | - |
+| Verification | `umm validate`, datagen, GameTest, `runServer`/`runClient`, spark | - |
+| AI tooling | This repo's agent plugin (skills, agents, MCP) | - |
+| Release | mod-publish-plugin or mc-publish → Modrinth, CurseForge, GitHub | - |
+<!-- /AUTO:stack -->
 
 Run `node scripts/umm.mjs versions --mc 26.3` for the live values.
