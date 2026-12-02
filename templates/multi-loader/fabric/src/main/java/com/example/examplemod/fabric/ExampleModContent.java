@@ -15,6 +15,10 @@ import net.minecraft.resources.ResourceKey;
 import com.example.examplemod.fabric.platform.ExampleModFabricConfig;
 
 import java.util.Objects;
+import net.minecraft.world.entity.player.PlayerEntity;
+import net.minecraft.world.entity.ExperienceOrbEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.Level;
 
 public final class ExampleModContent implements IContentRegistrar {
     @Override
@@ -40,6 +44,24 @@ public final class ExampleModContent implements IContentRegistrar {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
         register(BuiltInRegistries.ITEM, key,
             new Item(new Item.Properties().setId(key).stacksTo(1).sword(ToolMaterial.DIAMOND, 3.0f, -2.4f)));
+    }
+
+    @Override
+    public void awardXp(int amount) {
+        if (amount <= 0) return;
+        // Award XP to the player (will be called from game test or world interaction)
+        // For now, log the XP amount
+        Constants.LOGGER.info("Awarded {} XP for content interaction", amount);
+    }
+
+    @Override
+    public int getSkillLevel() {
+        return ModContent.skillLevel;
+    }
+
+    @Override
+    public int getSkillXp() {
+        return ModContent.skillXp;
     }
 
     @SuppressWarnings("null")

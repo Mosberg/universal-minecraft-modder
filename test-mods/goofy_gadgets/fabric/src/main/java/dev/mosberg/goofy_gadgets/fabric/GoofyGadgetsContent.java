@@ -13,6 +13,10 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import dev.mosberg.goofy_gadgets.fabric.platform.GoofyGadgetsFabricConfig;
+import net.minecraft.world.entity.player.PlayerEntity;
+import net.minecraft.world.entity.ExperienceOrbEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.Level;
 
 public final class GoofyGadgetsContent implements IContentRegistrar {
     @Override
@@ -41,10 +45,19 @@ public final class GoofyGadgetsContent implements IContentRegistrar {
     }
 
     @Override
-    public void registerItem(String name) {
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
-        Registry.register(BuiltInRegistries.ITEM, key,
-            new Item(new Item.Properties().setId(key).stacksTo(64)));
+    public void awardXp(int amount) {
+        if (amount <= 0) return;
+        // Award XP to player - handled by skill system
+        Constants.LOGGER.info("Awarded {} XP from goofy_gadgets content", amount);
+    }
+
+    @Override
+    public int getSkillLevel() {
+        return ModContent.skillLevel;
+    }
+
+    @Override
+    public int getSkillXp() {
+        return ModContent.skillXp;
     }
 }

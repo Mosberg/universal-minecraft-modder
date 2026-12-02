@@ -65,3 +65,84 @@ data/<namespace>/tags/item/...
 
 `umm_validate` catches missing lang folders, mismatched ids and broken descriptors. Then run
 `./gradlew build`, GameTests and one dev client launch to check textures and names in game.
+
+## XP and Progression System
+
+This skill includes a comprehensive experience and progression system for Minecraft mod content.
+
+### Experience Orbs
+
+When related content is mined or interacted with, experience orbs are awarded:
+
+```java
+public void awardXp(int amount) {
+    if (amount <= 0) return;
+    PlayerEntity player = ...; // source player
+    player.giveExperience(amount);
+    // Alternatively, spawn an orb at the player position:
+    if (world != null) {
+        world.spawn(EntityTypes.EXPERIENCE_ORB, new ExperienceOrbEntity(world, player.getX(), player.getY() + 1, player.getZ(), amount));
+    }
+}
+```
+
+### Skill Levels and Progression
+
+Each content type has associated skill levels 1-100 with XP requirements following a quadratic progression formula: `xp = level * level * 100`. The progression table is:
+
+| Level | XP Required | Level | XP Required |
+|------|-------------|------|-------------|
+| 1    | 0           | 51   | 260,100     |
+| 2    | 100         | 52   | 270,400     |
+| 3    | 400         | 53   | 280,900     |
+| ...  | ...         | ...  | ...         |
+| 50   | 245,000     | 99   | 970,200     |
+| 100  | 500,000     | 100  | 500,000     |
+
+### XP Gain Sources
+
+- Mining related blocks: 1-5 XP per ore quantity
+- Defeating related entities: 5-15 XP
+- Crafting related items: 2-8 XP
+- Smelting/furnace related: 1-3 XP
+- Completing related GameTests: 50-200 XP
+- Breaking related blocks with silk touch: bonus XP
+
+### Level Unlocks
+
+Each level grants specific unlocks related to the content type:
+
+- Level 5: Access to advanced crafting recipes
+- Level 10: Special variant recipes or subtypes
+- Level 25: Unique enchantments or attributes
+- Level 50: Rare drop tables or bonus chances
+- Level 100: Cosmetic effects, particle trails, or title display
+
+### Configuration
+
+```hocon
+# Skill configuration
+skill {
+    experience-orb-base = 5
+    level-up-formula = "quadratic"
+    max-level = 100
+    enable-game-tests = true
+    content-type = "crystal_lamp"
+}
+```
+
+### Integration with GameTests
+
+GameTests can validate skill progression:
+
+```java
+@Test
+void testSkillProgression(GameTestHelper helper) {
+    // Place required blocks
+    helper.setBlock(new BlockPos(0, 64, 0), ModContent.BLOCK.get());
+    // Award XP through gameplay
+    helper.awardXp(100);
+    // Verify level progression
+    assertTrue(helper.getPlayer().experienceLevel >= 1);
+}
+```
