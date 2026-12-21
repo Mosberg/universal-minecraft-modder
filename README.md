@@ -15,7 +15,7 @@ share one engine:
 | **CLI and MCP server** | `node scripts/umm.mjs …` and `node scripts/mcp-server.mjs`, dependency-free Node 20+ |
 
 <!-- AUTO:verified -->
-The bundled multi-loader template targets **Minecraft 26.3** (verified 2026-12-01) with Gradle 9.9.3, Fabric Loom 1.19.6, Fabric API 0.168.0+26.3, NeoForge 26.3.0.118 with ModDevGradle 2.0.149, and Java 25. `umm new` resolves the newest versions live.
+The bundled multi-loader template targets **Minecraft 26.4.1** (verified 2026-12-21) with Gradle 9.9.4, Fabric Loom 1.20.2, Fabric API 0.170.0+26.4.1, NeoForge 26.4.1.4-beta with ModDevGradle 2.0.151, and Java 25. `umm new` resolves the newest versions live.
 <!-- /AUTO:verified -->
 
 **Contents:** [Agent plugin](#install-the-agent-plugin) · [VS Code extension](#vs-code-extension) ·

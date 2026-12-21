@@ -16,7 +16,7 @@
 ![Forge](https://img.shields.io/badge/Forge-Supported-6F8FC7?style=for-the-badge)
 ![Quilt](https://img.shields.io/badge/Quilt-Supported-8A2BE2?style=for-the-badge)
 
-![Verified](https://img.shields.io/badge/verified-2026--12--01-blue?style=flat-square)
+![Verified](https://img.shields.io/badge/verified-2026--12--21-blue?style=flat-square)
 ![Entries](https://img.shields.io/badge/entries-90%20active%20%2F%2098-success?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 ![Maintained](https://img.shields.io/badge/maintained-yes-brightgreen?style=flat-square)
@@ -31,7 +31,7 @@ tool developers and open-source contributors.
 A curated list of open-source Minecraft Java mods, loaders, build tools and resources to **learn from**.
 Each repository is checked against the GitHub and GitLab APIs for its stars, last push, archived state and license.
 
-Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod Studio, the `umm refs` CLI command and the
+Last verified: **2026-12-21**. The same data powers the **Explore** tab in Mod Studio, the `umm refs` CLI command and the
 `umm_references` MCP tool.
 
 > **Reading source is not a license to copy it.** Many mods are LGPL, GPL, MPL or custom/ARR. Learn the
@@ -84,27 +84,27 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 | [NeoForge](https://github.com/neoforged/NeoForge) ⭐ | Community continuation of Forge for 1.20.2+ and 26.x: dual event bus, DeferredRegister, data attachments, payload networking. | NeoForge | LGPL-2.1 | 2.2k | 🟢 active | ✅ Verified |
 | [Architectury API](https://github.com/architectury/architectury-api) ⭐ | Cross-loader API abstractions (events, networking, registries) for Fabric, Forge and NeoForge. | Fabric, NeoForge, Forge | LGPL-3.0 | 453 | 🟢 active | ✅ Verified |
 | [Minecraft Forge](https://github.com/MinecraftForge/MinecraftForge) | The original modding platform; still shipping builds for 1.20.1 through 26.3 and dominant in 1.20.1 modpacks. | Forge | custom | 7.9k | 🟢 active | ✅ Verified |
-| [Fabric Loader](https://github.com/FabricMC/fabric-loader) | Fabric's mostly version-independent mod loader (Knot class loader, entrypoints, bundled Mixin + MixinExtras). | Fabric | Apache-2.0 | 909 | 🟢 active | ✅ Verified |
-| [Sinytra Connector](https://github.com/Sinytra/Connector) | Compatibility layer that runs Fabric mods on NeoForge. | NeoForge | MIT | 769 | 🟢 active | ✅ Verified |
-| [Quilt Loader](https://github.com/QuiltMC/quilt-loader) | Fabric-compatible loader. Still maintained, but the Quilt ecosystem sees little new mod development on 1.21+/26.x. _Most mods target Fabric directly; Quilt runs most Fabric mods._ | Quilt | Apache-2.0 | 518 | 🟢 active | ✅ Verified |
-| [Fabric Language Kotlin](https://github.com/FabricMC/fabric-language-kotlin) | Kotlin language adapter and stdlib for Fabric mods. | Fabric | Apache-2.0 | 366 | 🟢 active | ✅ Verified |
-| [Kotlin for Forge](https://github.com/thedarkcolour/KotlinForForge) | Kotlin language provider for Forge and NeoForge. | NeoForge, Forge | LGPL-2.1 | 254 | 🟢 active | ✅ Verified |
+| [Fabric Loader](https://github.com/FabricMC/fabric-loader) | Fabric's mostly version-independent mod loader (Knot class loader, entrypoints, bundled Mixin + MixinExtras). | Fabric | Apache-2.0 | 916 | 🟢 active | ✅ Verified |
+| [Sinytra Connector](https://github.com/Sinytra/Connector) | Compatibility layer that runs Fabric mods on NeoForge. | NeoForge | MIT | 777 | 🟢 active | ✅ Verified |
+| [Quilt Loader](https://github.com/QuiltMC/quilt-loader) | Fabric-compatible loader. Still maintained, but the Quilt ecosystem sees little new mod development on 1.21+/26.x. _Most mods target Fabric directly; Quilt runs most Fabric mods._ | Quilt | Apache-2.0 | 517 | 🟢 active | ✅ Verified |
+| [Fabric Language Kotlin](https://github.com/FabricMC/fabric-language-kotlin) | Kotlin language adapter and stdlib for Fabric mods. | Fabric | Apache-2.0 | 371 | 🟢 active | ✅ Verified |
+| [Kotlin for Forge](https://github.com/thedarkcolour/KotlinForForge) | Kotlin language provider for Forge and NeoForge. | NeoForge, Forge | LGPL-2.1 | 255 | 🟢 active | ✅ Verified |
 | [Quilt Standard Libraries](https://github.com/QuiltMC/quilt-standard-libraries) | Quilt's API libraries. _No releases for recent Minecraft versions; prefer Fabric API._ | Quilt | Apache-2.0 | 149 | 🟠 stale | ✅ Verified |
-| [Fabric Installer](https://github.com/FabricMC/fabric-installer) | Installs Fabric Loader into the vanilla launcher or a server. | Fabric | Apache-2.0 | 113 | 🟢 active | ✅ Verified |
+| [Fabric Installer](https://github.com/FabricMC/fabric-installer) | Installs Fabric Loader into the vanilla launcher or a server. | Fabric | Apache-2.0 | 114 | 🟢 active | ✅ Verified |
 
 ## 🧰 Build Tooling, Mappings & Bytecode
 
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
 | [MixinExtras](https://github.com/LlamaLad7/MixinExtras) ⭐ | Composable injectors (@WrapOperation, @ModifyExpressionValue, @ModifyReturnValue, Expressions); bundled by Fabric Loader and NeoForge. | - | MIT | 455 | 🟢 active | ✅ Verified |
-| [Fabric Loom](https://github.com/FabricMC/fabric-loom) ⭐ | Gradle plugin for Fabric. `net.fabricmc.fabric-loom` for unobfuscated 26.1+, `net.fabricmc.fabric-loom-remap` for 1.21.11 and older. | Fabric | MIT | 374 | 🟢 active | ✅ Verified |
-| [ModDevGradle](https://github.com/neoforged/ModDevGradle) ⭐ | NeoForge's recommended Gradle plugin (configuration-cache friendly; `legacyforge` mode for older Forge). | NeoForge, Forge | LGPL-2.1 | 114 | 🟢 active | ✅ Verified |
-| [Mixin (Fabric fork)](https://github.com/FabricMC/Mixin) ⭐ | The maintained Mixin fork shipped by Fabric Loader; upstream SpongePowered/Mixin changes rarely. | - | MIT | 102 | 🟢 active | ✅ Verified |
+| [Fabric Loom](https://github.com/FabricMC/fabric-loom) ⭐ | Gradle plugin for Fabric. `net.fabricmc.fabric-loom` for unobfuscated 26.1+, `net.fabricmc.fabric-loom-remap` for 1.21.11 and older. | Fabric | MIT | 376 | 🟢 active | ✅ Verified |
+| [ModDevGradle](https://github.com/neoforged/ModDevGradle) ⭐ | NeoForge's recommended Gradle plugin (configuration-cache friendly; `legacyforge` mode for older Forge). | NeoForge, Forge | LGPL-2.1 | 117 | 🟢 active | ✅ Verified |
+| [Mixin (Fabric fork)](https://github.com/FabricMC/Mixin) ⭐ | The maintained Mixin fork shipped by Fabric Loader; upstream SpongePowered/Mixin changes rarely. | - | MIT | 103 | 🟢 active | ✅ Verified |
 | [SpongePowered Mixin](https://github.com/SpongePowered/Mixin) | Upstream bytecode weaving framework and the canonical Mixin wiki. _Upstream is quiet; the wiki is still the reference._ | - | MIT | 1.7k | 🟡 maintenance | ✅ Verified |
-| [ForgeGradle](https://github.com/MinecraftForge/ForgeGradle) | Gradle plugin for MinecraftForge (FG6 for 1.20.1, FG7 for current Forge). | Forge | LGPL-2.1 | 574 | 🟢 active | ✅ Verified |
+| [ForgeGradle](https://github.com/MinecraftForge/ForgeGradle) | Gradle plugin for MinecraftForge (FG6 for 1.20.1, FG7 for current Forge). | Forge | LGPL-2.1 | 577 | 🟢 active | ✅ Verified |
 | [Architectury Loom](https://github.com/architectury/architectury-loom) | Loom fork that builds Fabric, Forge, NeoForge and Quilt from one Gradle project. | Fabric, NeoForge, Forge, Quilt | MIT | 151 | 🟢 active | ✅ Verified |
 | [Stonecutter](https://github.com/stonecutter-versioning/stonecutter) | Gradle plugin for building one codebase against many Minecraft versions with comment-based preprocessing. | - | LGPL-3.0 | 106 | 🟢 active | ✅ Verified |
-| [NeoForm](https://github.com/neoforged/NeoForm) | Patches and configuration that produce recompilable Minecraft sources for NeoForge tooling (used by ModDevGradle). _No SPDX license detected; check the repo before reusing code._ | NeoForge | ? | 54 | 🟢 active | ✅ Verified |
+| [NeoForm](https://github.com/neoforged/NeoForm) | Patches and configuration that produce recompilable Minecraft sources for NeoForge tooling (used by ModDevGradle). _No SPDX license detected; check the repo before reusing code._ | NeoForge | ? | 57 | 🟢 active | ✅ Verified |
 
 ## 🔬 Mappings, Decompilers & Remapping
 
@@ -112,25 +112,25 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 | --- | --- | --- | --- | --- | --- | --- |
 | [Vineflower](https://github.com/Vineflower/vineflower) ⭐ | Modern Java decompiler (Fernflower fork) used by Loom and others; best output quality for reading vanilla code. | - | Apache-2.0 | 2.5k | 🟢 active | ✅ Verified |
 | [Yarn](https://github.com/FabricMC/yarn) | Fabric's community mappings for obfuscated versions. _Not supported for 26.1+. Migrate with `gradlew migrateMappings` on 1.21.11 before porting. Superseded by Mojang names (26.1+ is unobfuscated)._ | - | CC0-1.0 | 1.2k | ⚪ superseded | ✅ Verified |
-| [Enigma](https://github.com/FabricMC/Enigma) | Deobfuscation and mapping editor used to author Yarn. | - | LGPL-3.0 | 550 | 🟢 active | ✅ Verified |
+| [Enigma](https://github.com/FabricMC/Enigma) | Deobfuscation and mapping editor used to author Yarn. | - | LGPL-3.0 | 551 | 🟢 active | ✅ Verified |
 | [Parchment](https://github.com/ParchmentMC/Parchment) | Parameter names and Javadoc layered on Mojang mappings for obfuscated versions (≤ 1.21.11). _Less relevant on unobfuscated 26.x._ | - | CC0-1.0 | 333 | 🟡 maintenance | ✅ Verified |
-| [SpecialSource](https://github.com/md-5/SpecialSource) | Generator and renamer of jar obfuscation mappings (Spigot/Bukkit tooling). _Custom license; check before reuse._ | - | custom | 250 | 🟢 active | ✅ Verified |
-| [MCPConfig](https://github.com/MinecraftForge/MCPConfig) | Forge's decompile/SRG configuration for Minecraft. _Custom license; check before reuse._ | Forge | custom | 248 | 🟢 active | ✅ Verified |
+| [SpecialSource](https://github.com/md-5/SpecialSource) | Generator and renamer of jar obfuscation mappings (Spigot/Bukkit tooling). _Custom license; check before reuse._ | - | custom | 251 | 🟢 active | ✅ Verified |
+| [MCPConfig](https://github.com/MinecraftForge/MCPConfig) | Forge's decompile/SRG configuration for Minecraft. _Custom license; check before reuse._ | Forge | custom | 249 | 🟢 active | ✅ Verified |
 | [Tiny Remapper](https://github.com/FabricMC/tiny-remapper) | Fast JAR remapper behind Loom's remapping (obfuscated versions). | Fabric | LGPL-3.0 | 160 | 🟢 active | ✅ Verified |
 | [ForgeFlower](https://github.com/MinecraftForge/ForgeFlower) | Forge's FernFlower modifications. | Forge | Apache-2.0 | 109 | 🟢 active | ✅ Verified |
 | [Quilt Mappings](https://github.com/QuiltMC/quilt-mappings) | Quilt's community mappings for obfuscated versions. _Superseded by Mojang names on 26.1+ (unobfuscated)._ | Quilt | CC0-1.0 | 97 | ⚪ superseded | ✅ Verified |
-| [Stitch](https://github.com/FabricMC/stitch) | Tools for Tiny-format mappings. _Archived; history only._ | - | Apache-2.0 | 25 | ⚫ archived | 🗃️ Archived |
+| [Stitch](https://github.com/FabricMC/stitch) | Tools for Tiny-format mappings. _Archived; history only._ | - | Apache-2.0 | 26 | ⚫ archived | 🗃️ Archived |
 
 ## 📘 Templates, Docs & Learning
 
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Fabric Example Mod](https://github.com/FabricMC/fabric-example-mod) ⭐ | Official minimal Fabric project. | Fabric | CC0-1.0 | 2.4k | 🟢 active | ✅ Verified |
-| [MultiLoader Template](https://github.com/jaredlll08/MultiLoader-Template) ⭐ | NeoForge + Fabric project with a shared common source set; the pattern UMM's template follows. | Fabric, NeoForge | CC0-1.0 | 790 | 🟢 active | ✅ Verified |
+| [MultiLoader Template](https://github.com/jaredlll08/MultiLoader-Template) ⭐ | NeoForge + Fabric project with a shared common source set; the pattern UMM's template follows. | Fabric, NeoForge | CC0-1.0 | 803 | 🟢 active | ✅ Verified |
 | [NeoForge MDK](https://github.com/neoforged/MDK) ⭐ | Official NeoForge mod developer kit (also available via the neoforged.net mod generator). | NeoForge | ? | 290 | 🟢 active | ✅ Verified |
 | [Minecraft Developer Guide (中文)](https://github.com/mouse0w0/MinecraftDeveloperGuide) | Large Chinese-language developer guide; partly focused on older versions. | - | ? | 3.4k | 🟢 active | ✅ Verified |
-| [Fabric Documentation](https://github.com/FabricMC/fabric-docs) | Official curated Fabric docs (source). | Fabric | custom | 237 | 🟢 active | ✅ Verified |
-| [NeoForge Documentation](https://github.com/neoforged/Documentation) | Official NeoForge docs, including version primers for each Minecraft update. | NeoForge | MIT | 92 | 🟢 active | ✅ Verified |
+| [Fabric Documentation](https://github.com/FabricMC/fabric-docs) | Official curated Fabric docs (source). | Fabric | custom | 238 | 🟢 active | ✅ Verified |
+| [NeoForge Documentation](https://github.com/neoforged/Documentation) | Official NeoForge docs, including version primers for each Minecraft update. | NeoForge | MIT | 95 | 🟢 active | ✅ Verified |
 
 ## 🧪 Testing & Automation
 
@@ -144,7 +144,7 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 | --- | --- | --- | --- | --- | --- | --- |
 | [Sodium](https://github.com/CaffeineMC/sodium) ⭐ | Rendering engine replacement: large FPS gains, less stutter. Ships for Fabric and NeoForge. | Fabric, NeoForge | custom | 5.9k | 🟢 active | ✅ Verified |
 | [Lithium](https://github.com/CaffeineMC/lithium) ⭐ | General game-logic and server optimizations (AI, ticking, pathfinding, collisions) without changing behaviour. | Fabric, NeoForge | LGPL-3.0 | 2.2k | 🟢 active | ✅ Verified |
-| [spark](https://github.com/lucko/spark) ⭐ | Profiler for clients, servers and proxies; the standard way to find lag. | Fabric, NeoForge, Forge | GPL-3.0 | 1.3k | 🟢 active | ✅ Verified |
+| [spark](https://github.com/lucko/spark) ⭐ | Profiler for clients, servers and proxies; the standard way to find lag. | Fabric, NeoForge, Forge | GPL-3.0 | 1.4k | 🟢 active | ✅ Verified |
 | [Starlight](https://github.com/PaperMC/Starlight) | Light engine rewrite. _Do not use on modern versions. Superseded by the vanilla light engine (Mojang adopted the approach in 1.20)._ | - | custom | 1.3k | ⚫ archived | 🗃️ Archived |
 | [Phosphor](https://github.com/CaffeineMC/phosphor-fabric) | Lighting performance mod. _Superseded by Starlight, then the vanilla light engine._ | - | LGPL-3.0 | 1.1k | ⚫ archived | 🗃️ Archived |
 
@@ -153,18 +153,18 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Iris Shaders](https://github.com/IrisShaders/Iris) ⭐ | Modern shader mod compatible with OptiFine shader packs; works with Sodium. | Fabric, NeoForge | LGPL-3.0 | 3.9k | 🟢 active | ✅ Verified |
-| [Indium](https://github.com/comp500/Indium) | Sodium addon implementing the Fabric Rendering API. _Superseded by Sodium 0.6+, which implements the Fabric Rendering API itself._ | Fabric | Apache-2.0 | 369 | ⚪ superseded | ✅ Verified |
-| [Continuity](https://github.com/PepperCode1/Continuity) | Efficient connected textures (OptiFine CTM format). | Fabric | LGPL-3.0 | 350 | 🟢 active | ✅ Verified |
+| [Indium](https://github.com/comp500/Indium) | Sodium addon implementing the Fabric Rendering API. _Superseded by Sodium 0.6+, which implements the Fabric Rendering API itself._ | Fabric | Apache-2.0 | 366 | ⚪ superseded | ✅ Verified |
+| [Continuity](https://github.com/PepperCode1/Continuity) | Efficient connected textures (OptiFine CTM format). | Fabric | LGPL-3.0 | 347 | 🟢 active | ✅ Verified |
 
 ## 🏭 Technology
 
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Create](https://github.com/Creators-of-Create/Create) ⭐ | Mechanical engineering: kinetics, belts, trains, contraptions. | NeoForge | custom | 4.6k | 🟢 active | ✅ Verified |
-| [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2) ⭐ | Digital storage, autocrafting and ME networks. | NeoForge | custom | 1.8k | 🟢 active | ✅ Verified |
+| [Create](https://github.com/Creators-of-Create/Create) ⭐ | Mechanical engineering: kinetics, belts, trains, contraptions. | NeoForge | custom | 4.7k | 🟢 active | ✅ Verified |
+| [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2) ⭐ | Digital storage, autocrafting and ME networks. | NeoForge | custom | 1.9k | 🟢 active | ✅ Verified |
 | [Mekanism](https://github.com/mekanism/Mekanism) | Machines, factories, digital miner, fission and fusion reactors. | NeoForge | MIT | 1.7k | 🟢 active | ✅ Verified |
 | [BuildCraft](https://github.com/BuildCraft/BuildCraft) | The classic pipes and automation mod. _Mostly legacy versions; useful as history._ | - | custom | 1.4k | 🟠 stale | ✅ Verified |
-| [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering) | Realistic machinery, wires and power grids, excavators. | NeoForge | custom | 857 | 🟠 stale | ✅ Verified |
+| [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering) | Realistic machinery, wires and power grids, excavators. | NeoForge | custom | 858 | 🟠 stale | ✅ Verified |
 | [Refined Storage 1.x](https://github.com/refinedmods/refinedstorage) | Refined Storage for 1.20.1 and older. _Superseded by Refined Storage 2._ | - | MIT | 376 | ⚫ archived | 🗃️ Archived |
 | [Refined Storage 2](https://github.com/refinedmods/refinedstorage2) | Network-based mass storage for items and fluids; clean multi-loader architecture. | Fabric, NeoForge | MIT | 281 | 🟢 active | ✅ Verified |
 
@@ -175,39 +175,39 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 | [Botania](https://github.com/VazkiiMods/Botania) ⭐ | Nature magic: functional flowers, mana, automation, boss fights. Multi-loader. | Fabric, NeoForge | custom | 1.5k | 🟢 active | ✅ Verified |
 | [Psi](https://github.com/VazkiiMods/Psi) | Programmable spells with vector math and stack-based processing. _No SPDX license detected; check the repo before reusing code._ | NeoForge | ? | 340 | 🟢 active | ✅ Verified |
 | [Blood Magic](https://github.com/WayofTime/BloodMagic) | Ritual-based dark magic. | NeoForge | CC-BY-4.0 | 319 | 🟢 active | ✅ Verified |
-| [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) | Spell crafting, summons and magical automation. | NeoForge | custom | 284 | 🟢 active | ✅ Verified |
+| [Ars Nouveau](https://github.com/baileyholl/Ars-Nouveau) | Spell crafting, summons and magical automation. | NeoForge | custom | 288 | 🟢 active | ✅ Verified |
 | [Occultism](https://github.com/klikli-dev/occultism) | Demon summoning and magical automation. | NeoForge | MIT | 103 | 🟢 active | ✅ Verified |
 
 ## 🌍 World Generation
 
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Biomes O' Plenty](https://github.com/Glitchfiend/BiomesOPlenty) | 50+ new biomes; long-running multi-loader worldgen mod. | Fabric, NeoForge | custom | 909 | 🟢 active | ✅ Verified |
+| [Biomes O' Plenty](https://github.com/Glitchfiend/BiomesOPlenty) | 50+ new biomes; long-running multi-loader worldgen mod. | Fabric, NeoForge | custom | 911 | 🟢 active | ✅ Verified |
 | [Oh The Biomes We've Gone (BYG)](https://github.com/Potion-Studios/BYG) | Large biome collection. _Moved to Potion-Studios; read-only reference._ | - | custom | 243 | ⚫ archived | 🗃️ Archived |
-| [Terralith](https://github.com/Stardust-Labs-MC/Terralith) | Overworld terrain overhaul built almost entirely as a datapack. | - | custom | 189 | 🟠 stale | ✅ Verified |
-| [Tectonic](https://github.com/Apollounknowndev/tectonic) | Mountain ranges, underground rivers and terrain shaping. _No SPDX license detected; check the repo before reusing code._ | - | ? | 164 | 🟢 active | ✅ Verified |
+| [Terralith](https://github.com/Stardust-Labs-MC/Terralith) | Overworld terrain overhaul built almost entirely as a datapack. | - | custom | 190 | 🟠 stale | ✅ Verified |
+| [Tectonic](https://github.com/Apollounknowndev/tectonic) | Mountain ranges, underground rivers and terrain shaping. _No SPDX license detected; check the repo before reusing code._ | - | ? | 165 | 🟢 active | ✅ Verified |
 | [Regions Unexplored](https://github.com/UHQ-GAMES-MODS/RegionsUnexplored) | Overworld and Nether biome expansion. _No SPDX license detected; check the repo before reusing code._ | Fabric, NeoForge | ? | 11 | 🟢 active | ✅ Verified |
 
 ## 🏰 RPG & Adventure
 
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| [The Twilight Forest](https://github.com/TeamTwilight/twilightforest) ⭐ | Dimension with bosses, dungeons and progression. | NeoForge | custom | 790 | 🟢 active | ✅ Verified |
-| [MineColonies](https://github.com/ldtteam/minecolonies) | NPC colonies with workers, logistics and buildings. | NeoForge | GPL-3.0 | 888 | 🟢 active | ✅ Verified |
-| [The Bumblezone](https://github.com/TelepathicGrunt/Bumblezone) | Bee-themed dimension; multi-loader. | Fabric, NeoForge | LGPL-3.0 | 200 | 🟢 active | ✅ Verified |
+| [The Twilight Forest](https://github.com/TeamTwilight/twilightforest) ⭐ | Dimension with bosses, dungeons and progression. | NeoForge | custom | 789 | 🟢 active | ✅ Verified |
+| [MineColonies](https://github.com/ldtteam/minecolonies) | NPC colonies with workers, logistics and buildings. | NeoForge | GPL-3.0 | 890 | 🟢 active | ✅ Verified |
+| [The Bumblezone](https://github.com/TelepathicGrunt/Bumblezone) | Bee-themed dimension; multi-loader. | Fabric, NeoForge | LGPL-3.0 | 201 | 🟢 active | ✅ Verified |
 
 ## 🧱 Building, UI & QoL
 
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Just Enough Items (JEI)](https://github.com/mezz/JustEnoughItems) ⭐ | Item and recipe viewer; plugin API used by most content mods. | Fabric, NeoForge, Forge | MIT | 1.1k | 🟢 active | ✅ Verified |
-| [Mod Menu](https://github.com/TerraformersMC/ModMenu) | Mod list and config screen entry point for Fabric. | Fabric | MIT | 689 | 🟢 active | ✅ Verified |
-| [Quark](https://github.com/VazkiiMods/Quark) | Hundreds of vanilla-friendly features with a module system. | NeoForge | custom | 649 | 🟢 active | ✅ Verified |
-| [Roughly Enough Items (REI)](https://github.com/shedaniel/RoughlyEnoughItems) | Configurable recipe viewer. | Fabric, NeoForge, Forge | custom | 471 | 🟢 active | ✅ Verified |
-| [EMI](https://github.com/emilyploszaj/emi) | Featureful, accessible item and recipe viewer. | Fabric, NeoForge | MIT | 416 | 🟢 active | ✅ Verified |
+| [Mod Menu](https://github.com/TerraformersMC/ModMenu) | Mod list and config screen entry point for Fabric. | Fabric | MIT | 688 | 🟢 active | ✅ Verified |
+| [Quark](https://github.com/VazkiiMods/Quark) | Hundreds of vanilla-friendly features with a module system. | NeoForge | custom | 652 | 🟢 active | ✅ Verified |
+| [Roughly Enough Items (REI)](https://github.com/shedaniel/RoughlyEnoughItems) | Configurable recipe viewer. | Fabric, NeoForge, Forge | custom | 470 | 🟢 active | ✅ Verified |
+| [EMI](https://github.com/emilyploszaj/emi) | Featureful, accessible item and recipe viewer. | Fabric, NeoForge | MIT | 418 | 🟢 active | ✅ Verified |
 | [Patchouli](https://github.com/VazkiiMods/Patchouli) | Data-driven in-game documentation books for mods and packs. | Fabric, NeoForge | custom | 395 | 🟢 active | ✅ Verified |
-| [Jade](https://github.com/Snownee/Jade) | Shows what you are looking at (Hwyla fork) with a provider API. | Fabric, NeoForge, Forge | custom | 342 | 🟢 active | ✅ Verified |
-| [Mouse Tweaks](https://github.com/YaLTeR/MouseTweaks) | Inventory management improvements. | Fabric, NeoForge, Forge | BSD-3-Clause | 219 | 🟢 active | ✅ Verified |
+| [Jade](https://github.com/Snownee/Jade) | Shows what you are looking at (Hwyla fork) with a provider API. | Fabric, NeoForge, Forge | custom | 345 | 🟢 active | ✅ Verified |
+| [Mouse Tweaks](https://github.com/YaLTeR/MouseTweaks) | Inventory management improvements. | Fabric, NeoForge, Forge | BSD-3-Clause | 220 | 🟢 active | ✅ Verified |
 
 ## 🟩 Creature Collection
 
@@ -219,7 +219,7 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Paper](https://github.com/PaperMC/Paper) | High-performance server software (plugins, not mods). | - | custom | 12.8k | 🟢 active | ✅ Verified |
+| [Paper](https://github.com/PaperMC/Paper) | High-performance server software (plugins, not mods). | - | custom | 12.9k | 🟢 active | ✅ Verified |
 | [Geyser](https://github.com/GeyserMC/Geyser) | Lets Bedrock clients join Java servers. | - | MIT | 6.0k | 🟢 active | ✅ Verified |
 | [Velocity](https://github.com/PaperMC/Velocity) | Modern server proxy. | - | GPL-3.0 | 2.3k | 🟢 active | ✅ Verified |
 | [ViaVersion](https://github.com/ViaVersion/ViaVersion) | Newer clients on older servers. | - | GPL-3.0 | 1.7k | 🟢 active | ✅ Verified |
@@ -228,24 +228,24 @@ Last verified: **2026-12-01**. The same data powers the **Explore** tab in Mod S
 
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) ⭐ | Instance-based launcher (MultiMC fork) with Fabric, NeoForge, Forge, Quilt and Modrinth support; ideal for testing mod jars. | Fabric, NeoForge, Forge, Quilt | GPL-3.0 | 11.3k | 🟢 active | ✅ Verified |
+| [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) ⭐ | Instance-based launcher (MultiMC fork) with Fabric, NeoForge, Forge, Quilt and Modrinth support; ideal for testing mod jars. | Fabric, NeoForge, Forge, Quilt | GPL-3.0 | 11.5k | 🟢 active | ✅ Verified |
 | [MultiMC](https://github.com/MultiMC/Launcher) | The original instance-based launcher. _Custom license; Prism Launcher is the actively extended fork._ | - | custom | 4.7k | 🟢 active | ✅ Verified |
 
 ## 📦 Assets, Scripting & Publishing
 
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Blockbench](https://github.com/JannisX11/blockbench) ⭐ | Low-poly 3D model editor with Java block/item and entity formats. | - | GPL-3.0 | 6.3k | 🟢 active | ✅ Verified |
-| [mod-publish-plugin](https://github.com/modmuss50/mod-publish-plugin) ⭐ | Gradle plugin to publish to Modrinth, CurseForge and GitHub. | - | MIT | 128 | 🟢 active | ✅ Verified |
-| [LibreSprite](https://github.com/LibreSprite/LibreSprite) | Open-source pixel art and animated sprite editor (GPLv2 Aseprite fork). | - | GPL-2.0 | 8.9k | 🟢 active | ✅ Verified |
-| [KubeJS](https://github.com/kube-mods/kubejs) | JavaScript scripting for modpacks: recipes, tags, events. | Fabric, NeoForge | LGPL-3.0 | 484 | 🟢 active | ✅ Verified |
-| [mc-publish](https://github.com/Kira-NT/mc-publish) | GitHub Action to publish to Modrinth, CurseForge and GitHub releases. | - | MIT | 323 | 🟢 active | ✅ Verified |
+| [Blockbench](https://github.com/JannisX11/blockbench) ⭐ | Low-poly 3D model editor with Java block/item and entity formats. | - | GPL-3.0 | 6.4k | 🟢 active | ✅ Verified |
+| [mod-publish-plugin](https://github.com/modmuss50/mod-publish-plugin) ⭐ | Gradle plugin to publish to Modrinth, CurseForge and GitHub. | - | MIT | 129 | 🟢 active | ✅ Verified |
+| [LibreSprite](https://github.com/LibreSprite/LibreSprite) | Open-source pixel art and animated sprite editor (GPLv2 Aseprite fork). | - | GPL-2.0 | 9.0k | 🟢 active | ✅ Verified |
+| [KubeJS](https://github.com/kube-mods/kubejs) | JavaScript scripting for modpacks: recipes, tags, events. | Fabric, NeoForge | LGPL-3.0 | 486 | 🟢 active | ✅ Verified |
+| [mc-publish](https://github.com/Kira-NT/mc-publish) | GitHub Action to publish to Modrinth, CurseForge and GitHub releases. | - | MIT | 324 | 🟢 active | ✅ Verified |
 
 ## 🎭 Asset & Animation Frameworks
 
 | Project | What it is | Loaders | License | ★ | Activity | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| [GeckoLib](https://github.com/bernie-g/geckolib) ⭐ | Keyframe animation engine for entities, blocks, items and armor, exported from Blockbench; all major loaders. | Fabric, NeoForge, Forge | MIT | 852 | 🟢 active | ✅ Verified |
+| [GeckoLib](https://github.com/bernie-g/geckolib) ⭐ | Keyframe animation engine for entities, blocks, items and armor, exported from Blockbench; all major loaders. | Fabric, NeoForge, Forge | MIT | 854 | 🟢 active | ✅ Verified |
 | [AzureLib](https://github.com/AzureDoom/AzureLib) | Animation library using Bedrock-format models (GeckoLib alternative). | Fabric, NeoForge | MIT | 49 | 🟢 active | ✅ Verified |
 
 ## 🔍 Repository Collections

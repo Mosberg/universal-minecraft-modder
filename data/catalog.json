@@ -109,8 +109,8 @@
       ],
       "recommended": true,
       "meta": {
-        "stars": 3225,
-        "lastPush": "2026-12-01T13:51:31Z",
+        "stars": 3246,
+        "lastPush": "2026-12-18T10:57:28Z",
         "archived": false,
         "license": "Apache-2.0",
         "description": "Essential hooks for modding with Fabric."
@@ -130,7 +130,7 @@
         "class loading"
       ],
       "meta": {
-        "stars": 909,
+        "stars": 916,
         "lastPush": "2026-10-19T19:02:44Z",
         "archived": false,
         "license": "Apache-2.0",
@@ -153,8 +153,8 @@
       ],
       "recommended": true,
       "meta": {
-        "stars": 2161,
-        "lastPush": "2026-11-30T01:38:49Z",
+        "stars": 2186,
+        "lastPush": "2026-12-21T13:33:52Z",
         "archived": false,
         "license": "LGPL-2.1",
         "description": "A modding API for Minecraft: Java Edition, based on Forge"
@@ -174,8 +174,8 @@
         "1.20.1 maintenance"
       ],
       "meta": {
-        "stars": 7878,
-        "lastPush": "2026-11-18T21:09:14Z",
+        "stars": 7903,
+        "lastPush": "2026-12-19T04:19:03Z",
         "archived": false,
         "license": "custom",
         "description": "Modifications to the Minecraft base files to assist in compatibility between mods. New Discord: https://discord.minecraftforge.net/"
@@ -198,7 +198,7 @@
       "recommended": true,
       "meta": {
         "stars": 453,
-        "lastPush": "2026-11-24T21:52:11Z",
+        "lastPush": "2026-12-19T15:49:48Z",
         "archived": false,
         "license": "LGPL-3.0",
         "description": "An intermediary api aimed at easing development of multiplatform mods."
@@ -218,8 +218,8 @@
       ],
       "note": "Most mods target Fabric directly; Quilt runs most Fabric mods.",
       "meta": {
-        "stars": 518,
-        "lastPush": "2026-11-04T23:00:02Z",
+        "stars": 517,
+        "lastPush": "2026-12-19T16:18:11Z",
         "archived": false,
         "license": "Apache-2.0",
         "description": "The loader for Quilt mods."
@@ -258,7 +258,7 @@
         "loader bridging"
       ],
       "meta": {
-        "stars": 769,
+        "stars": 777,
         "lastPush": "2026-11-27T14:36:01Z",
         "archived": false,
         "license": "MIT",
@@ -275,8 +275,8 @@
         "fabric"
       ],
       "meta": {
-        "stars": 366,
-        "lastPush": "2026-12-01T13:33:46Z",
+        "stars": 371,
+        "lastPush": "2026-12-19T03:28:58Z",
         "archived": false,
         "license": "Apache-2.0",
         "description": "Fabric language module for Kotlin."
@@ -293,8 +293,8 @@
         "forge"
       ],
       "meta": {
-        "stars": 254,
-        "lastPush": "2026-11-19T04:26:59Z",
+        "stars": 255,
+        "lastPush": "2026-12-10T04:21:57Z",
         "archived": false,
         "license": "LGPL-2.1",
         "description": "Makes Kotlin forge-friendly."
@@ -311,8 +311,8 @@
       ],
       "recommended": true,
       "meta": {
-        "stars": 374,
-        "lastPush": "2026-11-27T10:55:05Z",
+        "stars": 376,
+        "lastPush": "2026-12-15T13:02:31Z",
         "archived": false,
         "license": "MIT",
         "description": "Gradle build system plugin used to automate the setup of a minecraft mod development environment."
@@ -330,8 +330,8 @@
       ],
       "recommended": true,
       "meta": {
-        "stars": 114,
-        "lastPush": "2026-11-26T21:55:52Z",
+        "stars": 117,
+        "lastPush": "2026-12-17T17:29:11Z",
         "archived": false,
         "license": "LGPL-2.1",
         "description": "A Gradle plugin for developing Minecraft mods using NeoForge"
@@ -347,8 +347,8 @@
         "forge"
       ],
       "meta": {
-        "stars": 574,
-        "lastPush": "2026-11-26T05:26:46Z",
+        "stars": 577,
+        "lastPush": "2026-12-10T18:36:27Z",
         "archived": false,
         "license": "LGPL-2.1",
         "description": "Minecraft mod development framework used by Forge and FML for the gradle build system"
@@ -368,7 +368,7 @@
       ],
       "meta": {
         "stars": 151,
-        "lastPush": "2026-11-27T14:23:07Z",
+        "lastPush": "2026-12-02T13:18:16Z",
         "archived": false,
         "license": "MIT",
         "description": "A Gradle plugin to setup environments for Fabric, Forge, NeoForge and Quilt modding."
@@ -399,7 +399,7 @@
       "summary": "The maintained Mixin fork shipped by Fabric Loader; upstream SpongePowered/Mixin changes rarely.",
       "recommended": true,
       "meta": {
-        "stars": 102,
+        "stars": 103,
         "lastPush": "2026-11-01T13:27:53Z",
         "archived": false,
         "license": "MIT",
@@ -415,7 +415,7 @@
       "statusOverride": "maintenance",
       "note": "Upstream is quiet; the wiki is still the reference.",
       "meta": {
-        "stars": 1742,
+        "stars": 1748,
         "lastPush": "2024-08-05T04:16:27Z",
         "archived": false,
         "license": "MIT",
@@ -466,7 +466,7 @@
       "supersededBy": "Mojang names (26.1+ is unobfuscated)",
       "note": "Not supported for 26.1+. Migrate with `gradlew migrateMappings` on 1.21.11 before porting.",
       "meta": {
-        "stars": 1228,
+        "stars": 1231,
         "lastPush": "2026-05-27T08:19:50Z",
         "archived": false,
         "license": "CC0-1.0",
@@ -484,8 +484,8 @@
       ],
       "recommended": true,
       "meta": {
-        "stars": 2413,
-        "lastPush": "2026-11-28T16:21:58Z",
+        "stars": 2419,
+        "lastPush": "2026-12-19T13:34:16Z",
         "archived": false,
         "license": "CC0-1.0",
         "description": "Example Fabric mod"
@@ -503,7 +503,7 @@
       "recommended": true,
       "meta": {
         "stars": 290,
-        "lastPush": "2026-11-27T15:03:55Z",
+        "lastPush": "2026-12-17T18:02:29Z",
         "archived": false,
         "description": "The Mod Developer Kit - this is where you start if you want to develop a new mod"
       }
@@ -524,8 +524,8 @@
         "ServiceLoader platform helpers"
       ],
       "meta": {
-        "stars": 790,
-        "lastPush": "2026-10-01T04:25:12Z",
+        "stars": 803,
+        "lastPush": "2026-12-19T06:21:41Z",
         "archived": false,
         "license": "CC0-1.0",
         "description": "A template for a NeoForge + Fabric project setup using a Common source set."
@@ -542,8 +542,8 @@
         "fabric"
       ],
       "meta": {
-        "stars": 237,
-        "lastPush": "2026-11-30T14:56:09Z",
+        "stars": 238,
+        "lastPush": "2026-12-21T09:53:27Z",
         "archived": false,
         "license": "custom",
         "description": "Official curated documentation for Fabric, a modding toolchain for Minecraft."
@@ -560,7 +560,7 @@
         "neoforge"
       ],
       "meta": {
-        "stars": 92,
+        "stars": 95,
         "lastPush": "2026-12-01T02:57:00Z",
         "archived": false,
         "license": "MIT",
@@ -574,7 +574,7 @@
       "repo": "github:mouse0w0/MinecraftDeveloperGuide",
       "summary": "Large Chinese-language developer guide; partly focused on older versions.",
       "meta": {
-        "stars": 3408,
+        "stars": 3418,
         "lastPush": "2026-07-27T08:25:20Z",
         "archived": false,
         "description": "📝Minecraft developer Chinese guide，我的世界开发者中文指南"
@@ -596,8 +596,8 @@
         "Blaze3D integration"
       ],
       "meta": {
-        "stars": 5874,
-        "lastPush": "2026-11-28T21:19:29Z",
+        "stars": 5900,
+        "lastPush": "2026-12-18T16:20:56Z",
         "archived": false,
         "license": "custom",
         "description": "A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter"
@@ -618,8 +618,8 @@
         "vanilla-parity mixins"
       ],
       "meta": {
-        "stars": 2198,
-        "lastPush": "2026-11-28T01:27:42Z",
+        "stars": 2207,
+        "lastPush": "2026-12-17T17:37:02Z",
         "archived": false,
         "license": "LGPL-3.0",
         "description": "A Minecraft mod designed to improve the general performance of the game, without compromising functionality or mod compatibility"
@@ -638,8 +638,8 @@
       ],
       "recommended": true,
       "meta": {
-        "stars": 1349,
-        "lastPush": "2026-11-25T19:18:33Z",
+        "stars": 1356,
+        "lastPush": "2026-12-10T19:52:41Z",
         "archived": false,
         "license": "GPL-3.0",
         "description": "A performance profiler for Minecraft clients, servers, and proxies."
@@ -654,7 +654,7 @@
       "supersededBy": "the vanilla light engine (Mojang adopted the approach in 1.20)",
       "note": "Do not use on modern versions.",
       "meta": {
-        "stars": 1251,
+        "stars": 1250,
         "lastPush": "2024-03-08T12:47:55Z",
         "archived": true,
         "license": "custom",
@@ -669,7 +669,7 @@
       "summary": "Lighting performance mod.",
       "supersededBy": "Starlight, then the vanilla light engine",
       "meta": {
-        "stars": 1095,
+        "stars": 1094,
         "lastPush": "2024-01-28T07:57:01Z",
         "archived": true,
         "license": "LGPL-3.0",
@@ -691,8 +691,8 @@
         "large GUI systems"
       ],
       "meta": {
-        "stars": 1848,
-        "lastPush": "2026-12-01T01:54:22Z",
+        "stars": 1858,
+        "lastPush": "2026-12-21T03:55:47Z",
         "archived": false,
         "license": "custom",
         "description": "A Minecraft Mod about Matter, Energy and using them to conquer the world.."
@@ -714,8 +714,8 @@
         "Ponder scenes"
       ],
       "meta": {
-        "stars": 4645,
-        "lastPush": "2026-11-17T03:23:05Z",
+        "stars": 4683,
+        "lastPush": "2026-12-18T19:22:35Z",
         "archived": false,
         "license": "custom",
         "description": "[NeoForge Mod] Building Tools and Aesthetic Technology"
@@ -736,8 +736,8 @@
         "datagen at scale"
       ],
       "meta": {
-        "stars": 1714,
-        "lastPush": "2026-11-28T05:39:53Z",
+        "stars": 1728,
+        "lastPush": "2026-12-21T07:28:41Z",
         "archived": false,
         "license": "MIT",
         "description": "A mod for Minecraft"
@@ -757,7 +757,7 @@
         "multiblocks"
       ],
       "meta": {
-        "stars": 857,
+        "stars": 858,
         "lastPush": "2025-08-18T19:59:50Z",
         "archived": false,
         "license": "custom",
@@ -773,7 +773,7 @@
       "statusOverride": "stale",
       "note": "Mostly legacy versions; useful as history.",
       "meta": {
-        "stars": 1370,
+        "stars": 1371,
         "lastPush": "2026-05-23T02:38:56Z",
         "archived": false,
         "license": "custom",
@@ -796,7 +796,7 @@
       ],
       "meta": {
         "stars": 281,
-        "lastPush": "2026-10-14T13:18:37Z",
+        "lastPush": "2026-12-21T13:56:48Z",
         "archived": false,
         "license": "MIT",
         "description": "Refined Storage is a mass storage mod for Minecraft that offers the player a network-based storage system, allowing them to store items and fluids on a massively expandable device network."
@@ -833,8 +833,8 @@
         "multi-loader with Xplat"
       ],
       "meta": {
-        "stars": 1481,
-        "lastPush": "2026-12-01T12:38:03Z",
+        "stars": 1490,
+        "lastPush": "2026-12-19T18:30:37Z",
         "archived": false,
         "license": "custom",
         "description": "A tech mod for Minecraft themed around the magic of nature and plant life."
@@ -854,8 +854,8 @@
         "GeckoLib animation"
       ],
       "meta": {
-        "stars": 284,
-        "lastPush": "2026-11-30T16:04:53Z",
+        "stars": 288,
+        "lastPush": "2026-12-20T22:50:09Z",
         "archived": false,
         "license": "custom",
         "description": "Repository for the Ars Nouveau minecraft mod. https://www.curseforge.com/minecraft/mc-mods/ars-nouveau"
@@ -890,7 +890,7 @@
       "note": "No SPDX license detected; check the repo before reusing code.",
       "meta": {
         "stars": 340,
-        "lastPush": "2026-11-18T15:25:58Z",
+        "lastPush": "2026-12-14T14:58:57Z",
         "archived": false,
         "description": "Spellcrafting mod for Minecraft based around Vector math and stack-based processing"
       }
@@ -910,7 +910,7 @@
       ],
       "meta": {
         "stars": 103,
-        "lastPush": "2026-11-29T18:17:49Z",
+        "lastPush": "2026-12-14T22:50:14Z",
         "archived": false,
         "license": "MIT",
         "description": "A magic mod inspired by the world of Jonathan Stroud's Bartimaeus. With the help of occult rituals players can summon entities from the \"Other Side\" to perform magic."
@@ -927,7 +927,7 @@
         "density functions"
       ],
       "meta": {
-        "stars": 189,
+        "stars": 190,
         "lastPush": "2025-02-07T19:22:01Z",
         "archived": false,
         "license": "custom",
@@ -945,7 +945,7 @@
       ],
       "note": "No SPDX license detected; check the repo before reusing code.",
       "meta": {
-        "stars": 164,
+        "stars": 165,
         "lastPush": "2026-11-07T01:43:37Z",
         "archived": false,
         "description": " Enhanced terrain generation with mountain ranges, underground rivers, and more"
@@ -966,8 +966,8 @@
         "TerraBlender regions"
       ],
       "meta": {
-        "stars": 909,
-        "lastPush": "2026-11-25T03:23:51Z",
+        "stars": 911,
+        "lastPush": "2026-12-20T08:43:33Z",
         "archived": false,
         "license": "custom",
         "description": "Minecraft mod that adds over 50 new biomes to the game."
@@ -1022,8 +1022,8 @@
         "boss design"
       ],
       "meta": {
-        "stars": 790,
-        "lastPush": "2026-12-01T02:43:35Z",
+        "stars": 789,
+        "lastPush": "2026-12-20T20:16:13Z",
         "archived": false,
         "license": "custom",
         "description": "Twilight Forest repository"
@@ -1044,8 +1044,8 @@
         "pathfinding"
       ],
       "meta": {
-        "stars": 888,
-        "lastPush": "2026-12-01T11:19:10Z",
+        "stars": 890,
+        "lastPush": "2026-12-21T11:43:33Z",
         "archived": false,
         "license": "GPL-3.0",
         "description": "Minecolonies minecraft mod"
@@ -1066,8 +1066,8 @@
         "multi-loader"
       ],
       "meta": {
-        "stars": 200,
-        "lastPush": "2026-12-01T12:49:59Z",
+        "stars": 201,
+        "lastPush": "2026-12-05T23:41:49Z",
         "archived": false,
         "license": "LGPL-3.0",
         "description": "A bee dimension just for fun!"
@@ -1090,8 +1090,8 @@
         "recipe categories"
       ],
       "meta": {
-        "stars": 1062,
-        "lastPush": "2026-11-29T08:14:35Z",
+        "stars": 1069,
+        "lastPush": "2026-12-20T13:04:40Z",
         "archived": false,
         "license": "MIT",
         "description": "Item and Recipe viewing mod for Minecraft"
@@ -1108,7 +1108,7 @@
         "neoforge"
       ],
       "meta": {
-        "stars": 416,
+        "stars": 418,
         "lastPush": "2026-11-22T23:29:13Z",
         "archived": false,
         "license": "MIT",
@@ -1127,8 +1127,8 @@
         "forge"
       ],
       "meta": {
-        "stars": 471,
-        "lastPush": "2026-10-07T16:35:22Z",
+        "stars": 470,
+        "lastPush": "2026-12-20T20:04:35Z",
         "archived": false,
         "license": "custom",
         "description": "Clean and Configurable. Your recipe viewer mod for 1.13+."
@@ -1146,8 +1146,8 @@
         "forge"
       ],
       "meta": {
-        "stars": 342,
-        "lastPush": "2026-11-13T22:18:56Z",
+        "stars": 345,
+        "lastPush": "2026-12-18T01:23:03Z",
         "archived": false,
         "license": "custom",
         "description": "Minecraft mod that shows what you are looking at. (Hwyla fork)"
@@ -1165,8 +1165,8 @@
         "forge"
       ],
       "meta": {
-        "stars": 219,
-        "lastPush": "2026-09-20T19:23:10Z",
+        "stars": 220,
+        "lastPush": "2026-12-10T04:40:18Z",
         "archived": false,
         "license": "BSD-3-Clause",
         "description": "A Minecraft mod that enhances inventory management."
@@ -1185,8 +1185,8 @@
         "feature modules and config"
       ],
       "meta": {
-        "stars": 649,
-        "lastPush": "2026-11-30T13:17:34Z",
+        "stars": 652,
+        "lastPush": "2026-12-14T16:02:57Z",
         "archived": false,
         "license": "custom",
         "description": "Small things, improving Minecraft without changing the core gameplay."
@@ -1220,8 +1220,8 @@
         "fabric"
       ],
       "meta": {
-        "stars": 689,
-        "lastPush": "2026-12-01T05:53:38Z",
+        "stars": 688,
+        "lastPush": "2026-12-19T11:14:31Z",
         "archived": false,
         "license": "MIT",
         "description": "A menu for, you guessed it, mods!"
@@ -1245,7 +1245,7 @@
       ],
       "meta": {
         "stars": 223,
-        "lastPush": "2026-12-01T13:32:20.543Z",
+        "lastPush": "2026-12-21T11:00:18.301Z",
         "license": "MPL-2.0",
         "description": "An open-source Pokémon mod for Minecraft Java Edition, written in Kotlin for Fabric and Forge."
       }
@@ -1260,8 +1260,8 @@
         "protocol translation"
       ],
       "meta": {
-        "stars": 5985,
-        "lastPush": "2026-11-30T17:08:21Z",
+        "stars": 6020,
+        "lastPush": "2026-12-21T12:39:04Z",
         "archived": false,
         "license": "MIT",
         "description": "A bridge/proxy allowing you to connect to Minecraft: Java Edition servers with Minecraft: Bedrock Edition."
@@ -1277,8 +1277,8 @@
         "protocol versioning"
       ],
       "meta": {
-        "stars": 1657,
-        "lastPush": "2026-11-26T20:37:22Z",
+        "stars": 1668,
+        "lastPush": "2026-12-19T19:58:00Z",
         "archived": false,
         "license": "GPL-3.0",
         "description": "Allows of newer clients to connect to older server versions for Minecraft servers."
@@ -1291,8 +1291,8 @@
       "repo": "github:PaperMC/Velocity",
       "summary": "Modern server proxy.",
       "meta": {
-        "stars": 2294,
-        "lastPush": "2026-11-29T14:42:06Z",
+        "stars": 2308,
+        "lastPush": "2026-12-19T22:34:19Z",
         "archived": false,
         "license": "GPL-3.0",
         "description": "The modern, next-generation Minecraft server proxy."
@@ -1305,8 +1305,8 @@
       "repo": "github:PaperMC/Paper",
       "summary": "High-performance server software (plugins, not mods).",
       "meta": {
-        "stars": 12848,
-        "lastPush": "2026-12-01T12:40:09Z",
+        "stars": 12912,
+        "lastPush": "2026-12-20T21:38:35Z",
         "archived": false,
         "license": "custom",
         "description": "The most widely used, high performance Minecraft server that aims to fix gameplay and mechanics inconsistencies"
@@ -1323,8 +1323,8 @@
         "neoforge"
       ],
       "meta": {
-        "stars": 484,
-        "lastPush": "2026-11-15T00:48:19Z",
+        "stars": 486,
+        "lastPush": "2026-12-11T17:43:42Z",
         "archived": false,
         "license": "LGPL-3.0"
       }
@@ -1338,8 +1338,8 @@
       "summary": "Low-poly 3D model editor with Java block/item and entity formats.",
       "recommended": true,
       "meta": {
-        "stars": 6280,
-        "lastPush": "2026-11-30T22:57:15Z",
+        "stars": 6393,
+        "lastPush": "2026-12-12T23:32:37Z",
         "archived": false,
         "license": "GPL-3.0",
         "description": "Blockbench - A low poly 3D model editor"
@@ -1352,8 +1352,8 @@
       "repo": "github:LibreSprite/LibreSprite",
       "summary": "Open-source pixel art and animated sprite editor (GPLv2 Aseprite fork).",
       "meta": {
-        "stars": 8905,
-        "lastPush": "2026-11-21T13:50:46Z",
+        "stars": 9044,
+        "lastPush": "2026-12-12T17:03:47Z",
         "archived": false,
         "license": "GPL-2.0",
         "description": "Animated sprite editor & pixel art tool -- Fork of the last GPLv2 commit of Aseprite"
@@ -1367,7 +1367,7 @@
       "summary": "Gradle plugin to publish to Modrinth, CurseForge and GitHub.",
       "recommended": true,
       "meta": {
-        "stars": 128,
+        "stars": 129,
         "lastPush": "2026-09-21T08:36:17Z",
         "archived": false,
         "license": "MIT",
@@ -1381,7 +1381,7 @@
       "repo": "github:Kira-NT/mc-publish",
       "summary": "GitHub Action to publish to Modrinth, CurseForge and GitHub releases.",
       "meta": {
-        "stars": 323,
+        "stars": 324,
         "lastPush": "2026-10-22T16:00:22Z",
         "archived": false,
         "license": "MIT",
@@ -1395,7 +1395,7 @@
       "repo": "github:TheUsefulLists/UsefulMods",
       "summary": "Curated list of popular mods.",
       "meta": {
-        "stars": 2389,
+        "stars": 2394,
         "lastPush": "2025-12-21T07:37:21Z",
         "archived": false,
         "license": "MIT",
@@ -1476,8 +1476,8 @@
       ],
       "note": "Never use on public servers. See dev_docs/BLUEPRINT.md.",
       "meta": {
-        "stars": 9394,
-        "lastPush": "2026-11-22T18:01:54Z",
+        "stars": 9417,
+        "lastPush": "2026-12-11T08:49:19Z",
         "archived": false,
         "license": "LGPL-3.0",
         "description": "google maps for block game"
@@ -1493,8 +1493,8 @@
         "fabric"
       ],
       "meta": {
-        "stars": 113,
-        "lastPush": "2026-10-17T11:44:10Z",
+        "stars": 114,
+        "lastPush": "2026-12-19T15:50:46Z",
         "archived": false,
         "license": "Apache-2.0",
         "description": "An Installer for Fabric. For the vanilla launcher"
@@ -1514,8 +1514,8 @@
       ],
       "note": "No SPDX license detected; check the repo before reusing code.",
       "meta": {
-        "stars": 54,
-        "lastPush": "2026-11-27T13:22:06Z",
+        "stars": 57,
+        "lastPush": "2026-12-18T11:43:27Z",
         "archived": false,
         "description": "Patches and configuration for recompilable Minecraft sources"
       }
@@ -1550,7 +1550,7 @@
         "mapping tooling"
       ],
       "meta": {
-        "stars": 550,
+        "stars": 551,
         "lastPush": "2026-02-03T12:49:55Z",
         "archived": false,
         "license": "LGPL-3.0",
@@ -1565,7 +1565,7 @@
       "summary": "Tools for Tiny-format mappings.",
       "note": "Archived; history only.",
       "meta": {
-        "stars": 25,
+        "stars": 26,
         "lastPush": "2023-06-20T20:47:29Z",
         "archived": true,
         "license": "Apache-2.0",
@@ -1601,8 +1601,8 @@
       ],
       "note": "Custom license; check before reuse.",
       "meta": {
-        "stars": 248,
-        "lastPush": "2026-09-19T06:00:34Z",
+        "stars": 249,
+        "lastPush": "2026-12-17T21:18:15Z",
         "archived": false,
         "license": "custom",
         "description": "Public facing repo for MCP SRG mappings."
@@ -1616,7 +1616,7 @@
       "summary": "Generator and renamer of jar obfuscation mappings (Spigot/Bukkit tooling).",
       "note": "Custom license; check before reuse.",
       "meta": {
-        "stars": 250,
+        "stars": 251,
         "lastPush": "2026-12-01T11:08:56Z",
         "archived": false,
         "license": "custom",
@@ -1634,7 +1634,7 @@
         "reading decompiled vanilla code"
       ],
       "meta": {
-        "stars": 2499,
+        "stars": 2527,
         "lastPush": "2026-11-30T00:22:39Z",
         "archived": false,
         "license": "Apache-2.0",
@@ -1674,8 +1674,8 @@
         "rendering compatibility"
       ],
       "meta": {
-        "stars": 3910,
-        "lastPush": "2026-11-25T17:47:20Z",
+        "stars": 3933,
+        "lastPush": "2026-12-17T20:06:54Z",
         "archived": false,
         "license": "LGPL-3.0",
         "description": "A modern shaders mod for Minecraft compatible with existing OptiFine shader packs"
@@ -1692,7 +1692,7 @@
       ],
       "supersededBy": "Sodium 0.6+, which implements the Fabric Rendering API itself",
       "meta": {
-        "stars": 369,
+        "stars": 366,
         "lastPush": "2025-02-25T22:48:48Z",
         "archived": false,
         "license": "Apache-2.0",
@@ -1713,8 +1713,8 @@
         "connected textures"
       ],
       "meta": {
-        "stars": 350,
-        "lastPush": "2026-09-16T03:16:16Z",
+        "stars": 347,
+        "lastPush": "2026-12-14T07:05:03Z",
         "archived": false,
         "license": "LGPL-3.0",
         "description": "A Minecraft mod that allows for efficient connected textures"
@@ -1734,8 +1734,8 @@
       ],
       "recommended": true,
       "meta": {
-        "stars": 11265,
-        "lastPush": "2026-12-01T14:59:58Z",
+        "stars": 11451,
+        "lastPush": "2026-12-21T06:59:15Z",
         "archived": false,
         "license": "GPL-3.0",
         "description": "A custom launcher for Minecraft that allows you to easily manage multiple installations of Minecraft at once (Fork of MultiMC)"
@@ -1749,7 +1749,7 @@
       "summary": "The original instance-based launcher.",
       "note": "Custom license; Prism Launcher is the actively extended fork.",
       "meta": {
-        "stars": 4705,
+        "stars": 4709,
         "lastPush": "2026-11-30T14:26:20Z",
         "archived": false,
         "license": "custom",
@@ -1773,8 +1773,8 @@
         "Blockbench model pipeline"
       ],
       "meta": {
-        "stars": 852,
-        "lastPush": "2026-11-30T21:52:10Z",
+        "stars": 854,
+        "lastPush": "2026-12-20T00:07:41Z",
         "archived": false,
         "license": "MIT",
         "description": "GeckoLib is an animation engine for Minecraft mods, with support for complex 3D keyframe-based animations, numerous easings, concurrent animation support, sound and particle keyframes, event keyframes, math-based animations, and more. Available for all major modloaders."
@@ -1792,7 +1792,7 @@
       ],
       "meta": {
         "stars": 49,
-        "lastPush": "2026-11-29T00:23:49Z",
+        "lastPush": "2026-12-21T06:06:44Z",
         "archived": false,
         "license": "MIT",
         "description": "Java Minecraft mod using Bedrock models to create custom models and animations for items, blocks, entities"
@@ -1827,5 +1827,5 @@
       "reason": "That path does not exist; Tectonic lives at Apollounknowndev/tectonic (listed)."
     }
   ],
-  "refreshedAt": "2026-12-01T15:10:10.877Z"
+  "refreshedAt": "2026-12-21T14:12:09.626Z"
 }

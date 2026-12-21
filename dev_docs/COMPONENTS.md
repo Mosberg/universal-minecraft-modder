@@ -4,11 +4,11 @@ Required, recommended and optional components for building Minecraft Java mods w
 
 <!-- AUTO:status (generated from data/versions.json by npm run docs:update) -->
 > [!NOTE]
-> **Status, verified 2026-12-01.** Latest Minecraft release: **26.3** (2026-09-15); latest
-> snapshot: 26.4-pre-2. Current toolchain: Java 25, Gradle 9.9.3, Fabric Loom 1.19.6
-> (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1, Fabric API 0.168.0+26.3, NeoForge 26.3.0.118 with
-> ModDevGradle 2.0.149, Forge 66.1.9 with ForgeGradle 7.0.41. Versions in the text below are minimums or
-> were correct when researched; for live values run `node scripts/umm.mjs versions --mc 26.3`.
+> **Status, verified 2026-12-21.** Latest Minecraft release: **26.4.1** (2026-12-17); latest
+> snapshot: 26.4.1. Current toolchain: Java 25, Gradle 9.9.4, Fabric Loom 1.20.2
+> (`net.fabricmc.fabric-loom`), Fabric Loader 0.20.1, Fabric API 0.170.0+26.4.1, NeoForge 26.4.1.4-beta with
+> ModDevGradle 2.0.151, Forge 68.0.1 with ForgeGradle 7.0.42. Versions in the text below are minimums or
+> were correct when researched; for live values run `node scripts/umm.mjs versions --mc 26.4.1`.
 <!-- /AUTO:status -->
 
 ## Required
@@ -525,13 +525,13 @@ Required, recommended and optional components for building Minecraft Java mods w
 ## Final Recommended Technology Stack
 
 <!-- AUTO:stack (generated from data/versions.json) -->
-| Layer | Choice | Current (2026-12-01) |
+| Layer | Choice | Current (2026-12-21) |
 | --- | --- | --- |
-| Game and runtime | Minecraft Java **26.3**; 1.20.1/1.21.x branches only when needed | JDK **25** |
-| Build | Gradle wrapper + foojay toolchain resolver | Gradle **9.9.3** |
-| Fabric | `net.fabricmc.fabric-loom`, no mappings | Loom **1.19.6**, Loader **0.20.1**, API **0.168.0+26.3** |
-| NeoForge | ModDevGradle | NeoForge **26.3.0.118**, MDG **2.0.149** |
-| Forge (optional) | ForgeGradle 7 | Forge **66.1.9**, FG **7.0.41** |
+| Game and runtime | Minecraft Java **26.4.1**; 1.20.1/1.21.x branches only when needed | JDK **25** |
+| Build | Gradle wrapper + foojay toolchain resolver | Gradle **9.9.4** |
+| Fabric | `net.fabricmc.fabric-loom`, no mappings | Loom **1.20.2**, Loader **0.20.1**, API **0.170.0+26.4.1** |
+| NeoForge | ModDevGradle | NeoForge **26.4.1.4-beta**, MDG **2.0.151** |
+| Forge (optional) | ForgeGradle 7 | Forge **68.0.1**, FG **7.0.42** |
 | Multi-loader layout | `common` + loaders + ServiceLoader (MultiLoader-Template pattern; this repo's template) | - |
 | Multi-version | Stonecutter or Architectury Loom | - |
 | Bytecode | MixinExtras (bundled), access wideners / transformers | - |

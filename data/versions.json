@@ -1,20 +1,20 @@
 {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-21",
   "minecraft": {
-    "release": "26.3",
-    "releaseDate": "2026-09-15",
-    "snapshot": "26.4-pre-2",
-    "snapshotDate": "2026-11-27"
+    "release": "26.4.1",
+    "releaseDate": "2026-12-17",
+    "snapshot": "26.4.1",
+    "snapshotDate": "2026-12-17"
   },
   "toolchain": {
     "java": "25",
-    "gradle": "9.9.3",
-    "loom": "1.19.6",
+    "gradle": "9.9.4",
+    "loom": "1.20.2",
     "fabricLoader": "0.20.1",
-    "fabricApi": "0.168.0+26.3",
-    "neoforge": "26.3.0.118",
-    "moddev": "2.0.149",
-    "forge": "66.1.9",
-    "forgeGradle": "7.0.41"
+    "fabricApi": "0.170.0+26.4.1",
+    "neoforge": "26.4.1.4-beta",
+    "moddev": "2.0.151",
+    "forge": "68.0.1",
+    "forgeGradle": "7.0.42"
   }
 }

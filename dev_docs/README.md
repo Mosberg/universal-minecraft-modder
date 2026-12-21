@@ -1,9 +1,9 @@
 # Developer Docs
 
 <!-- AUTO:stats -->
-![Minecraft: 26.3](https://img.shields.io/badge/Minecraft-26.3-62B47A?style=flat-square)
+![Minecraft: 26.4.1](https://img.shields.io/badge/Minecraft-26.4.1-62B47A?style=flat-square)
 ![Java: 25](https://img.shields.io/badge/Java-25-E76F00?style=flat-square)
-![verified: 2026-12-01](https://img.shields.io/badge/verified-2026--12--01-blue?style=flat-square)
+![verified: 2026-12-21](https://img.shields.io/badge/verified-2026--12--21-blue?style=flat-square)
 ![docs: 38](https://img.shields.io/badge/docs-38-informational?style=flat-square)
 ![skills: 8](https://img.shields.io/badge/skills-8-8A2BE2?style=flat-square)
 ![MCP tools: 11](https://img.shields.io/badge/MCP%20tools-11-8A2BE2?style=flat-square)
